@@ -1,4 +1,4 @@
-import { useLayoutEffect, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
@@ -31,17 +31,27 @@ export const ProductDetailShell = ({
   details,
   footer,
 }: ProductDetailShellProps) => {
+  /* WHY: regra "Modal, Drawer e Dialog nascem fechados" — montar a Modal já
+     aberta deixa a trava de ponteiro da Ark presa no <body> e a página para
+     de aceitar clique. Nasce fechada e abre depois de montar. */
+  const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    setIsOpen(true)
+  }, [])
+
   useLayoutEffect(() => {
     if (!isDesktop) window.scrollTo(0, 0)
   }, [isDesktop])
 
   const handleOpenChange = (open: boolean) => {
+    setIsOpen(open)
     if (!open) onClose()
   }
 
   return (
     <Modal
-      open
+      open={isOpen}
       onOpenChange={handleOpenChange}
       ariaLabel={ariaLabel}
       size={isDesktop ? 'lg' : 'full'}
