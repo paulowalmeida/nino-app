@@ -2,7 +2,7 @@
 
 .input {
   @apply w-full rounded-2 border border-input-border;
-  @apply bg-surface-raised;
+  @apply bg-input-bg;
   @apply text-fg-strong placeholder:text-fg-faint;
   @apply transition-field outline-none;
   @apply disabled:pointer-events-none state-disabled;

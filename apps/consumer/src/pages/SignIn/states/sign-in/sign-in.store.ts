@@ -11,6 +11,7 @@ import {
   goToCode,
   goToCompletePhoneCode,
   goToCompleteProfile,
+  goToDone,
   goToIdentify,
   goToMethods,
 } from '@pages/sign-in/states/sign-in/operations/step/step'
@@ -33,6 +34,7 @@ export const useSignInStore = create<SignInState>((set) => ({
   goToMethods: () => goToMethods(set),
   goToCompleteProfile: (name) => goToCompleteProfile(set, name),
   goToCompletePhoneCode: () => goToCompletePhoneCode(set),
+  goToDone: () => goToDone(set),
   reset: () =>
     set({
       step: 'method',

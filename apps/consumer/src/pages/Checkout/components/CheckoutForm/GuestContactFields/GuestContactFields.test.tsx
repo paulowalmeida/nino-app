@@ -23,6 +23,7 @@ describe('GuestContactFields', () => {
       register: () => ({}),
       errors: {},
       control: result.current.control,
+      consumer: null,
     } as never)
 
     render(

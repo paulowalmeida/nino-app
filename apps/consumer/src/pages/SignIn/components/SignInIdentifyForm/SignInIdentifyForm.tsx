@@ -13,7 +13,14 @@ import { resolveOtpCredentials } from '@pages/sign-in/utils/resolveOtpCredential
 import styles from './SignInIdentifyForm.module.css'
 import motion from '@styles/motion.module.css'
 
-export const SignInIdentifyForm = () => {
+type SignInIdentifyFormProps = {
+  /** Vindo do checkout com o telefone digitado, o envio é para recuperar dados. */
+  submitLabel?: string
+}
+
+export const SignInIdentifyForm = ({
+  submitLabel = 'Enviar código',
+}: SignInIdentifyFormProps) => {
   const {
     channel,
     phone,
@@ -93,7 +100,7 @@ export const SignInIdentifyForm = () => {
           className={`${motion.press} ${styles.cta}`}
           disabled={!ready || isRequesting}
         >
-          {isRequesting ? 'Enviando…' : 'Enviar código'}
+          {isRequesting ? 'Enviando…' : submitLabel}
         </Button>
       </Box>
 

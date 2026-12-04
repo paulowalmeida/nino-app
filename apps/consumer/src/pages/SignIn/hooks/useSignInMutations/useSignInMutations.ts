@@ -18,7 +18,11 @@ type SignInMutationsHandlers = {
   onCodeRequested: () => void
   goToCompleteProfile: (name: string) => void
   onPhoneCodeRequested: () => void
+  onSignedIn: () => void
 }
+
+/* tempo para o check de sucesso ser visto antes da gaveta fechar */
+export const SIGNED_IN_HOLD_MS = 900
 
 /**
  * Onde os jeitos de entrar terminam no mesmo lugar: uma conta com cadastro
@@ -37,6 +41,7 @@ export const useSignInMutations = (
     onCodeRequested,
     goToCompleteProfile,
     onPhoneCodeRequested,
+    onSignedIn,
   }: SignInMutationsHandlers,
   consumer: Consumer | null
 ) => {
@@ -49,12 +54,13 @@ export const useSignInMutations = (
   const handleLoggedIn = useCallback(
     (consumer: Consumer) => {
       if (consumer.profileCompletedAt) {
-        finish()
+        onSignedIn()
+        window.setTimeout(finish, SIGNED_IN_HOLD_MS)
         return
       }
       goToCompleteProfile(resolveProfileName(consumer.name))
     },
-    [finish, goToCompleteProfile]
+    [finish, goToCompleteProfile, onSignedIn]
   )
 
   /* WHY: a gaveta vive montada no layout da loja; a sessão que já existe só

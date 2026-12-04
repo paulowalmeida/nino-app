@@ -6,7 +6,7 @@
 
 .digitBox {
   @apply size-12 rounded-2 border border-input-border;
-  @apply bg-surface-raised;
+  @apply bg-input-bg;
   @apply text-center;
   @apply text-lg font-semibold text-fg-strong outline-none;
   @apply transition-field placeholder:text-fg-faint;

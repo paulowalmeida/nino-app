@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import { Icon } from '@nino/ds/components/Icon'
@@ -9,6 +8,7 @@ import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumer
 import { useHasActiveOrder } from '@shared/hooks/useHasActiveOrder/useHasActiveOrder'
 import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 import { AccountDrawer } from '@shared/components/AccountDrawer/AccountDrawer'
+import { useAccountDrawerStore } from '@shared/states/accountDrawer/accountDrawer.state'
 
 import styles from './TabBar.module.css'
 
@@ -26,6 +26,8 @@ type TabBarProps = {
   isCartOpen?: boolean
   isSearchOpen?: boolean
   isCouponsOpen?: boolean
+  /** Fecha as gavetas da vitrine quando outra aba assume a tela. */
+  onClosePanels?: () => void
 }
 
 export const TabBar = ({
@@ -37,11 +39,13 @@ export const TabBar = ({
   isCartOpen = false,
   isSearchOpen = false,
   isCouponsOpen = false,
+  onClosePanels,
 }: TabBarProps) => {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
   const { consumer } = useConsumerSession()
-  const [isAccountOpen, setIsAccountOpen] = useState(false)
+  const isAccountOpen = useAccountDrawerStore((state) => state.isOpen)
+  const setIsAccountOpen = useAccountDrawerStore((state) => state.setOpen)
   const slug = base.startsWith('/') ? base.slice(1).split('/')[0] : undefined
   const hasActiveOrder = useHasActiveOrder(slug)
 
@@ -61,14 +65,37 @@ export const TabBar = ({
   /* WHY: visitante não tem conta para mostrar — o Perfil abre o login direto,
      igual ao ícone do header no desktop. */
   const handleAccount = () => {
-    if (consumer) {
-      setIsAccountOpen(true)
+    if (!consumer) {
+      void navigate(buildSignInHref(`${pathname}${search}`))
       return
     }
-    void navigate(buildSignInHref(`${pathname}${search}`))
+    onClosePanels?.()
+    setIsAccountOpen(!isAccountOpen)
+  }
+
+  const closeOverlays = () => {
+    onClosePanels?.()
+    setIsAccountOpen(false)
+  }
+
+  /* a aba de uma gaveta da vitrine tira a da conta da frente */
+  const panelTab = (open?: () => void) =>
+    open &&
+    (() => {
+      setIsAccountOpen(false)
+      open()
+    })
+  const handleSearch = panelTab(onOpenSearch)
+  const handleCart = panelTab(onOpenCart)
+  const handleCoupons = panelTab(onOpenCoupons)
+
+  const handleNotifications = () => {
+    closeOverlays()
+    void navigate(notifications)
   }
 
   const handleHome = () => {
+    closeOverlays()
     if (!isHomePage) {
       navigate(home)
       return
@@ -98,10 +125,10 @@ export const TabBar = ({
           </Text>
         </Button>
 
-        {onOpenSearch && (
+        {handleSearch && (
           <Button
             variant="ghost"
-            onClick={onOpenSearch}
+            onClick={handleSearch}
             aria-expanded={isSearchOpen}
             className={`${styles.tabBarTab} ${isSearchOpen ? styles.tabOn : ''}`}
             aria-label="Buscar no cardápio"
@@ -113,10 +140,10 @@ export const TabBar = ({
           </Button>
         )}
 
-        {onOpenCart && (
+        {handleCart && (
           <Button
             variant="ghost"
-            onClick={onOpenCart}
+            onClick={handleCart}
             aria-expanded={isCartOpen}
             className={`${styles.tabBarTab} ${isCartOpen ? styles.tabOn : ''}`}
             aria-label={
@@ -140,10 +167,10 @@ export const TabBar = ({
         )}
 
         {/* tablet: cabe tudo na barra; o Mais só existe no celular */}
-        {onOpenCoupons && (
+        {handleCoupons && (
           <Button
             variant="ghost"
-            onClick={onOpenCoupons}
+            onClick={handleCoupons}
             aria-haspopup="dialog"
             aria-expanded={isCouponsOpen}
             className={`${styles.tabBarTab} ${styles.wideOnly} ${isCouponsOpen ? styles.tabOn : ''}`}
@@ -157,7 +184,7 @@ export const TabBar = ({
 
         <Button
           variant="ghost"
-          onClick={() => void navigate(notifications)}
+          onClick={handleNotifications}
           aria-current={isNotifications ? 'page' : undefined}
           aria-label={
             hasActiveOrder ? 'Avisos — pedido em andamento' : 'Avisos'
@@ -216,13 +243,13 @@ export const TabBar = ({
             </Button>
           }
           items={[
-            ...(onOpenCoupons
+            ...(handleCoupons
               ? [
                   {
                     value: 'coupons',
                     label: 'Cupons',
                     icon: <Icon name="tag" />,
-                    onSelect: onOpenCoupons,
+                    onSelect: handleCoupons,
                   },
                 ]
               : []),
@@ -241,7 +268,7 @@ export const TabBar = ({
                   )}
                 </Text>
               ),
-              onSelect: () => void navigate(notifications),
+              onSelect: handleNotifications,
             },
             {
               value: 'profile',

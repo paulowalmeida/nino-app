@@ -25,5 +25,8 @@ export const goToIdentify = (set: SetSignInState) => set({ step: 'identify' })
 export const goToCompleteProfile = (set: SetSignInState, name: string) =>
   set({ step: 'complete-profile', code: '', phone: '', name })
 
+/** Login concluído: a gaveta mostra o check antes de fechar sozinha. */
+export const goToDone = (set: SetSignInState) => set({ step: 'done', code: '' })
+
 export const goToCompletePhoneCode = (set: SetSignInState) =>
   set({ step: 'complete-phone-code', code: '' })

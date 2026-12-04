@@ -6,6 +6,7 @@ import {
   goToCode,
   goToCompletePhoneCode,
   goToCompleteProfile,
+  goToDone,
   goToIdentify,
   goToMethods,
 } from './step'
@@ -68,5 +69,14 @@ describe('step operations', () => {
       step: stepMock.completePhoneCodeStep,
       code: '',
     })
+  })
+
+  it('marks the sign-in as done and drops the typed code', () => {
+    // Arrange
+    const set = vi.fn() as unknown as SetSignInState
+    // Act
+    goToDone(set)
+    // Assert
+    expect(set).toHaveBeenCalledWith({ step: stepMock.doneStep, code: '' })
   })
 })

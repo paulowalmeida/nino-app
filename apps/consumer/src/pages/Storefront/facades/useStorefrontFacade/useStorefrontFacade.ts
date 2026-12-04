@@ -53,6 +53,8 @@ export const useStorefrontFacade = (requestedSlug?: string) => {
   const setCouponsOpen = useHomeInteractionStore(
     (state) => state.setCouponsOpen
   )
+  const togglePanel = useHomeInteractionStore((state) => state.togglePanel)
+  const closePanels = useHomeInteractionStore((state) => state.closePanels)
   const isDesktop = useIsDesktop()
   // WHY: o painel lista tudo que a loja divulga, sem repetir a oferta que
   // entra por mais de um caminho (cupom com código e desconto automático).
@@ -120,6 +122,8 @@ export const useStorefrontFacade = (requestedSlug?: string) => {
     setSearchOpen,
     isCartOpen,
     setCartOpen,
+    togglePanel,
+    closePanels,
     isInfoOpen,
     setInfoOpen,
     selectedItem,

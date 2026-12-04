@@ -21,7 +21,9 @@ export const GuestContactFields = ({
   checkout?: CheckoutFacade
 }) => {
   const { slug } = useParams()
-  const { register, errors, control } = useCheckoutFacade(checkout)
+  const { register, errors, control, consumer } = useCheckoutFacade(checkout)
+  /* conta confirmada pelo código: telefone e nome vêm dela e ficam fixos */
+  const isConfirmed = consumer !== null
   const phone = useWatch({ control, name: 'guestPhone' }) ?? ''
   const base = slug ? `/${slug}` : ''
   const signInHref = buildSignInHref(`${base}/checkout`)
@@ -40,6 +42,7 @@ export const GuestContactFields = ({
           aria-label="Telefone"
           autoComplete="tel"
           error={!!errors.guestPhone}
+          readOnly={isConfirmed}
           {...register('guestPhone', {
             required: 'Informe seu telefone',
             validate: (value) =>
@@ -48,7 +51,7 @@ export const GuestContactFields = ({
         />
       </FormField>
 
-      {isCompletePhone(phone) && (
+      {!isConfirmed && isCompletePhone(phone) && (
         <Box className={styles.returningCustomer}>
           <Box className={styles.returningCopy}>
             <Text weight="semibold">Já usou este número?</Text>
@@ -73,6 +76,7 @@ export const GuestContactFields = ({
           aria-label="Seu nome"
           autoComplete="name"
           error={!!errors.guestName}
+          readOnly={isConfirmed}
           {...register('guestName', { required: 'Informe seu nome' })}
         />
       </FormField>

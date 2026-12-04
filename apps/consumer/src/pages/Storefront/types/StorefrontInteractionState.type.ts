@@ -1,4 +1,5 @@
 import type { MenuItem } from '@custom_types/menu/menu-item'
+import type { StorefrontPanel } from './StorefrontPanel.type'
 
 export type StorefrontInteractionState = {
   search: string
@@ -15,5 +16,7 @@ export type StorefrontInteractionState = {
   setSelectedItem: (item: MenuItem | null) => void
   setFocusedPromotionId: (id: string | null) => void
   setCouponsOpen: (open: boolean) => void
+  togglePanel: (panel: StorefrontPanel) => void
+  closePanels: () => void
   reset: () => void
 }

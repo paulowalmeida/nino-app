@@ -20,8 +20,9 @@
   @apply order-2 w-full min-w-0 max-w-full;
 }
 
+/* `!` vence o display que o Stepper do DS escreve sem qualificador */
 .stepper {
-  @apply mb-5;
+  @apply mb-5 max-sm:hidden!;
 }
 
 .stepContent {
@@ -30,15 +31,6 @@
 
 .stepFields {
   @apply flex flex-col gap-8;
-}
-
-.recognizedCustomer {
-  @apply flex items-start gap-3;
-}
-
-.recognizedIcon {
-  @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full;
-  @apply bg-brand-soft text-brand-strong;
 }
 
 .review {

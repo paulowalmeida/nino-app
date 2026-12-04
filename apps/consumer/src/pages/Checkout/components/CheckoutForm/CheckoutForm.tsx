@@ -167,25 +167,7 @@ export const CheckoutForm = ({
               />
 
               <Box as="section" className={styles.stepContent}>
-                {step === 0 &&
-                  (facade.isAuthenticated ? (
-                    <Box className={styles.recognizedCustomer}>
-                      <Box className={styles.recognizedIcon} aria-hidden="true">
-                        <Icon name="check-circle" />
-                      </Box>
-                      <Box>
-                        <Heading level={2} size="md">
-                          Olá, {facade.consumer?.name}
-                        </Heading>
-                        <Text color="muted">
-                          Sua conta foi reconhecida e seus dados foram
-                          recuperados.
-                        </Text>
-                      </Box>
-                    </Box>
-                  ) : (
-                    <GuestContactFields checkout={facade} />
-                  ))}
+                {step === 0 && <GuestContactFields checkout={facade} />}
                 {step === 1 && (
                   <Box className={styles.stepFields}>
                     <ChannelFields checkout={facade} />

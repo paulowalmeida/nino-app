@@ -190,15 +190,16 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
         isCartOpen={home.isCartOpen}
         isSearchOpen={home.isSearchOpen}
         isCouponsOpen={home.isCouponsOpen}
-        onOpenCart={() => home.setCartOpen(true)}
+        onClosePanels={home.closePanels}
+        onOpenCart={() => home.togglePanel('cart')}
         onOpenSearch={
           blocks.showSearch && home.sections.length > 0
-            ? () => home.setSearchOpen(true)
+            ? () => home.togglePanel('search')
             : undefined
         }
         onOpenCoupons={
           home.promotionPanelOffers.length > 0
-            ? () => home.setCouponsOpen(true)
+            ? () => home.togglePanel('coupons')
             : undefined
         }
       />

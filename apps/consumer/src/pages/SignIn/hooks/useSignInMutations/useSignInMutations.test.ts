@@ -7,7 +7,7 @@ import { useVerifyPhoneLink } from '@shared/hooks/useVerifyPhoneLink/useVerifyPh
 import { useRequestOtp } from '@pages/sign-in/hooks/useRequestOtp/useRequestOtp'
 import { useVerifyOtp } from '@pages/sign-in/hooks/useVerifyOtp/useVerifyOtp'
 
-import { useSignInMutations } from './useSignInMutations'
+import { SIGNED_IN_HOLD_MS, useSignInMutations } from './useSignInMutations'
 import { useSignInMutationsMock } from './useSignInMutations.mock'
 
 const finish = vi.fn()
@@ -27,6 +27,7 @@ const renderMutations = (
     onCodeRequested?: () => void
     goToCompleteProfile?: (name: string) => void
     onPhoneCodeRequested?: () => void
+    onSignedIn?: () => void
   } = {},
   consumer: Parameters<typeof useSignInMutations>[2] = null,
   isOpen = true
@@ -38,6 +39,7 @@ const renderMutations = (
         onCodeRequested: handlers.onCodeRequested ?? vi.fn(),
         goToCompleteProfile: handlers.goToCompleteProfile ?? vi.fn(),
         onPhoneCodeRequested: handlers.onPhoneCodeRequested ?? vi.fn(),
+        onSignedIn: handlers.onSignedIn ?? vi.fn(),
       },
       consumer
     )
@@ -92,9 +94,11 @@ describe('useSignInMutations', () => {
     expect(onCodeRequested).toHaveBeenCalled()
   })
 
-  it('finishes sign-in for a completed account after verifying the code', () => {
+  it('shows the success step and then finishes for a completed account', () => {
     // Arrange
-    const { result } = renderMutations()
+    vi.useFakeTimers()
+    const onSignedIn = vi.fn()
+    const { result } = renderMutations({ onSignedIn })
 
     // Act
     result.current.verifyCode(
@@ -112,7 +116,11 @@ describe('useSignInMutations', () => {
       },
       expect.any(Object)
     )
+    expect(onSignedIn).toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(SIGNED_IN_HOLD_MS)
     expect(finish).toHaveBeenCalled()
+    vi.useRealTimers()
   })
 
 
@@ -139,11 +147,15 @@ describe('useSignInMutations', () => {
 
   it('finishes an already-completed session once the drawer opens', () => {
     // Arrange
+    vi.useFakeTimers()
+
     // Act
     renderMutations({}, useSignInMutationsMock.completedConsumer)
+    vi.advanceTimersByTime(SIGNED_IN_HOLD_MS)
 
     // Assert
     expect(finish).toHaveBeenCalled()
+    vi.useRealTimers()
   })
 
   it('ignores an existing session while the drawer is closed', () => {

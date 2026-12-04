@@ -2,7 +2,7 @@
 
 .textarea {
   @apply w-full rounded-2 border border-input-border;
-  @apply bg-surface-raised;
+  @apply bg-input-bg;
   @apply px-3 py-2 text-base text-fg-strong placeholder:text-fg-faint;
   @apply transition-field outline-none;
   @apply min-h-20 resize-y;

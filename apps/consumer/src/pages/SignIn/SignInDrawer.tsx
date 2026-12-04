@@ -9,6 +9,7 @@ import { SignInCompletePhoneCode } from '@pages/sign-in/components/SignInComplet
 import { SignInCompleteProfile } from '@pages/sign-in/components/SignInCompleteProfile/SignInCompleteProfile'
 import { SignInIdentifyForm } from '@pages/sign-in/components/SignInIdentifyForm/SignInIdentifyForm'
 import { SignInMethods } from '@pages/sign-in/components/SignInMethods/SignInMethods'
+import { SignInSuccess } from '@pages/sign-in/components/SignInSuccess/SignInSuccess'
 import { useSignInFacade } from '@pages/sign-in/facades/useSignInFacade/useSignInFacade'
 
 import styles from './SignInDrawer.module.css'
@@ -26,6 +27,8 @@ export const SignInDrawer = () => {
     setPhone,
     goToIdentify,
   } = useSignInFacade()
+  const checkoutPhone = (state as { phone?: unknown } | null)?.phone
+  const hasCheckoutPhone = typeof checkoutPhone === 'string' && !!checkoutPhone
 
   /* WHY: regra "Modal, Drawer e Dialog nascem fechados" — o retorno do
      Google chega com `?entrar=1` já na primeira renderização, e montar a
@@ -59,10 +62,15 @@ export const SignInDrawer = () => {
       <StoreTintScope>
         <Box className={styles.signInDrawerShell}>
           {step === 'method' && <SignInMethods />}
-          {step === 'identify' && <SignInIdentifyForm />}
+          {step === 'identify' && (
+            <SignInIdentifyForm
+              submitLabel={hasCheckoutPhone ? 'Recuperar dados' : undefined}
+            />
+          )}
           {step === 'code' && <SignInCodeForm />}
           {step === 'complete-profile' && <SignInCompleteProfile />}
           {step === 'complete-phone-code' && <SignInCompletePhoneCode />}
+          {step === 'done' && <SignInSuccess />}
         </Box>
       </StoreTintScope>
     </Drawer>

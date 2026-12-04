@@ -1,0 +1,16 @@
+@reference "@nino/ds/globals.css";
+
+.signInSuccess {
+  @apply flex flex-col items-center gap-4 pt-16 text-center;
+}
+
+.mark {
+  @apply flex h-16 w-16 items-center justify-center rounded-full text-3xl;
+  @apply text-fg-on-brand;
+  background-color: var(--store-tint, var(--color-brand));
+  box-shadow: var(--shadow-warm-sm);
+}
+
+.title {
+  @apply font-display text-xl font-extrabold text-fg-strong;
+}

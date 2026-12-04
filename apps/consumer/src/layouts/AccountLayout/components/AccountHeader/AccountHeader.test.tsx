@@ -8,10 +8,6 @@ import { AccountHeader } from './AccountHeader'
 import { accountHeaderMock } from './AccountHeader.mock'
 
 vi.mock('../../facades/useAccountLayoutFacade/useAccountLayoutFacade')
-vi.mock('@shared/components/AccountDrawer/AccountDrawer', () => ({
-  AccountDrawer: ({ open }: { open: boolean }) =>
-    open ? <nav aria-label="Gaveta da conta" /> : null,
-}))
 
 const facadeWith = (overrides: Record<string, unknown>) =>
   vi.mocked(useAccountLayoutFacade).mockReturnValue({

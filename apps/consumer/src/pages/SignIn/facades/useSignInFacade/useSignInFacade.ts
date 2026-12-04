@@ -15,6 +15,7 @@ export const useSignInFacade = () => {
       onCodeRequested: clientState.goToCode,
       goToCompleteProfile: clientState.goToCompleteProfile,
       onPhoneCodeRequested: clientState.goToCompletePhoneCode,
+      onSignedIn: clientState.goToDone,
     },
     consumer
   )

@@ -9,6 +9,7 @@ import {
   setHomeSelectedItem,
 } from './operations/visibility/visibility'
 import { setHomeSearch, setHomeSearchOpen } from './operations/search/search'
+import { closeHomePanels, toggleHomePanel } from './operations/panels/panels'
 
 export const useHomeInteractionStore = create<StorefrontInteractionState>(
   (set) => ({
@@ -26,6 +27,8 @@ export const useHomeInteractionStore = create<StorefrontInteractionState>(
     setSelectedItem: (item) => setHomeSelectedItem(set, item),
     setFocusedPromotionId: (id) => setHomeFocusedPromotion(set, id),
     setCouponsOpen: (open) => setHomeCouponsOpen(set, open),
+    togglePanel: (panel) => toggleHomePanel(set, panel),
+    closePanels: () => closeHomePanels(set),
     reset: () =>
       set({
         search: '',

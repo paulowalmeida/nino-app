@@ -2,7 +2,7 @@
 
 .field {
   @apply flex w-full cursor-pointer items-center justify-between gap-2;
-  @apply rounded-2 border bg-surface-raised text-fg-strong;
+  @apply rounded-2 border bg-input-bg text-fg-strong;
   @apply transition-field outline-none;
   @apply focus-ring;
   @apply disabled:pointer-events-none state-disabled;

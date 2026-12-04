@@ -4,3 +4,4 @@ export type SignInStep =
   | 'code'
   | 'complete-profile'
   | 'complete-phone-code'
+  | 'done'

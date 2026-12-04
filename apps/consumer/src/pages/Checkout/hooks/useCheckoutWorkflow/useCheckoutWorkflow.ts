@@ -20,6 +20,7 @@ import { useDeliveryQuote } from '@pages/checkout/hooks/useDeliveryQuote/useDeli
 import { usePlaceOrder } from '@pages/checkout/hooks/usePlaceOrder/usePlaceOrder'
 import { writeLastOrder } from '@utils/last-order'
 import { ApiError } from '@nino/lib/utils/api-error'
+import { formatPhone } from '@utils/phone'
 
 type UseCheckoutWorkflowParams = {
   store: Store | undefined
@@ -111,7 +112,7 @@ export const useCheckoutWorkflow = ({
   useEffect(() => {
     if (!consumer) return
     setValue('guestName', consumer.name)
-    setValue('guestPhone', consumer.phone ?? '')
+    if (consumer.phone) setValue('guestPhone', formatPhone(consumer.phone))
   }, [consumer, setValue])
 
   useEffect(() => {

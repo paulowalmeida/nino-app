@@ -18,5 +18,6 @@ export type SignInState = {
   goToMethods: () => void
   goToCompleteProfile: (name: string) => void
   goToCompletePhoneCode: () => void
+  goToDone: () => void
   reset: () => void
 }

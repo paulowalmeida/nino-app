@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
@@ -6,7 +5,7 @@ import { Button } from '@nino/ds/components/Button'
 import { Heading } from '@nino/ds/components/Heading'
 import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
-import { AccountDrawer } from '@shared/components/AccountDrawer/AccountDrawer'
+import { useAccountDrawerStore } from '@shared/states/accountDrawer/accountDrawer.state'
 import { useAccountLayoutFacade } from '../../facades/useAccountLayoutFacade/useAccountLayoutFacade'
 import { firstName } from '@shared/utils/consumer-name/consumer-name'
 import { greeting } from '@shared/utils/greeting/greeting'
@@ -22,7 +21,8 @@ const since = new Intl.DateTimeFormat('pt-BR', {
 export const AccountHeader = () => {
   const { slug } = useParams()
   const base = slug ? `/${slug}` : ''
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const isMenuOpen = useAccountDrawerStore((state) => state.isOpen)
+  const setIsMenuOpen = useAccountDrawerStore((state) => state.setOpen)
 
   const { consumer } = useAccountLayoutFacade()
 
@@ -69,12 +69,6 @@ export const AccountHeader = () => {
           na casa desde {since.format(new Date(consumer.createdAt))}
         </Text>
       </Box>
-
-      <AccountDrawer
-        open={isMenuOpen}
-        onOpenChange={setIsMenuOpen}
-        base={base}
-      />
     </Box>
   )
 }

@@ -2,7 +2,7 @@
 
 .field {
   @apply flex w-full flex-wrap items-center gap-1.5 rounded-2 border;
-  @apply bg-surface-raised;
+  @apply bg-input-bg;
   @apply px-2 py-1 transition-field;
   @apply focus-within:ring-1;
   @apply focus-within:ring-inset;

@@ -108,4 +108,7 @@
      diferença entre parado e ativo é de intensidade, não de cor. */
   --color-input-border: color-mix(in srgb, var(--color-brand) 35%, transparent);
   --color-input-border-focus: var(--color-brand);
+  /* Fundo do campo: igual ao card por padrão; o app que pinta o card com cor
+     própria repõe o campo na cor da página para ele não sumir dentro do card. */
+  --color-input-bg: var(--color-surface-raised);
 }

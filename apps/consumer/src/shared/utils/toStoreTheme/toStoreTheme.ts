@@ -43,6 +43,7 @@ export const toStoreTheme = (store?: Store | null): CSSProperties => {
     '--color-fg-faint': mutedText,
     '--color-border': border,
     '--color-input-border': border,
+    '--color-input-bg': background,
     '--store-secondary': secondary,
     '--store-tertiary': tertiary,
     '--store-radius': shape ? RADIUS_BY_SHAPE[shape.radius] : undefined,
