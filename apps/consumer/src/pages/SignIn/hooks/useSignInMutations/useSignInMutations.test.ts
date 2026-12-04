@@ -10,18 +10,12 @@ import { useVerifyOtp } from '@pages/sign-in/hooks/useVerifyOtp/useVerifyOtp'
 import { useSignInMutations } from './useSignInMutations'
 import { useSignInMutationsMock } from './useSignInMutations.mock'
 
-const navigate = vi.fn()
+const finish = vi.fn()
 const requestMutate = vi.fn()
 const verifyMutate = vi.fn()
 const requestLinkMutate = vi.fn()
 const verifyLinkMutate = vi.fn()
 const completeProfileMutate = vi.fn()
-let searchParams = new URLSearchParams()
-
-vi.mock('react-router', () => ({
-  useNavigate: () => navigate,
-  useSearchParams: () => [searchParams],
-}))
 vi.mock('@pages/sign-in/hooks/useRequestOtp/useRequestOtp')
 vi.mock('@pages/sign-in/hooks/useVerifyOtp/useVerifyOtp')
 vi.mock('@shared/hooks/useRequestPhoneLink/useRequestPhoneLink')
@@ -34,11 +28,12 @@ const renderMutations = (
     goToCompleteProfile?: (name: string) => void
     onPhoneCodeRequested?: () => void
   } = {},
-  consumer: Parameters<typeof useSignInMutations>[2] = null
+  consumer: Parameters<typeof useSignInMutations>[2] = null,
+  isOpen = true
 ) =>
   renderHook(() =>
     useSignInMutations(
-      useSignInMutationsMock.home,
+      { isOpen, finish },
       {
         onCodeRequested: handlers.onCodeRequested ?? vi.fn(),
         goToCompleteProfile: handlers.goToCompleteProfile ?? vi.fn(),
@@ -51,7 +46,6 @@ const renderMutations = (
 describe('useSignInMutations', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    searchParams = new URLSearchParams()
 
     vi.mocked(useRequestOtp).mockReturnValue({
       mutate: requestMutate,
@@ -98,7 +92,7 @@ describe('useSignInMutations', () => {
     expect(onCodeRequested).toHaveBeenCalled()
   })
 
-  it('sends a completed account home after verifying the code', () => {
+  it('finishes sign-in for a completed account after verifying the code', () => {
     // Arrange
     const { result } = renderMutations()
 
@@ -118,42 +112,10 @@ describe('useSignInMutations', () => {
       },
       expect.any(Object)
     )
-    expect(navigate).toHaveBeenCalledWith(useSignInMutationsMock.home, {
-      replace: true,
-    })
+    expect(finish).toHaveBeenCalled()
   })
 
-  it('returns a completed account to checkout when it came from checkout', () => {
-    searchParams = new URLSearchParams('returnTo=%2Fpadaria-boa%2Fcheckout')
-    const { result } = renderMutations()
 
-    result.current.verifyCode(
-      useSignInMutationsMock.credentials,
-      useSignInMutationsMock.code
-    )
-    const [, options] = verifyMutate.mock.calls[0]
-    options.onSuccess(useSignInMutationsMock.completedConsumer)
-
-    expect(navigate).toHaveBeenCalledWith('/padaria-boa/checkout', {
-      replace: true,
-    })
-  })
-
-  it('rejects an external return destination', () => {
-    searchParams = new URLSearchParams('returnTo=https%3A%2F%2Fevil.example')
-    const { result } = renderMutations()
-
-    result.current.verifyCode(
-      useSignInMutationsMock.credentials,
-      useSignInMutationsMock.code
-    )
-    const [, options] = verifyMutate.mock.calls[0]
-    options.onSuccess(useSignInMutationsMock.completedConsumer)
-
-    expect(navigate).toHaveBeenCalledWith(useSignInMutationsMock.home, {
-      replace: true,
-    })
-  })
 
   it('sends an incomplete account to complete the profile instead', () => {
     // Arrange
@@ -172,18 +134,25 @@ describe('useSignInMutations', () => {
     expect(goToCompleteProfile).toHaveBeenCalledWith(
       useSignInMutationsMock.incompleteConsumer.name
     )
-    expect(navigate).not.toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
   })
 
-  it('sends an already-completed session home without any click', () => {
+  it('finishes an already-completed session once the drawer opens', () => {
     // Arrange
     // Act
     renderMutations({}, useSignInMutationsMock.completedConsumer)
 
     // Assert
-    expect(navigate).toHaveBeenCalledWith(useSignInMutationsMock.home, {
-      replace: true,
-    })
+    expect(finish).toHaveBeenCalled()
+  })
+
+  it('ignores an existing session while the drawer is closed', () => {
+    // Arrange
+    // Act
+    renderMutations({}, useSignInMutationsMock.completedConsumer, false)
+
+    // Assert
+    expect(finish).not.toHaveBeenCalled()
   })
 
   it('sends an already-logged-in incomplete session to complete', () => {
@@ -202,16 +171,6 @@ describe('useSignInMutations', () => {
     )
   })
 
-  it('reports the google failure carried by the api redirect', () => {
-    // Arrange
-    searchParams = new URLSearchParams('googleError=1')
-
-    // Act
-    const { result } = renderMutations()
-
-    // Assert
-    expect(result.current.googleFailed).toBe(true)
-  })
 
   it('requests a phone link code and advances the step on success', () => {
     // Arrange
@@ -231,7 +190,7 @@ describe('useSignInMutations', () => {
     expect(onPhoneCodeRequested).toHaveBeenCalled()
   })
 
-  it('navigates home once the phone link code is verified', () => {
+  it('finishes sign-in once the phone link code is verified', () => {
     // Arrange
     const { result } = renderMutations()
 
@@ -244,12 +203,10 @@ describe('useSignInMutations', () => {
     options.onSuccess()
 
     // Assert
-    expect(navigate).toHaveBeenCalledWith(useSignInMutationsMock.home, {
-      replace: true,
-    })
+    expect(finish).toHaveBeenCalled()
   })
 
-  it('goes home right away when the completed profile has no phone', () => {
+  it('finishes right away when the completed profile has no phone', () => {
     // Arrange
     const { result } = renderMutations()
 
@@ -263,9 +220,7 @@ describe('useSignInMutations', () => {
       { name: useSignInMutationsMock.name },
       expect.any(Object)
     )
-    expect(navigate).toHaveBeenCalledWith(useSignInMutationsMock.home, {
-      replace: true,
-    })
+    expect(finish).toHaveBeenCalled()
   })
 
   it('asks for a phone code when the profile includes a phone', () => {
@@ -285,6 +240,6 @@ describe('useSignInMutations', () => {
       { phone: useSignInMutationsMock.phone },
       expect.any(Object)
     )
-    expect(navigate).not.toHaveBeenCalled()
+    expect(finish).not.toHaveBeenCalled()
   })
 })

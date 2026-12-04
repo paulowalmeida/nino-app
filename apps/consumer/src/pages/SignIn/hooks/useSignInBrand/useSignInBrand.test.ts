@@ -12,7 +12,7 @@ vi.mock('react-router', () => ({
 }))
 
 describe('useSignInBrand', () => {
-  it('resolves the store for the current slug and the way back home', () => {
+  it('resolves the store for the current slug', () => {
     // Arrange
     vi.mocked(useStore).mockReturnValue({
       store: useSignInBrandMock.store,
@@ -24,6 +24,5 @@ describe('useSignInBrand', () => {
     // Assert
     expect(useStore).toHaveBeenCalledWith(useSignInBrandMock.slug)
     expect(result.current.store).toBe(useSignInBrandMock.store)
-    expect(result.current.home).toBe(`/${useSignInBrandMock.slug}`)
   })
 })

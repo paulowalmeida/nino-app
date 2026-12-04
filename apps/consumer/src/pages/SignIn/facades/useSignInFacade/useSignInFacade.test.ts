@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { useSignInBrand } from '@pages/sign-in/hooks/useSignInBrand/useSignInBrand'
+import { useSignInDrawerRoute } from '@pages/sign-in/hooks/useSignInDrawerRoute/useSignInDrawerRoute'
 import { useSignInMutations } from '@pages/sign-in/hooks/useSignInMutations/useSignInMutations'
 import { useSignInStore } from '@pages/sign-in/states/sign-in/sign-in.store'
 
@@ -10,12 +11,13 @@ import { useSignInFacade } from './useSignInFacade'
 import { useSignInFacadeMock } from './useSignInFacade.mock'
 
 vi.mock('@pages/sign-in/hooks/useSignInBrand/useSignInBrand')
+vi.mock('@pages/sign-in/hooks/useSignInDrawerRoute/useSignInDrawerRoute')
 vi.mock('@pages/sign-in/hooks/useSignInMutations/useSignInMutations')
 vi.mock('@pages/sign-in/states/sign-in/sign-in.store')
 vi.mock('@shared/hooks/useConsumerSession/useConsumerSession')
 
 describe('useSignInFacade', () => {
-  it('exposes the brand, client-state fields, and mutation commands', () => {
+  it('exposes the drawer route, brand, client state, and mutation commands', () => {
     // Arrange
     const requestCode = vi.fn()
     const verifyCode = vi.fn()
@@ -23,9 +25,17 @@ describe('useSignInFacade', () => {
     const goToCode = vi.fn()
     const goToIdentify = vi.fn()
     const goToCompleteProfile = vi.fn()
+    const close = vi.fn()
+    const finish = vi.fn()
+
+    vi.mocked(useSignInDrawerRoute).mockReturnValue({
+      isRequested: true,
+      googleFailed: true,
+      close,
+      finish,
+    })
 
     vi.mocked(useSignInBrand).mockReturnValue({
-      home: useSignInFacadeMock.home,
       store: useSignInFacadeMock.store,
     } as unknown as ReturnType<typeof useSignInBrand>)
 
@@ -78,7 +88,7 @@ describe('useSignInFacade', () => {
 
     // Assert
     expect(useSignInMutations).toHaveBeenCalledWith(
-      useSignInFacadeMock.home,
+      { isOpen: true, finish },
       {
         onCodeRequested: goToCode,
         goToCompleteProfile,
@@ -86,7 +96,9 @@ describe('useSignInFacade', () => {
       },
       useSignInFacadeMock.consumer
     )
-    expect(result.current.home).toBe(useSignInFacadeMock.home)
+    expect(result.current.isOpen).toBe(true)
+    expect(result.current.close).toBe(close)
+    expect(result.current.googleFailed).toBe(true)
     expect(result.current.store).toBe(useSignInFacadeMock.store)
     expect(result.current.consumer).toBe(useSignInFacadeMock.consumer)
     expect(result.current.step).toBe(useSignInFacadeMock.step)

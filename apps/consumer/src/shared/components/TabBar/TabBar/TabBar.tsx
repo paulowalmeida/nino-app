@@ -5,8 +5,10 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Button } from '@nino/ds/components/Button'
 import { Menu } from '@nino/ds/components/Menu'
 import { Text } from '@nino/ds/components/Text'
+import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { useHasActiveOrder } from '@shared/hooks/useHasActiveOrder/useHasActiveOrder'
-import { AccountDrawer } from './AccountDrawer/AccountDrawer'
+import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
+import { AccountDrawer } from '@shared/components/AccountDrawer/AccountDrawer'
 
 import styles from './TabBar.module.css'
 
@@ -20,6 +22,10 @@ type TabBarProps = {
   onOpenSearch?: () => void
   /** Abre os cupons da loja. Só existe quando a vitrine tem oferta. */
   onOpenCoupons?: () => void
+  /** Painéis da vitrine abertos agora: a aba deles acende no lugar do Início. */
+  isCartOpen?: boolean
+  isSearchOpen?: boolean
+  isCouponsOpen?: boolean
 }
 
 export const TabBar = ({
@@ -28,22 +34,42 @@ export const TabBar = ({
   onOpenCart,
   onOpenSearch,
   onOpenCoupons,
+  isCartOpen = false,
+  isSearchOpen = false,
+  isCouponsOpen = false,
 }: TabBarProps) => {
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const { consumer } = useConsumerSession()
   const [isAccountOpen, setIsAccountOpen] = useState(false)
   const slug = base.startsWith('/') ? base.slice(1).split('/')[0] : undefined
   const hasActiveOrder = useHasActiveOrder(slug)
 
   const home = base || '/'
-  const isHome = pathname === home || pathname === `${home}/`
   const notifications = `${base}/conta/conversas`
   const isNotifications = pathname.startsWith(notifications)
+  /* WHY: gaveta aberta é onde a pessoa está agora — ela acende, e a página
+     por trás dela (Início ou conta) apaga até a gaveta fechar */
+  const isPanelOpen = isCartOpen || isSearchOpen || isCouponsOpen
+  const isOverlayOpen = isPanelOpen || isAccountOpen
+  const isHomePage = pathname === home || pathname === `${home}/`
+  const isHome = isHomePage && !isOverlayOpen
   const isAccount =
-    isAccountOpen || (pathname.startsWith(`${base}/conta`) && !isNotifications)
+    isAccountOpen ||
+    (pathname.startsWith(`${base}/conta`) && !isNotifications && !isPanelOpen)
+
+  /* WHY: visitante não tem conta para mostrar — o Perfil abre o login direto,
+     igual ao ícone do header no desktop. */
+  const handleAccount = () => {
+    if (consumer) {
+      setIsAccountOpen(true)
+      return
+    }
+    void navigate(buildSignInHref(`${pathname}${search}`))
+  }
 
   const handleHome = () => {
-    if (!isHome) {
+    if (!isHomePage) {
       navigate(home)
       return
     }
@@ -61,7 +87,7 @@ export const TabBar = ({
           variant="ghost"
           onClick={handleHome}
           aria-current={isHome ? 'page' : undefined}
-          aria-label={isHome ? 'Voltar ao topo do cardápio' : 'Ir ao cardápio'}
+          aria-label={isHomePage ? 'Voltar ao topo do cardápio' : 'Ir ao cardápio'}
           className={isHome ? `${styles.home} ${styles.homeOn}` : styles.home}
         >
           <Text as="span" className={styles.homeRing}>
@@ -76,7 +102,8 @@ export const TabBar = ({
           <Button
             variant="ghost"
             onClick={onOpenSearch}
-            className={styles.tabBarTab}
+            aria-expanded={isSearchOpen}
+            className={`${styles.tabBarTab} ${isSearchOpen ? styles.tabOn : ''}`}
             aria-label="Buscar no cardápio"
           >
             <Icon name="search" />
@@ -90,7 +117,8 @@ export const TabBar = ({
           <Button
             variant="ghost"
             onClick={onOpenCart}
-            className={styles.tabBarTab}
+            aria-expanded={isCartOpen}
+            className={`${styles.tabBarTab} ${isCartOpen ? styles.tabOn : ''}`}
             aria-label={
               cartCount > 0
                 ? `Sacola com ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`
@@ -117,7 +145,8 @@ export const TabBar = ({
             variant="ghost"
             onClick={onOpenCoupons}
             aria-haspopup="dialog"
-            className={`${styles.tabBarTab} ${styles.wideOnly}`}
+            aria-expanded={isCouponsOpen}
+            className={`${styles.tabBarTab} ${styles.wideOnly} ${isCouponsOpen ? styles.tabOn : ''}`}
           >
             <Icon name="tag" />
             <Text as="span" className={styles.tabBarLabel}>
@@ -148,7 +177,7 @@ export const TabBar = ({
 
         <Button
           variant="ghost"
-          onClick={() => setIsAccountOpen(true)}
+          onClick={handleAccount}
           aria-haspopup="dialog"
           aria-expanded={isAccountOpen}
           className={`${styles.tabBarTab} ${styles.wideOnly} ${isAccount ? styles.tabOn : ''}`}
@@ -169,7 +198,7 @@ export const TabBar = ({
                   ? 'Mais opções — pedido em andamento'
                   : 'Mais opções'
               }
-              className={`${styles.tabBarTab} ${styles.narrowOnly} ${isAccount || isNotifications ? styles.tabOn : ''}`}
+              className={`${styles.tabBarTab} ${styles.narrowOnly} ${isAccount || isNotifications || isCouponsOpen ? styles.tabOn : ''}`}
             >
               <Text as="span" className={styles.moreIcon}>
                 <Icon name="more-horizontal" />
@@ -218,14 +247,14 @@ export const TabBar = ({
               value: 'profile',
               label: 'Perfil',
               icon: <Icon name="user" />,
-              onSelect: () => setIsAccountOpen(true),
+              onSelect: handleAccount,
             },
           ]}
         />
       </nav>
 
       <AccountDrawer
-        open={isAccountOpen}
+        open={isAccountOpen && !!consumer}
         onOpenChange={setIsAccountOpen}
         base={base}
       />

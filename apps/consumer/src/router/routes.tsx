@@ -27,9 +27,6 @@ const orderTrackingLazy = () =>
     Component: OrderTracking,
   }))
 
-const signInLazy = () =>
-  import('@pages/sign-in/SignIn').then(({ SignIn }) => ({ Component: SignIn }))
-
 const storeLayoutLazy = () =>
   import('@layouts/StoreLayout/StoreLayout').then(({ StoreLayout }) => ({
     Component: StoreLayout,
@@ -103,7 +100,6 @@ const storeChildren: RouteObject[] = [
   },
   { path: 'checkout', lazy: checkoutLazy },
   { path: 'pedido/:orderId', lazy: orderTrackingLazy },
-  { path: 'entrar', lazy: signInLazy },
   consumerAccountRoute,
 ]
 

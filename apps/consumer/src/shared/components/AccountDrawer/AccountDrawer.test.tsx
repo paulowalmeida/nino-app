@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -20,7 +20,7 @@ const renderDrawer = () =>
   )
 
 describe('AccountDrawer', () => {
-  it('shows account destinations without querying domain collections', () => {
+  it('lists the same account destinations as the desktop menu, in order', () => {
     vi.mocked(useConsumerSession).mockReturnValue({
       consumer: accountDrawerMock.consumer,
     } as never)
@@ -29,21 +29,18 @@ describe('AccountDrawer', () => {
 
     renderDrawer()
 
-    expect(screen.getByText('Dados pessoais')).toBeInTheDocument()
-    expect(screen.getByText('Pedidos')).toBeInTheDocument()
-    expect(screen.getByText('Endereços')).toBeInTheDocument()
-  })
+    const labels = within(
+      screen.getByRole('navigation', { name: 'Seções da conta' })
+    )
+      .getAllByRole('button')
+      .map((button) => button.textContent)
 
-  it('offers sign-in instead of private destinations to a visitor', () => {
-    vi.mocked(useConsumerSession).mockReturnValue({ consumer: null } as never)
-    vi.mocked(useLogout).mockReturnValue({ mutate: vi.fn() } as never)
-    vi.mocked(useStoreTint).mockReturnValue(undefined)
-
-    renderDrawer()
-
-    expect(
-      screen.getByText(/Entre para acompanhar seus pedidos/)
-    ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
+    expect(labels).toEqual([
+      'Pedidos',
+      'Endereços',
+      'Pagamentoem breve',
+      'Meus dados',
+      'Notas fiscaisem breve',
+    ])
   })
 })

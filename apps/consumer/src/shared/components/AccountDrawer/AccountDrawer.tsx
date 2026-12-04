@@ -1,11 +1,13 @@
 import { useLocation, useNavigate } from 'react-router'
 
+import { Badge } from '@nino/ds/components/Badge'
 import { Drawer } from '@nino/ds/components/Drawer'
-import { Icon, type IconName } from '@nino/ds/components/Icon'
+import { Icon } from '@nino/ds/components/Icon'
 import { Button } from '@nino/ds/components/Button'
 import { Box } from '@nino/ds/components/Box'
 import { ListRow } from '@nino/ds/components/ListRow'
 import { Text } from '@nino/ds/components/Text'
+import type { AccountSection } from '@custom_types/account/account-section'
 import { ACCOUNT_SECTIONS } from '@shared/constants/account-sections'
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { useLogout } from '@shared/hooks/useLogout/useLogout'
@@ -38,9 +40,9 @@ type AccountDrawerProps = {
  * O azulejo rima com o da loja na vitrine de propósito: a mesma peça, a mesma
  * moldura branca. De um lado o balcão se apresenta, do outro o freguês.
  *
- * O que ainda não existe fica num segundo grupo sob um "em breve" dito uma
- * vez, em vez de repetir o selo em cada linha. A lista não tem seta: seta em
- * toda linha de menu é ruído que não diz nada que o toque já não diga.
+ * Os itens e a ordem são os do menu suspenso do desktop (`ACCOUNT_SECTIONS`). A
+ * lista não tem seta: seta em toda linha de menu é ruído que não diz nada que
+ * o toque já não diga.
  *
  * Abre pela esquerda porque a direita é da sacola — duas gavetas chegando do
  * mesmo lado viram a mesma coisa na memória da mão.
@@ -62,21 +64,13 @@ export const AccountDrawer = ({
   const name = firstName(named)
   const mark = consumerInitials(named)
 
-  /* WHY: na vitrine os avisos já têm entrada própria (sino no topo, Avisos na
-     barra); repetir na gaveta da conta seria o mesmo destino duas vezes. */
-  const sections = ACCOUNT_SECTIONS.filter(({ to }) => to !== 'conversas')
-  const ready = sections.filter((section) => !section.soon)
-  const soon = sections.filter((section) => section.soon)
-
   const go = (to: string) => {
     onOpenChange(false)
     navigate(to)
   }
 
   const sectionRow = (
-    to: string,
-    label: string,
-    icon: IconName,
+    { to, label, icon, soon }: AccountSection,
     index: number
   ) => {
     const href = `${base}/conta/${to}`
@@ -98,6 +92,11 @@ export const AccountDrawer = ({
           <Text as="span" className={styles.accountDrawerLabel}>
             {label}
           </Text>
+          {soon && (
+            <Badge size="sm" className={styles.soon}>
+              em breve
+            </Badge>
+          )}
         </Button>
       </ListRow>
     )
@@ -142,7 +141,7 @@ export const AccountDrawer = ({
     <Drawer
       open={open}
       onOpenChange={onOpenChange}
-      placement="right"
+      placement="left"
       size="26rem"
       fullOnMobile
       title={head}
@@ -155,29 +154,14 @@ export const AccountDrawer = ({
         className={styles.tint}
         style={tint ? ({ '--store-tint': tint } as React.CSSProperties) : {}}
       >
-        {consumer ? (
+        {consumer && (
           <>
             <nav
               className={styles.accountDrawerNav}
               aria-label="Seções da conta"
             >
               <Box as="ul" className={styles.accountDrawerList}>
-                {ready.map(({ to, label, icon }, index) =>
-                  sectionRow(to, label, icon, index)
-                )}
-              </Box>
-
-              {/* dito uma vez, no alto do grupo: o selo repetido em cada linha
-                  dizia três vezes a mesma coisa e roubava a leitura do nome */}
-              <Text className={styles.eyebrow}>em breve</Text>
-
-              <Box
-                as="ul"
-                className={`${styles.accountDrawerList} ${styles.listSoon}`}
-              >
-                {soon.map(({ to, label, icon }, index) =>
-                  sectionRow(to, label, icon, ready.length + index)
-                )}
+                {ACCOUNT_SECTIONS.map(sectionRow)}
               </Box>
             </nav>
 
@@ -193,22 +177,6 @@ export const AccountDrawer = ({
               </Button>
             </Box>
           </>
-        ) : (
-          /* visitante é estado normal aqui: a loja inteira funciona sem conta,
-             então a gaveta diz o que a conta guarda em vez de barrar caminho */
-          <Box className={styles.guest}>
-            <Text className={styles.guestText}>
-              Entre para acompanhar seus pedidos e guardar seus endereços de
-              entrega.
-            </Text>
-            <Button
-              variant="ghost"
-              className={`${motion.press} ${styles.enter}`}
-              onClick={() => go(`${base}/entrar`)}
-            >
-              Entrar
-            </Button>
-          </Box>
         )}
       </Box>
     </Drawer>

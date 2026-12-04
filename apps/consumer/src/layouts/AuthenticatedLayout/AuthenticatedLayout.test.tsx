@@ -8,26 +8,31 @@ import { authenticatedLayoutMock } from './AuthenticatedLayout.mock'
 
 vi.mock('@shared/hooks/useConsumerSession/useConsumerSession')
 
-const SignIn = () => {
-  const { state } = useLocation()
+const Storefront = () => {
+  const { search } = useLocation()
+  const params = new URLSearchParams(search)
 
-  return <p>Entrar para voltar a {state?.returnTo}</p>
+  return (
+    <p>
+      Gaveta {params.get('entrar')} para voltar a {params.get('returnTo')}
+    </p>
+  )
 }
 
 const renderBoundary = (path = '/loja/conta/pedidos?status=aberto') =>
   render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/:slug" element={<AuthenticatedLayout />}>
-          <Route path="conta/pedidos" element={<p>Pedidos do cliente</p>} />
+        <Route path="/:slug/conta" element={<AuthenticatedLayout />}>
+          <Route path="pedidos" element={<p>Pedidos do cliente</p>} />
         </Route>
-        <Route path="/:slug/entrar" element={<SignIn />} />
+        <Route path="/:slug" element={<Storefront />} />
       </Routes>
     </MemoryRouter>
   )
 
 describe('AuthenticatedLayout', () => {
-  it('preserves the intended route when redirecting a visitor', () => {
+  it('opens the sign-in drawer over the store, keeping the intended route', () => {
     vi.mocked(useConsumerSession).mockReturnValue({
       consumer: null,
       isPending: false,
@@ -36,7 +41,7 @@ describe('AuthenticatedLayout', () => {
     renderBoundary()
 
     expect(
-      screen.getByText('Entrar para voltar a /loja/conta/pedidos?status=aberto')
+      screen.getByText('Gaveta 1 para voltar a /loja/conta/pedidos?status=aberto')
     ).toBeInTheDocument()
   })
 

@@ -30,16 +30,18 @@ export const SignInCompletePhoneCode = () => {
   }
 
   return (
-    <Box
-      as="form"
-      className={motion.riseIn}
-      style={riseDelay(60)}
-      onSubmit={handleSubmit}
-    >
-      <Heading level={1} className={styles.signInCompletePhoneCodeTitle}>
+    <Box as="form" onSubmit={handleSubmit}>
+      <Heading
+        level={1}
+        className={`${motion.land} ${styles.signInCompletePhoneCodeTitle}`}
+      >
         Confirme seu telefone
       </Heading>
-      <Text size="sm" className={styles.signInCompletePhoneCodeSubtitle}>
+      <Text
+        size="sm"
+        className={`${motion.deal} ${styles.signInCompletePhoneCodeSubtitle}`}
+        style={riseDelay(120)}
+      >
         Enviamos um código para{' '}
         <Text as="span" weight="bold" color="strong">
           {phone}
@@ -47,21 +49,23 @@ export const SignInCompletePhoneCode = () => {
         .
       </Text>
 
-      <OTPInput
-        length={OTP_CODE_LENGTH}
-        type="numeric"
-        otp
-        invalid={verifyPhoneCodeFailed}
-        className={styles.codeField}
-        value={Array.from(
-          { length: OTP_CODE_LENGTH },
-          (_, index) => code[index] ?? ''
-        )}
-        onValueChange={(digits) =>
-          setCode(digits.map((digit) => digit ?? '').join(''))
-        }
-        onValueComplete={(filled) => setCode(filled)}
-      />
+      <Box className={motion.deal} style={riseDelay(165)}>
+        <OTPInput
+          length={OTP_CODE_LENGTH}
+          type="numeric"
+          otp
+          invalid={verifyPhoneCodeFailed}
+          className={styles.codeField}
+          value={Array.from(
+            { length: OTP_CODE_LENGTH },
+            (_, index) => code[index] ?? ''
+          )}
+          onValueChange={(digits) =>
+            setCode(digits.map((digit) => digit ?? '').join(''))
+          }
+          onValueComplete={(filled) => setCode(filled)}
+        />
+      </Box>
 
       {verifyPhoneCodeFailed && (
         <Alert variant="error" className={styles.alert}>
@@ -69,22 +73,26 @@ export const SignInCompletePhoneCode = () => {
         </Alert>
       )}
 
-      <Button
-        type="submit"
-        className={`${motion.press} ${styles.cta}`}
-        disabled={code.length !== OTP_CODE_LENGTH || isVerifyingPhoneCode}
-      >
-        {isVerifyingPhoneCode ? 'Confirmando…' : 'Confirmar'}
-      </Button>
+      <Box className={motion.deal} style={riseDelay(210)}>
+        <Button
+          type="submit"
+          className={`${motion.press} ${styles.cta}`}
+          disabled={code.length !== OTP_CODE_LENGTH || isVerifyingPhoneCode}
+        >
+          {isVerifyingPhoneCode ? 'Confirmando…' : 'Confirmar'}
+        </Button>
+      </Box>
 
-      <Button
-        type="button"
-        variant="ghost"
-        className={`${motion.press} ${styles.signInCompletePhoneCodeSecondary}`}
-        onClick={goHomeSkippingPhone}
-      >
-        Deixar para depois
-      </Button>
+      <Box className={motion.deal} style={riseDelay(255)}>
+        <Button
+          type="button"
+          variant="ghost"
+          className={`${motion.press} ${styles.signInCompletePhoneCodeSecondary}`}
+          onClick={goHomeSkippingPhone}
+        >
+          Deixar para depois
+        </Button>
+      </Box>
     </Box>
   )
 }

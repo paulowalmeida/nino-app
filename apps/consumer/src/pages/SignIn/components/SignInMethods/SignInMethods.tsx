@@ -20,41 +20,58 @@ export const SignInMethods = () => {
   const { store, setChannel } = useSignInFacade()
 
   return (
-    <Box className={motion.riseIn} style={riseDelay(60)}>
-      <Heading level={1} className={styles.signInMethodsTitle}>
+    <Box>
+      <Heading
+        level={1}
+        className={`${motion.land} ${styles.signInMethodsTitle}`}
+      >
         Bora pedir?
       </Heading>
-      <Text size="sm" className={styles.signInMethodsSubtitle}>
+      <Text
+        size="sm"
+        className={`${motion.deal} ${styles.signInMethodsSubtitle}`}
+        style={riseDelay(120)}
+      >
         {store
           ? `Entre para fazer seu pedido no ${displayName(store)}.`
           : 'Entre para fazer seu pedido.'}
       </Text>
 
-      <Button
-        type="button"
-        className={`${motion.press} ${styles.signInMethodsPrimary}`}
-        onClick={() => setChannel('phone')}
-      >
-        Entrar com celular
-      </Button>
+      <Box className={motion.deal} style={riseDelay(165)}>
+        <Button
+          type="button"
+          className={`${motion.press} ${styles.signInMethodsPrimary}`}
+          onClick={() => setChannel('phone')}
+        >
+          Entrar com celular
+        </Button>
+      </Box>
 
-      <Box direction="row" className={styles.signInMethodsDivider}>
+      <Box
+        direction="row"
+        className={`${motion.deal} ${styles.signInMethodsDivider}`}
+        style={riseDelay(210)}
+      >
         <Text size="xs" color="faintest" className={styles.dividerLabel}>
           ou
         </Text>
       </Box>
 
-      <SignInGoogleButton />
+      <Box className={motion.deal} style={riseDelay(255)}>
+        <SignInGoogleButton />
+      </Box>
 
-      <Button
-        type="button"
-        variant="ghost"
-        className={`${motion.press} ${styles.signInMethodsSecondary}`}
-        onClick={() => setChannel('email')}
-      >
-        <Icon name="mail" className={styles.secondaryIcon} />
-        Entrar com e-mail
-      </Button>
+      <Box className={motion.deal} style={riseDelay(300)}>
+        <Button
+          type="button"
+          variant="ghost"
+          className={`${motion.press} ${styles.signInMethodsSecondary}`}
+          onClick={() => setChannel('email')}
+        >
+          <Icon name="mail" className={styles.secondaryIcon} />
+          Entrar com e-mail
+        </Button>
+      </Box>
     </Box>
   )
 }

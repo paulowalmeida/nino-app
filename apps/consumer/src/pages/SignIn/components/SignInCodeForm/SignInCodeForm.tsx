@@ -36,16 +36,18 @@ export const SignInCodeForm = () => {
   }
 
   return (
-    <Box
-      as="form"
-      className={motion.riseIn}
-      style={riseDelay(60)}
-      onSubmit={handleSubmit}
-    >
-      <Heading level={1} className={styles.signInCodeFormTitle}>
+    <Box as="form" onSubmit={handleSubmit}>
+      <Heading
+        level={1}
+        className={`${motion.land} ${styles.signInCodeFormTitle}`}
+      >
         Digite o código
       </Heading>
-      <Text size="sm" className={styles.signInCodeFormSubtitle}>
+      <Text
+        size="sm"
+        className={`${motion.deal} ${styles.signInCodeFormSubtitle}`}
+        style={riseDelay(120)}
+      >
         Enviamos para{' '}
         <Text as="span" weight="bold" color="strong">
           {sentTo}
@@ -56,21 +58,23 @@ export const SignInCodeForm = () => {
       {/* o Ark controla um array de 6 posições: mandar um array curto
           (ou receber os buracos dele de volta) vira `undefined` no meio
           do código já na primeira tecla */}
-      <OTPInput
-        length={OTP_CODE_LENGTH}
-        type="numeric"
-        otp
-        invalid={verifyFailed}
-        className={styles.codeField}
-        value={Array.from(
-          { length: OTP_CODE_LENGTH },
-          (_, index) => code[index] ?? ''
-        )}
-        onValueChange={(digits) =>
-          setCode(digits.map((digit) => digit ?? '').join(''))
-        }
-        onValueComplete={(filled) => setCode(filled)}
-      />
+      <Box className={motion.deal} style={riseDelay(165)}>
+        <OTPInput
+          length={OTP_CODE_LENGTH}
+          type="numeric"
+          otp
+          invalid={verifyFailed}
+          className={styles.codeField}
+          value={Array.from(
+            { length: OTP_CODE_LENGTH },
+            (_, index) => code[index] ?? ''
+          )}
+          onValueChange={(digits) =>
+            setCode(digits.map((digit) => digit ?? '').join(''))
+          }
+          onValueComplete={(filled) => setCode(filled)}
+        />
+      </Box>
 
       {verifyFailed && (
         <Alert variant="error" className={styles.alert}>
@@ -78,22 +82,26 @@ export const SignInCodeForm = () => {
         </Alert>
       )}
 
-      <Button
-        type="submit"
-        className={`${motion.press} ${styles.cta}`}
-        disabled={code.length !== OTP_CODE_LENGTH || isVerifying}
-      >
-        {isVerifying ? 'Confirmando…' : 'Entrar'}
-      </Button>
+      <Box className={motion.deal} style={riseDelay(210)}>
+        <Button
+          type="submit"
+          className={`${motion.press} ${styles.cta}`}
+          disabled={code.length !== OTP_CODE_LENGTH || isVerifying}
+        >
+          {isVerifying ? 'Confirmando…' : 'Entrar'}
+        </Button>
+      </Box>
 
-      <Button
-        type="button"
-        variant="ghost"
-        className={`${motion.press} ${styles.signInCodeFormSecondary}`}
-        onClick={goToIdentify}
-      >
-        {isEmail ? 'Usar outro e-mail' : 'Usar outro celular'}
-      </Button>
+      <Box className={motion.deal} style={riseDelay(255)}>
+        <Button
+          type="button"
+          variant="ghost"
+          className={`${motion.press} ${styles.signInCodeFormSecondary}`}
+          onClick={goToIdentify}
+        >
+          {isEmail ? 'Usar outro e-mail' : 'Usar outro celular'}
+        </Button>
+      </Box>
     </Box>
   )
 }

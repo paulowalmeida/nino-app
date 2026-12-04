@@ -1,14 +1,16 @@
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
+import { useSignInDrawerRoute } from '@pages/sign-in/hooks/useSignInDrawerRoute/useSignInDrawerRoute'
 import { useSignInBrand } from '@pages/sign-in/hooks/useSignInBrand/useSignInBrand'
 import { useSignInMutations } from '@pages/sign-in/hooks/useSignInMutations/useSignInMutations'
 import { useSignInStore } from '@pages/sign-in/states/sign-in/sign-in.store'
 
 export const useSignInFacade = () => {
-  const { home, store } = useSignInBrand()
+  const { store } = useSignInBrand()
+  const route = useSignInDrawerRoute()
   const { consumer } = useConsumerSession()
   const clientState = useSignInStore()
   const mutations = useSignInMutations(
-    home,
+    { isOpen: route.isRequested, finish: route.finish },
     {
       onCodeRequested: clientState.goToCode,
       goToCompleteProfile: clientState.goToCompleteProfile,
@@ -18,7 +20,8 @@ export const useSignInFacade = () => {
   )
 
   return {
-    home,
+    isOpen: route.isRequested,
+    close: route.close,
     store,
     consumer,
     step: clientState.step,
@@ -41,7 +44,7 @@ export const useSignInFacade = () => {
     verifyCode: mutations.verifyCode,
     isVerifying: mutations.isVerifying,
     verifyFailed: mutations.verifyFailed,
-    googleFailed: mutations.googleFailed,
+    googleFailed: route.googleFailed,
     requestPhoneCode: mutations.requestPhoneCode,
     isRequestingPhoneCode: mutations.isRequestingPhoneCode,
     requestPhoneCodeFailed: mutations.requestPhoneCodeFailed,

@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 
 import { Menu } from '@nino/ds/components/Menu'
 import { Box } from '@nino/ds/components/Box'
@@ -12,6 +12,8 @@ import { displayName, isOpen, storeInitials } from '@utils/store-info'
 import { firstName } from '@shared/utils/consumer-name/consumer-name'
 import { formatPhone } from '@utils/phone'
 import { storeThemeLogoUrl } from '@utils/store-theme/store-theme'
+import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
+import { ACCOUNT_SECTIONS } from '@shared/constants/account-sections'
 
 import styles from './StoreTopBar.module.css'
 
@@ -36,6 +38,7 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
     setCouponsOpen,
   } = useStorefrontFacade()
   const navigate = useNavigate()
+  const { pathname, search } = useLocation()
   const hasActiveOrder = useHasActiveOrder(slug || undefined)
   if (!store) return null
 
@@ -208,30 +211,13 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
                 </Button>
               }
               items={[
-                {
-                  value: 'orders',
-                  label: 'Pedidos',
-                  icon: <Icon name="bag" />,
-                  onSelect: go('/conta/pedidos'),
-                },
-                {
-                  value: 'addresses',
-                  label: 'Endereços',
-                  icon: <Icon name="map-pin" />,
-                  onSelect: go('/conta/enderecos'),
-                },
-                {
-                  value: 'payment',
-                  label: 'Pagamento',
-                  icon: <Icon name="credit-card" />,
-                  onSelect: go('/conta/pagamento'),
-                },
-                {
-                  value: 'profile',
-                  label: 'Meus dados',
-                  icon: <Icon name="user" />,
-                  onSelect: go('/conta/dados'),
-                },
+                ...ACCOUNT_SECTIONS.map(({ to, label, icon, soon }) => ({
+                  value: to,
+                  /* o item do Menu do DS só aceita texto: o selo vai junto */
+                  label: soon ? `${label} · em breve` : label,
+                  icon: <Icon name={icon} />,
+                  onSelect: go(`/conta/${to}`),
+                })),
                 { separator: true },
                 {
                   value: 'logout',
@@ -247,7 +233,9 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
               variant="ghost"
               size="icon"
               className={`${styles.signIn} ${styles.accountEntry}`}
-              onClick={go('/entrar')}
+              onClick={() =>
+                void navigate(buildSignInHref(`${pathname}${search}`))
+              }
               aria-label="Entrar na sua conta"
             >
               <Icon name="user" />

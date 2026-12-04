@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
 
 import type { Consumer } from '@custom_types/consumer/consumer'
 import type { OtpCredentials } from '@shared/types/consumer/otp-credentials'
@@ -10,6 +9,11 @@ import { useRequestOtp } from '@pages/sign-in/hooks/useRequestOtp/useRequestOtp'
 import { useVerifyOtp } from '@pages/sign-in/hooks/useVerifyOtp/useVerifyOtp'
 import { resolveProfileName } from '@pages/sign-in/utils/resolveProfileName/resolveProfileName'
 
+type SignInDrawerRoute = {
+  isOpen: boolean
+  finish: () => void
+}
+
 type SignInMutationsHandlers = {
   onCodeRequested: () => void
   goToCompleteProfile: (name: string) => void
@@ -18,17 +22,17 @@ type SignInMutationsHandlers = {
 
 /**
  * Onde os jeitos de entrar terminam no mesmo lugar: uma conta com cadastro
- * completo cai direto na loja; uma conta nova ou incompleta cai na tela de
- * completar cadastro. A decisão mora aqui porque as duas coisas que ela
- * precisa — o resultado da mutação e a navegação — são coisas que um Hook
- * coordena, nunca um facade.
+ * completo fecha a gaveta (ou segue para o `returnTo`); uma conta nova ou
+ * incompleta cai no passo de completar cadastro. A decisão mora aqui porque
+ * as duas coisas que ela precisa — o resultado da mutação e a navegação — são
+ * coisas que um Hook coordena, nunca um facade.
  *
  * O Google não passa por aqui como mutação: é redirect (ver
  * `SignInGoogleButton`/`buildGoogleAuthUrl`), então quando ele termina a
  * sessão já chega pronta em `consumer`, sem nenhum clique interno.
  */
 export const useSignInMutations = (
-  home: string,
+  { isOpen, finish }: SignInDrawerRoute,
   {
     onCodeRequested,
     goToCompleteProfile,
@@ -36,39 +40,35 @@ export const useSignInMutations = (
   }: SignInMutationsHandlers,
   consumer: Consumer | null
 ) => {
-  const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
   const request = useRequestOtp()
   const verify = useVerifyOtp()
   const requestLink = useRequestPhoneLink()
   const verifyLink = useVerifyPhoneLink()
   const completeProfile = useCompleteProfile()
-  const returnTo = searchParams.get('returnTo')
-  const destination =
-    returnTo?.startsWith('/') && !returnTo.startsWith('//') ? returnTo : home
-
-  const goHome = useCallback(
-    () => void navigate(destination, { replace: true }),
-    [destination, navigate]
-  )
 
   const handleLoggedIn = useCallback(
     (consumer: Consumer) => {
       if (consumer.profileCompletedAt) {
-        goHome()
+        finish()
         return
       }
       goToCompleteProfile(resolveProfileName(consumer.name))
     },
-    [goHome, goToCompleteProfile]
+    [finish, goToCompleteProfile]
   )
 
+  /* WHY: a gaveta vive montada no layout da loja; a sessão que já existe só
+     conta quando ela abre (retorno do Google, link antigo com conta ativa). */
   const handledInitialSession = useRef(false)
   useEffect(() => {
+    if (!isOpen) {
+      handledInitialSession.current = false
+      return
+    }
     if (handledInitialSession.current || !consumer) return
     handledInitialSession.current = true
     handleLoggedIn(consumer)
-  }, [consumer, handleLoggedIn])
+  }, [consumer, handleLoggedIn, isOpen])
 
   const requestCode = (credentials: OtpCredentials) =>
     request.mutate(credentials, { onSuccess: onCodeRequested })
@@ -80,7 +80,7 @@ export const useSignInMutations = (
     requestLink.mutate({ phone }, { onSuccess: onPhoneCodeRequested })
 
   const verifyPhoneCode = (phone: string, code: string) =>
-    verifyLink.mutate({ phone, code }, { onSuccess: goHome })
+    verifyLink.mutate({ phone, code }, { onSuccess: finish })
 
   /**
    * Fecha o cadastro. O nome sempre é salvo; o telefone é o que decide o
@@ -91,7 +91,7 @@ export const useSignInMutations = (
     completeProfile.mutate(
       { name },
       {
-        onSuccess: () => (phone ? requestPhoneCode(phone) : goHome()),
+        onSuccess: () => (phone ? requestPhoneCode(phone) : finish()),
       }
     )
 
@@ -102,7 +102,6 @@ export const useSignInMutations = (
     verifyCode,
     isVerifying: verify.isPending,
     verifyFailed: verify.isError,
-    googleFailed: searchParams.get('googleError') === '1',
     requestPhoneCode,
     isRequestingPhoneCode: requestLink.isPending,
     requestPhoneCodeFailed: requestLink.isError,
@@ -112,6 +111,6 @@ export const useSignInMutations = (
     finishProfile,
     isFinishingProfile: completeProfile.isPending || requestLink.isPending,
     finishProfileFailed: completeProfile.isError,
-    skipPhone: goHome,
+    skipPhone: finish,
   }
 }

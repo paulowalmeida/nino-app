@@ -40,42 +40,46 @@ export const SignInIdentifyForm = () => {
   }
 
   return (
-    <Box
-      as="form"
-      className={motion.riseIn}
-      style={riseDelay(60)}
-      onSubmit={handleSubmit}
-    >
-      <Heading level={1} className={styles.signInIdentifyFormTitle}>
+    <Box as="form" onSubmit={handleSubmit}>
+      <Heading
+        level={1}
+        className={`${motion.land} ${styles.signInIdentifyFormTitle}`}
+      >
         {isEmail ? 'Qual é o seu e-mail?' : 'Qual é o seu celular?'}
       </Heading>
-      <Text size="sm" className={styles.signInIdentifyFormSubtitle}>
+      <Text
+        size="sm"
+        className={`${motion.deal} ${styles.signInIdentifyFormSubtitle}`}
+        style={riseDelay(120)}
+      >
         Mandaremos um código de 6 dígitos para confirmar que é você.
       </Text>
 
-      {isEmail ? (
-        <Input
-          type="email"
-          size="lg"
-          autoFocus
-          aria-label="E-mail"
-          autoComplete="email"
-          placeholder="voce@email.com"
-          className={styles.signInIdentifyFormField}
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-      ) : (
-        <PhoneInput
-          size="lg"
-          autoFocus
-          aria-label="Celular"
-          autoComplete="tel"
-          className={styles.signInIdentifyFormField}
-          value={phone}
-          onChange={(event) => setPhone(event.target.value)}
-        />
-      )}
+      <Box className={motion.deal} style={riseDelay(165)}>
+        {isEmail ? (
+          <Input
+            type="email"
+            size="lg"
+            autoFocus
+            aria-label="E-mail"
+            autoComplete="email"
+            placeholder="voce@email.com"
+            className={styles.signInIdentifyFormField}
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        ) : (
+          <PhoneInput
+            size="lg"
+            autoFocus
+            aria-label="Celular"
+            autoComplete="tel"
+            className={styles.signInIdentifyFormField}
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+          />
+        )}
+      </Box>
 
       {requestFailed && (
         <Alert variant="error" className={styles.alert}>
@@ -83,22 +87,26 @@ export const SignInIdentifyForm = () => {
         </Alert>
       )}
 
-      <Button
-        type="submit"
-        className={`${motion.press} ${styles.cta}`}
-        disabled={!ready || isRequesting}
-      >
-        {isRequesting ? 'Enviando…' : 'Enviar código'}
-      </Button>
+      <Box className={motion.deal} style={riseDelay(210)}>
+        <Button
+          type="submit"
+          className={`${motion.press} ${styles.cta}`}
+          disabled={!ready || isRequesting}
+        >
+          {isRequesting ? 'Enviando…' : 'Enviar código'}
+        </Button>
+      </Box>
 
-      <Button
-        type="button"
-        variant="ghost"
-        className={`${motion.press} ${styles.signInIdentifyFormSecondary}`}
-        onClick={goToMethods}
-      >
-        Entrar de outro jeito
-      </Button>
+      <Box className={motion.deal} style={riseDelay(255)}>
+        <Button
+          type="button"
+          variant="ghost"
+          className={`${motion.press} ${styles.signInIdentifyFormSecondary}`}
+          onClick={goToMethods}
+        >
+          Entrar de outro jeito
+        </Button>
+      </Box>
     </Box>
   )
 }

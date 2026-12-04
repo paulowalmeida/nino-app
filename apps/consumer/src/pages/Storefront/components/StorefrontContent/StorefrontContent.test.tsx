@@ -15,6 +15,10 @@ vi.mock('react-router', () => ({
   useNavigate: () => vi.fn(),
   useParams: () => ({ slug: 'pizzaria' }),
 }))
+vi.mock(
+  '@pages/Storefront/hooks/useStorefrontPanelFromUrl/useStorefrontPanelFromUrl',
+  () => ({ useStorefrontPanelFromUrl: vi.fn() })
+)
 vi.mock('@hooks/useStoreHome/useStoreHome', () => ({
   useStoreHome: () => ({
     showBanner: true,

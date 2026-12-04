@@ -1,5 +1,4 @@
 export const useSignInFacadeMock = {
-  home: '/padaria-boa',
   store: { id: 'store-1', name: 'Padaria Boa' },
   consumer: null,
   step: 'identify' as const,

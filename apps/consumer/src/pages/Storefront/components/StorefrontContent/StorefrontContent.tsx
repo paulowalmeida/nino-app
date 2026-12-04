@@ -28,6 +28,7 @@ import { useDockedHeader } from '@pages/Storefront/hooks/useDockedHeader/useDock
 import { useImagePreload } from '@pages/Storefront/hooks/useImagePreload/useImagePreload'
 import { useStorefrontFacade } from '@pages/Storefront/facades/useStorefrontFacade/useStorefrontFacade'
 import { useStoreHome } from '@hooks/useStoreHome/useStoreHome'
+import { useStorefrontPanelFromUrl } from '@pages/Storefront/hooks/useStorefrontPanelFromUrl/useStorefrontPanelFromUrl'
 import { resolveSlug } from '@utils/resolve-slug'
 import { riseDelay } from '@utils/rise-delay'
 import { primaryImage } from '@utils/menu-image'
@@ -61,6 +62,7 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
   )
   const { visibleSections } = home
   const blocks = useStoreHome()
+  useStorefrontPanelFromUrl()
   const tint = storeThemePrimaryColor(home.store)
   const bannerUrl = blocks.showBanner ? storeThemeBannerUrl(home.store) : null
   const logoUrl = storeThemeLogoUrl(home.store)
@@ -185,6 +187,9 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
       <FooterNav
         base={base}
         cartCount={home.cartCount}
+        isCartOpen={home.isCartOpen}
+        isSearchOpen={home.isSearchOpen}
+        isCouponsOpen={home.isCouponsOpen}
         onOpenCart={() => home.setCartOpen(true)}
         onOpenSearch={
           blocks.showSearch && home.sections.length > 0

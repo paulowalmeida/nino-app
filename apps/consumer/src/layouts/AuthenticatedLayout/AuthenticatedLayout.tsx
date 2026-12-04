@@ -2,6 +2,7 @@ import { Navigate, Outlet, useLocation, useParams } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
+import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 
 export const AuthenticatedLayout = () => {
   const { slug } = useParams()
@@ -19,10 +20,10 @@ export const AuthenticatedLayout = () => {
   }
 
   if (!consumer) {
-    const signIn = slug ? `/${slug}/entrar` : '/entrar'
+    const home = slug ? `/${slug}` : '/'
     const returnTo = `${location.pathname}${location.search}${location.hash}`
 
-    return <Navigate to={signIn} replace state={{ returnTo }} />
+    return <Navigate to={buildSignInHref(home, returnTo)} replace />
   }
 
   return <Outlet />

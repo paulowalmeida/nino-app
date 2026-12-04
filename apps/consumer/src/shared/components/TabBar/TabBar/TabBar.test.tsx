@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TabBar } from './TabBar'
@@ -44,6 +44,12 @@ vi.mock('@shared/hooks/useStoreTint/useStoreTint', () => ({
 vi.mock('@shared/hooks/useLogout/useLogout', () => ({
   useLogout: () => ({ mutate: vi.fn(), isPending: false }),
 }))
+
+const LocationProbe = () => {
+  const { pathname, search } = useLocation()
+
+  return <p data-testid="location">{`${pathname}${search}`}</p>
+}
 
 describe('TabBar', () => {
   beforeEach(() => {
@@ -152,5 +158,35 @@ describe('TabBar', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: 'Avisos' })).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: 'Perfil' })).toBeInTheDocument()
+  })
+
+  it('opens the sign-in drawer straight from Perfil for a visitor', () => {
+    render(
+      <MemoryRouter initialEntries={['/demo']}>
+        <TabBar base="/demo" />
+        <LocationProbe />
+      </MemoryRouter>
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Perfil' }))
+
+    expect(screen.getByTestId('location')).toHaveTextContent('/demo?entrar=1')
+    expect(screen.queryByText('Sair da conta')).not.toBeInTheDocument()
+  })
+
+  it('opens the account drawer from Perfil for a logged consumer', async () => {
+    sessionState.consumer = consumerMock
+
+    render(
+      <MemoryRouter initialEntries={['/demo']}>
+        <TabBar base="/demo" />
+        <LocationProbe />
+      </MemoryRouter>
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Perfil' }))
+
+    expect(await screen.findByText('Sair da conta')).toBeInTheDocument()
+    expect(screen.getByTestId('location')).toHaveTextContent('/demo')
   })
 })

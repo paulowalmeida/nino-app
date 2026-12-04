@@ -1,7 +1,6 @@
 import type { Consumer } from '@custom_types/consumer/consumer'
 
 export const useSignInMutationsMock = {
-  home: '/padaria-boa',
   credentials: { phone: '+5511987654321' },
   code: '482913',
   phone: '+5511987654321',

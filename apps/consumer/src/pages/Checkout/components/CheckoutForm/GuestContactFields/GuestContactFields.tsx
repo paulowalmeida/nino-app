@@ -11,6 +11,7 @@ import { Text } from '@nino/ds/components/Text'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { isCompletePhone } from '@utils/phone'
+import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 
 import styles from './GuestContactFields.module.css'
 
@@ -23,8 +24,7 @@ export const GuestContactFields = ({
   const { register, errors, control } = useCheckoutFacade(checkout)
   const phone = useWatch({ control, name: 'guestPhone' }) ?? ''
   const base = slug ? `/${slug}` : ''
-  const returnTo = `${base}/checkout`
-  const signInHref = `${base}/entrar?returnTo=${encodeURIComponent(returnTo)}`
+  const signInHref = buildSignInHref(`${base}/checkout`)
 
   return (
     <Box className={styles.block}>

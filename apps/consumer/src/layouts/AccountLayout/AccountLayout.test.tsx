@@ -8,6 +8,9 @@ import { useAccountLayoutFacadeMock } from './facades/useAccountLayoutFacade/use
 import { AccountLayout } from './AccountLayout'
 
 vi.mock('./facades/useAccountLayoutFacade/useAccountLayoutFacade')
+vi.mock('./hooks/useAccountShortcuts/useAccountShortcuts', () => ({
+  useAccountShortcuts: () => ({}),
+}))
 vi.mock('./components/AccountHeader/AccountHeader', () => ({
   AccountHeader: () => <p>Header da conta</p>,
 }))
@@ -28,7 +31,6 @@ const renderLayout = (path = '/conta') =>
         <Route element={<AccountLayout />}>
           <Route path="/conta" element={<p>Área privada</p>} />
         </Route>
-        <Route path="/entrar" element={<p>Tela de entrada</p>} />
       </Routes>
     </MemoryRouter>
   )

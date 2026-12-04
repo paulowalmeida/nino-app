@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
+import { Button } from '@nino/ds/components/Button'
 import { Heading } from '@nino/ds/components/Heading'
 import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
+import { AccountDrawer } from '@shared/components/AccountDrawer/AccountDrawer'
 import { useAccountLayoutFacade } from '../../facades/useAccountLayoutFacade/useAccountLayoutFacade'
 import { firstName } from '@shared/utils/consumer-name/consumer-name'
 import { greeting } from '@shared/utils/greeting/greeting'
@@ -18,7 +21,8 @@ const since = new Intl.DateTimeFormat('pt-BR', {
 
 export const AccountHeader = () => {
   const { slug } = useParams()
-  const home = slug ? `/${slug}` : '/'
+  const base = slug ? `/${slug}` : ''
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const { consumer } = useAccountLayoutFacade()
 
@@ -27,14 +31,29 @@ export const AccountHeader = () => {
   const name = consumer.profileCompletedAt ? firstName(consumer.name) : null
 
   return (
-    <Box as="header" className={`${motion.deal} ${styles.accountHeader}`}>
+    <Box
+      as="header"
+      direction="row"
+      className={`${motion.deal} ${styles.accountHeader}`}
+    >
       <Link
-        to={home}
+        to={base || '/'}
         className={`${motion.press} ${styles.back}`}
         aria-label="Voltar para a loja"
       >
         <Icon name="arrow-left" />
       </Link>
+
+      <Button
+        type="button"
+        variant="ghost"
+        className={`${motion.press} ${styles.menu}`}
+        onClick={() => setIsMenuOpen(true)}
+        aria-label="Abrir seções da conta"
+        aria-expanded={isMenuOpen}
+      >
+        <Icon name="menu" />
+      </Button>
 
       <Box className={styles.identity}>
         <Heading
@@ -50,6 +69,12 @@ export const AccountHeader = () => {
           na casa desde {since.format(new Date(consumer.createdAt))}
         </Text>
       </Box>
+
+      <AccountDrawer
+        open={isMenuOpen}
+        onOpenChange={setIsMenuOpen}
+        base={base}
+      />
     </Box>
   )
 }

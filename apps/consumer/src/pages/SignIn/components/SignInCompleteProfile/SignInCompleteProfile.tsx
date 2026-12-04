@@ -52,23 +52,28 @@ export const SignInCompleteProfile = () => {
   }
 
   return (
-    <Box
-      as="form"
-      className={motion.riseIn}
-      style={riseDelay(60)}
-      onSubmit={handleSubmit}
-    >
-      <Heading level={1} className={styles.signInCompleteProfileTitle}>
+    <Box as="form" onSubmit={handleSubmit}>
+      <Heading
+        level={1}
+        className={`${motion.land} ${styles.signInCompleteProfileTitle}`}
+      >
         {imported ? 'Confirme seus dados' : 'Como podemos te chamar?'}
       </Heading>
-      <Text size="sm" className={styles.signInCompleteProfileSubtitle}>
+      <Text
+        size="sm"
+        className={`${motion.deal} ${styles.signInCompleteProfileSubtitle}`}
+        style={riseDelay(120)}
+      >
         {imported
           ? 'Trouxemos o que deu do Google. Ajuste se precisar.'
           : 'Só isso e você já pode pedir.'}
       </Text>
 
       {imported && (
-        <Box className={styles.identity}>
+        <Box
+          className={`${motion.deal} ${styles.identity}`}
+          style={riseDelay(165)}
+        >
           {consumer?.photoUrl && (
             <img
               src={consumer.photoUrl}
@@ -88,33 +93,37 @@ export const SignInCompleteProfile = () => {
         </Box>
       )}
 
-      <FormField
-        label="Nome"
-        required
-        className={styles.signInCompleteProfileField}
-      >
-        <Input
-          size="lg"
-          autoFocus
-          autoComplete="name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-      </FormField>
-
-      {!hasPhone && (
+      <Box className={motion.deal} style={riseDelay(210)}>
         <FormField
-          label="Telefone (opcional agora)"
+          label="Nome"
+          required
           className={styles.signInCompleteProfileField}
-          helperText="É por ele que a loja confirma o pedido e o entregador te acha."
         >
-          <PhoneInput
+          <Input
             size="lg"
-            autoComplete="tel"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
+            autoFocus
+            autoComplete="name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
           />
         </FormField>
+      </Box>
+
+      {!hasPhone && (
+        <Box className={motion.deal} style={riseDelay(255)}>
+          <FormField
+            label="Telefone (opcional agora)"
+            className={styles.signInCompleteProfileField}
+            helperText="É por ele que a loja confirma o pedido e o entregador te acha."
+          >
+            <PhoneInput
+              size="lg"
+              autoComplete="tel"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+            />
+          </FormField>
+        </Box>
       )}
 
       {finishProfileFailed && (
@@ -123,13 +132,15 @@ export const SignInCompleteProfile = () => {
         </Alert>
       )}
 
-      <Button
-        type="submit"
-        className={`${motion.press} ${styles.cta}`}
-        disabled={!ready || isFinishingProfile}
-      >
-        {isFinishingProfile ? 'Salvando…' : 'Continuar'}
-      </Button>
+      <Box className={motion.deal} style={riseDelay(300)}>
+        <Button
+          type="submit"
+          className={`${motion.press} ${styles.cta}`}
+          disabled={!ready || isFinishingProfile}
+        >
+          {isFinishingProfile ? 'Salvando…' : 'Continuar'}
+        </Button>
+      </Box>
     </Box>
   )
 }

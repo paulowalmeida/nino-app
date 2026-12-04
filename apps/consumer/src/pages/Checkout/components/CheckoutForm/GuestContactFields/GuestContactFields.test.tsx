@@ -39,6 +39,6 @@ describe('GuestContactFields', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: /recuperar dados/i })
-    ).toHaveAttribute('href', '/entrar?returnTo=%2Fcheckout')
+    ).toHaveAttribute('href', '/checkout?entrar=1')
   })
 })

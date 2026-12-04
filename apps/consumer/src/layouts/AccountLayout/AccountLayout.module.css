@@ -9,19 +9,15 @@
 }
 
 .accountLayoutBody {
-  @apply lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start lg:gap-8;
-  padding-top: calc(2rem + env(safe-area-inset-top));
-}
-
-@media (min-width: 1024px) {
-  .accountLayoutBody {
-    padding-top: 1.5rem;
-  }
+  @apply flex flex-col pt-1;
+  @apply min-[769px]:grid min-[769px]:grid-cols-[13rem_minmax(0,1fr)];
+  @apply min-[769px]:items-start min-[769px]:gap-6 min-[769px]:pt-6;
+  @apply lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8;
 }
 
 .accountLayoutPanel {
   @apply min-w-0 flex-1;
-  @apply lg:rounded-5 lg:border lg:border-border lg:bg-surface-raised;
-  @apply lg:shadow-warm-sm;
+  @apply min-[769px]:rounded-5 min-[769px]:border min-[769px]:border-border;
+  @apply min-[769px]:bg-surface-raised min-[769px]:shadow-warm-sm;
   min-height: min(42rem, calc(100dvh - 8rem));
 }

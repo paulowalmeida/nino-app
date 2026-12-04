@@ -7,8 +7,13 @@
 }
 
 .tabBarTab {
-  @apply flex h-full flex-1 flex-col items-center justify-center gap-1;
+  @apply flex h-full flex-1 flex-col items-center justify-center gap-0.5;
   @apply min-h-12 text-fg-subtle transition-colors;
+}
+
+/* o ícone de toda aba ocupa a caixa do anel do Início: rótulos na mesma linha */
+.tabBarTab > :first-child {
+  @apply flex h-9 items-center justify-center;
 }
 
 .tabOn {
@@ -22,13 +27,7 @@
 
 .homeRing {
   @apply flex h-9 w-9 items-center justify-center rounded-3 border;
-  @apply transition-all;
-  border-color: color-mix(
-    in srgb,
-    var(--store-tint, var(--color-brand)) 40%,
-    transparent
-  );
-  color: var(--store-tint, var(--color-brand));
+  @apply border-transparent transition-all;
 }
 
 .homeOn .homeRing {

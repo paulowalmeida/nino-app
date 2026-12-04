@@ -1,48 +1,35 @@
 @reference "@nino/ds/globals.css";
 
-/* CONSTRAINT: só desktop — no celular quem lista as gavetas é a
- * `AccountDrawer` da barra, e duplicar aqui ensinaria dois caminhos para o
- * mesmo menu. Ambas leem de `ACCOUNT_SECTIONS`.
+/* CONSTRAINT: a partir de 769px, onde a barra de baixo some. Abaixo disso as
+ * seções moram na `AccountDrawer`, aberta pelo header da conta ou pelo Perfil
+ * da barra. Ambas leem de `ACCOUNT_SECTIONS`.
  */
 .accountNav {
   @apply hidden;
-  @apply lg:mx-0 lg:mb-0 lg:flex lg:w-56 lg:shrink-0 lg:flex-col lg:px-0;
-  @apply lg:sticky lg:top-24;
+  @apply min-[769px]:sticky min-[769px]:top-24 min-[769px]:flex;
+  @apply min-[769px]:flex-col;
 }
 
 .accountNavList {
-  @apply flex gap-2 overflow-x-auto pb-2;
-  @apply lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0;
-  scrollbar-width: none;
-}
-
-.accountNavList::-webkit-scrollbar {
-  display: none;
+  @apply flex flex-col gap-1;
 }
 
 .accountNavItem {
-  @apply shrink-0 lg:shrink;
+  @apply min-w-0;
 }
 
 .accountNavLink {
-  @apply flex h-11 items-center gap-2.5 rounded-full border border-black/[0.08];
-  @apply bg-surface-page px-4 text-sm font-semibold text-fg-muted;
-  @apply whitespace-nowrap transition-colors;
-  @apply hover:border-accent-peach hover:text-brand-strong;
-  @apply lg:h-12 lg:w-full lg:rounded-3 lg:border-transparent;
-  @apply lg:bg-transparent lg:px-3.5 lg:py-2.5;
+  @apply flex h-12 w-full items-center gap-2.5 rounded-3;
+  @apply px-3.5 py-2.5 text-sm font-semibold text-fg-muted;
+  @apply whitespace-nowrap transition-colors hover:text-brand-strong;
 }
 
 .linkOn {
-  @apply border-transparent bg-brand text-fg-on-brand;
-  @apply hover:border-transparent hover:text-fg-on-brand;
-  @apply lg:relative lg:bg-surface-raised lg:text-fg-strong lg:shadow-xs;
-  @apply lg:hover:border-transparent;
+  @apply relative bg-surface-raised text-fg-strong shadow-xs;
 }
 
 .linkOn::before {
   content: '';
-  @apply hidden lg:block;
   @apply absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-brand;
 }
 
@@ -55,13 +42,12 @@
 }
 
 .soon {
-  @apply hidden text-2xs font-bold uppercase tracking-[0.1em];
-  @apply text-fg-faintest lg:block;
+  @apply text-2xs font-bold uppercase tracking-[0.1em] text-fg-faintest;
 }
 
 .logout {
-  @apply mt-2 hidden h-auto w-full items-center gap-2.5 rounded-3 px-3;
+  @apply mt-2 flex h-auto w-full items-center gap-2.5 rounded-3 px-3;
   @apply py-2.5 text-sm font-semibold text-fg-muted transition-colors;
-  @apply hover:text-brand-strong lg:flex;
+  @apply hover:text-brand-strong;
   @apply disabled:cursor-not-allowed disabled:opacity-dim;
 }
