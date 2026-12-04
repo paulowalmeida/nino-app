@@ -14,15 +14,18 @@
 }
 
 .imageButton {
-  @apply min-h-0 w-full flex-1 cursor-zoom-out;
+  @apply flex min-h-0 w-full flex-1 cursor-zoom-out;
 }
 
+/* WHY: o wrapper do Image é grid com linha auto, que cresce até a altura
+ * natural da foto e anula o object-contain; a linha precisa caber no espaço.
+ */
 .imageWrap {
-  @apply h-full w-full;
+  @apply min-h-0 w-full flex-1 grid-cols-1 grid-rows-1;
 }
 
 .image {
-  @apply h-full w-full object-contain;
+  @apply h-full min-h-0 w-full object-contain;
 }
 
 /* WHY: a faixa escura sob a imagem ampliada é onde o iFood e similares dizem
