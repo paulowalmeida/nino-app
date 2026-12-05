@@ -56,9 +56,7 @@ export const OrderTracking = () => {
   return (
     <Box className={styles.orderTrackingPage}>
       <Box className={styles.orderTrackingShell}>
-        <Box
-          className={`${styles.hero} ${order.status === 'CANCELLED' ? styles.heroCancelled : ''}`}
-        >
+        <Box className={styles.hero}>
           <OrderTrackingHeader
             backHref={backHref}
             orderNumber={order.orderNumber}
