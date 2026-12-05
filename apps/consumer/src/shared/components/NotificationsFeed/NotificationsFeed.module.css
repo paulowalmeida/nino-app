@@ -5,68 +5,61 @@
 }
 
 .feedList {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col divide-y divide-border;
 }
 
 .listSpaced {
   @apply mt-6;
 }
 
-.orderCard {
-  @apply gap-4 rounded-4 border border-border bg-surface-raised p-4 sm:p-5;
+.sectionLabel {
+  @apply pb-2 text-xs font-bold uppercase tracking-[0.08em] text-fg-faint;
 }
 
-.resolvedCard {
-  @apply bg-surface-2;
-}
-
-.orderMain {
-  @apply gap-3;
+/* WHY: linha inteira clicável, sem cartão: a gaveta é uma lista de pedidos,
+   não uma pilha de caixas. */
+.orderRow {
+  @apply flex items-center gap-3 py-3;
+  @apply rounded-2 transition-colors hover:bg-surface-1;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand;
 }
 
 .orderIcon {
-  @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-full;
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full;
   @apply bg-brand-soft text-brand-strong;
 }
 
-.resolvedCard .orderIcon {
-  @apply bg-surface-raised text-fg-subtle;
+.resolvedRow .orderIcon {
+  @apply bg-surface-2 text-fg-subtle;
 }
 
 .orderCopy {
-  @apply min-w-0 flex-1;
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
 }
 
-.orderMeta {
-  @apply flex-wrap gap-2;
-}
-
-.orderReference {
-  @apply text-xs font-bold uppercase tracking-[0.1em] text-fg-faint;
-  font-variant-numeric: tabular-nums;
-}
-
-.unreadLabel {
-  @apply rounded-full bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-strong;
+.orderTitleLine {
+  @apply gap-2;
 }
 
 .orderTitle {
-  @apply mt-1 font-display text-lg font-extrabold leading-tight text-fg-muted;
+  @apply truncate text-sm font-bold text-fg-strong;
 }
 
-.orderBody {
-  @apply mt-1.5 text-sm leading-relaxed text-fg-subtle;
+.unreadDot {
+  @apply h-2 w-2 shrink-0 rounded-full bg-brand;
 }
 
-.orderTime {
-  @apply mt-2 block text-xs font-semibold text-fg-faint;
+.orderMetaLine {
+  @apply text-xs text-fg-subtle;
   font-variant-numeric: tabular-nums;
 }
 
-.cardLink {
-  @apply flex min-h-11 items-center justify-between border-t border-border pt-3;
-  @apply text-sm font-bold text-brand-strong transition-colors hover:text-brand;
-  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand;
+.orderReason {
+  @apply text-xs text-fg-muted;
+}
+
+.chevron {
+  @apply shrink-0 text-fg-faint;
 }
 
 .retentionNote {
@@ -96,7 +89,7 @@
   @apply md:hidden;
 }
 
-.cardSkeleton {
+.rowSkeleton {
   composes: nino-skeleton from global;
-  @apply h-48 rounded-4 bg-black/[0.06];
+  @apply my-3 h-12 rounded-2 bg-black/[0.06];
 }

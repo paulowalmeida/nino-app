@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
@@ -10,6 +11,10 @@ import { OrderTrackingHeader } from '@pages/order-tracking/components/OrderTrack
 import { OrderTrackingReassurance } from '@pages/order-tracking/components/OrderTrackingReassurance/OrderTrackingReassurance'
 import { OrderTrackingSteps } from '@pages/order-tracking/components/OrderTrackingSteps/OrderTrackingSteps'
 import { useOrderTrackingFacade } from '@pages/order-tracking/facades/useOrderTrackingFacade/useOrderTrackingFacade'
+import {
+  markGuestOrderSeen,
+  recordGuestOrderStatus,
+} from '@shared/lib/last-order/last-order'
 import { OrderTrackingSkeleton } from '@pages/OrderTracking/skeletons/OrderTrackingSkeleton/OrderTrackingSkeleton'
 
 import styles from './OrderTracking.module.css'
@@ -24,6 +29,16 @@ export const OrderTracking = () => {
     canAsk,
     done,
   } = useOrderTrackingFacade()
+  /* WHY: ver o pedido aqui é ver a novidade; a bolinha de Avisos apaga. */
+  const latestEventAt = order
+    ? (order.timeline.at(-1)?.at ?? order.createdAt)
+    : null
+  useEffect(() => {
+    if (!order || !latestEventAt) return
+    recordGuestOrderStatus(order.id, order.status, latestEventAt)
+    markGuestOrderSeen(order.id, latestEventAt)
+  }, [order, latestEventAt])
+
   const justPlaced =
     (useLocation().state as { justPlaced?: boolean } | null)?.justPlaced ===
     true

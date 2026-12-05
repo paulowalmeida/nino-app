@@ -17,7 +17,7 @@ import {
   markGuestOrderSeen,
   recordGuestOrderStatus,
 } from '@shared/lib/last-order/last-order'
-import { isTerminal, stageNote } from '@utils/order-journey'
+import { isTerminal } from '@utils/order-journey'
 
 import { StoreNotificationCard } from './components/StoreNotificationCard/StoreNotificationCard'
 import styles from './NotificationsFeed.module.css'
@@ -84,9 +84,12 @@ const FeedEmpty = ({ menuHref }: { menuHref: string }) => (
 )
 
 const OrderCardSkeleton = () => (
-  <Box className={styles.cardSkeleton} aria-label="Carregando pedido" />
+  <Box className={styles.rowSkeleton} aria-label="Carregando pedido" />
 )
 
+/* WHY: uma linha por pedido, inteira clicável — status, número e hora numa
+   olhada. O texto longo de cada etapa fica no acompanhamento; aqui só entra
+   o que muda a decisão (o motivo de um cancelamento). */
 const OrderCard = ({
   reference,
   pathSlug,
@@ -104,6 +107,8 @@ const OrderCard = ({
   } = useGuestOrderStatus(reference.orderId, reference.token, hasSession)
   const eventAt = order ? latestEventAt(order) : null
 
+  /* WHY: o "não lido" vem do que estava guardado ANTES de abrir a gaveta;
+     marcar como visto aqui só vale para a próxima abertura. */
   useEffect(() => {
     if (!order || !eventAt) return
     recordGuestOrderStatus(order.id, order.status, eventAt)
@@ -114,21 +119,20 @@ const OrderCard = ({
 
   if (isError || !order) {
     return (
-      <Box as="article" className={styles.orderCard}>
-        <Heading level={2} className={styles.orderTitle}>
-          Não foi possível atualizar este pedido
-        </Heading>
-        <Text className={styles.orderBody}>
-          Confira sua conexão ou abra os detalhes para tentar novamente.
-        </Text>
-        <Link
-          to={trackingHref(reference, pathSlug)}
-          className={styles.cardLink}
-        >
-          Abrir pedido
-          <Icon name="arrow-right" size="sm" />
-        </Link>
-      </Box>
+      <Link to={trackingHref(reference, pathSlug)} className={styles.orderRow}>
+        <Box className={styles.orderIcon} aria-hidden="true">
+          <Icon name="alert-circle" size="sm" />
+        </Box>
+        <Box className={styles.orderCopy}>
+          <Text as="span" className={styles.orderTitle}>
+            Não foi possível atualizar este pedido
+          </Text>
+          <Text as="span" className={styles.orderMetaLine}>
+            Toque para tentar de novo
+          </Text>
+        </Box>
+        <Icon name="chevron-right" size="sm" className={styles.chevron} />
+      </Link>
     )
   }
 
@@ -138,48 +142,43 @@ const OrderCard = ({
     reference.lastSeenEventAt !== undefined &&
     (!reference.lastSeenEventAt ||
       Date.parse(reference.lastSeenEventAt) < Date.parse(displayEventAt))
+  const cancelReason =
+    order.status === 'CANCELLED' ? order.cancellation?.reason : null
 
   return (
-    <Box
-      as="article"
-      className={`${styles.orderCard} ${resolved ? styles.resolvedCard : ''}`}
-      aria-labelledby={`order-${order.id}`}
+    <Link
+      to={trackingHref(reference, pathSlug)}
+      className={`${styles.orderRow} ${resolved ? styles.resolvedRow : ''}`}
+      aria-label={`Pedido #${order.orderNumber}: ${stageLabel(order.status)}${
+        unread ? ', nova atualização' : ''
+      }`}
     >
-      <Box direction="row" align="start" className={styles.orderMain}>
-        <Box className={styles.orderIcon} aria-hidden="true">
-          <Icon name={orderIcon(order.status)} size="md" />
-        </Box>
-        <Box className={styles.orderCopy}>
-          <Box direction="row" align="center" className={styles.orderMeta}>
-            <Text as="p" className={styles.orderReference}>
-              Pedido #{order.orderNumber}
-            </Text>
-            {unread && !resolved && (
-              <Text as="span" className={styles.unreadLabel}>
-                Nova atualização
-              </Text>
-            )}
-          </Box>
-          <Heading
-            level={2}
-            id={`order-${order.id}`}
-            className={styles.orderTitle}
-          >
-            {stageLabel(order.status)}
-          </Heading>
-          <Text as="p" className={styles.orderBody}>
-            {stageNote(order, order.status)}
-          </Text>
-          <time className={styles.orderTime} dateTime={displayEventAt}>
-            Atualizado em {orderDate.format(new Date(displayEventAt))}
-          </time>
-        </Box>
+      <Box className={styles.orderIcon} aria-hidden="true">
+        <Icon name={orderIcon(order.status)} size="sm" />
       </Box>
-      <Link to={trackingHref(reference, pathSlug)} className={styles.cardLink}>
-        {resolved ? 'Ver recibo e detalhes' : 'Acompanhar pedido'}
-        <Icon name="arrow-right" size="sm" />
-      </Link>
-    </Box>
+      <Box className={styles.orderCopy}>
+        <Box direction="row" align="center" className={styles.orderTitleLine}>
+          <Text as="span" className={styles.orderTitle}>
+            {stageLabel(order.status)}
+          </Text>
+          {unread && (
+            <Text as="span" className={styles.unreadDot} aria-hidden="true" />
+          )}
+        </Box>
+        <Text as="span" className={styles.orderMetaLine}>
+          #{order.orderNumber} ·{' '}
+          <time dateTime={displayEventAt}>
+            {orderDate.format(new Date(displayEventAt))}
+          </time>
+        </Text>
+        {cancelReason && (
+          <Text as="span" className={styles.orderReason}>
+            Motivo: {cancelReason}
+          </Text>
+        )}
+      </Box>
+      <Icon name="chevron-right" size="sm" className={styles.chevron} />
+    </Link>
   )
 }
 
@@ -212,7 +211,10 @@ export const NotificationsFeed = () => {
   return (
     <Box className={styles.notificationsFeed}>
       {orders.length > 0 && (
-        <Box className={styles.feedList} aria-label="Pedidos deste dispositivo">
+        <Box className={styles.feedList} aria-label="Seus pedidos">
+          <Text as="p" className={styles.sectionLabel}>
+            Seus pedidos
+          </Text>
           {orders.map((reference) => (
             <OrderCard
               key={reference.orderId}
@@ -232,6 +234,9 @@ export const NotificationsFeed = () => {
           }
           aria-label="Avisos da loja"
         >
+          <Text as="p" className={styles.sectionLabel}>
+            Avisos da loja
+          </Text>
           {notifications.map((notification) => (
             <StoreNotificationCard
               key={notification.id}

@@ -39,29 +39,16 @@ export const StoreNotificationCard = ({
   return (
     <Box
       as="article"
+      direction="row"
+      align="start"
       className={styles.storeNotificationCard}
       aria-labelledby={`store-${id}`}
     >
-      <Box
-        direction="row"
-        align="start"
-        className={styles.storeNotificationCardMain}
-      >
-        <Box className={styles.storeNotificationCardIcon} aria-hidden="true">
-          <Icon name={iconByType[type.name] ?? 'bell'} size="md" />
-        </Box>
-        <Box className={styles.copy}>
-          <Box
-            direction="row"
-            align="center"
-            className={styles.storeNotificationCardMeta}
-          >
-            {!readAt && (
-              <Text as="span" className={styles.unreadLabel}>
-                Nova
-              </Text>
-            )}
-          </Box>
+      <Box className={styles.storeNotificationCardIcon} aria-hidden="true">
+        <Icon name={iconByType[type.name] ?? 'bell'} size="sm" />
+      </Box>
+      <Box className={styles.copy}>
+        <Box direction="row" align="center" className={styles.titleLine}>
           <Heading
             level={2}
             id={`store-${id}`}
@@ -69,13 +56,20 @@ export const StoreNotificationCard = ({
           >
             {title}
           </Heading>
-          <Text as="p" className={styles.storeNotificationCardBody}>
-            {body}
-          </Text>
-          <time className={styles.time} dateTime={createdAt}>
-            {notificationDate.format(new Date(createdAt))}
-          </time>
+          {!readAt && (
+            <Text as="span" className={styles.unreadDot}>
+              <Text as="span" className="sr-only">
+                Nova
+              </Text>
+            </Text>
+          )}
         </Box>
+        <Text as="p" className={styles.storeNotificationCardBody}>
+          {body}
+        </Text>
+        <time className={styles.time} dateTime={createdAt}>
+          {notificationDate.format(new Date(createdAt))}
+        </time>
       </Box>
     </Box>
   )

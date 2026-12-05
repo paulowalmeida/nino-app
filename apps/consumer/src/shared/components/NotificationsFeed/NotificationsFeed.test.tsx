@@ -112,12 +112,7 @@ describe('NotificationsFeed', () => {
     )
 
     expect(
-      screen.getByRole('heading', {
-        name: 'Sua comida está sendo preparada',
-      })
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: 'Acompanhar pedido' })
+      screen.getByRole('link', { name: /Sua comida está sendo preparada/ })
     ).toHaveAttribute('href', '/pedido/order-1?token=token-1')
   })
 
@@ -146,11 +141,8 @@ describe('NotificationsFeed', () => {
     )
 
     expect(
-      screen.getByRole('link', { name: 'Ver recibo e detalhes' })
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole('link', { name: 'Acompanhar pedido' })
-    ).not.toBeInTheDocument()
+      screen.getByRole('link', { name: /Pedido #136/ })
+    ).toHaveAttribute('href', '/pedido/order-1?token=token-1')
   })
 
   it('shows the logged consumer active order via session, no token', () => {
@@ -186,7 +178,7 @@ describe('NotificationsFeed', () => {
 
     // Assert
     expect(
-      screen.getByRole('link', { name: 'Acompanhar pedido' })
+      screen.getByRole('link', { name: /Pedido #201/ })
     ).toHaveAttribute('href', '/pedido/order-2')
   })
 
