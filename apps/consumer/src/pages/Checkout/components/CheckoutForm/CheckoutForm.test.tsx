@@ -102,10 +102,7 @@ describe('CheckoutForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
 
     await waitFor(() => expect(trigger).toHaveBeenCalled())
-    expect(clearErrors).toHaveBeenCalledWith([
-      'guestName',
-      'guestPhone',
-    ])
+    expect(clearErrors).toHaveBeenCalledWith(['guestName', 'guestPhone'])
     expect(screen.getByText('channel')).toBeInTheDocument()
   })
 

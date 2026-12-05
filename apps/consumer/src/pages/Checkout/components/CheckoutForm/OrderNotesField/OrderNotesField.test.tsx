@@ -32,6 +32,6 @@ describe('OrderNotesField', () => {
       'maxlength',
       '140'
     )
-    expect(screen.getByText('Máximo de 140 caracteres')).toBeInTheDocument()
+    expect(screen.getByText('Opcional · até 140 caracteres')).toBeInTheDocument()
   })
 })

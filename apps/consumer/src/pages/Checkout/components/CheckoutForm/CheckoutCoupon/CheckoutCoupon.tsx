@@ -13,9 +13,13 @@ import { CheckoutCouponsDrawer } from './CheckoutCouponsDrawer/CheckoutCouponsDr
 
 import styles from './CheckoutCoupon.module.css'
 
+/* WHY: o campo de código mora dentro do painel; a entrada precisa dizer
+   que dá para digitar um, senão "nenhum cupom" soa como beco sem saída. */
 const availableSummary = (count: number) => {
-  if (count === 0) return 'Nenhum cupom vale para este pedido'
-  return count === 1 ? '1 cupom disponível' : `${count} cupons disponíveis`
+  if (count === 0) return 'Tem um código? Digite aqui'
+  return count === 1
+    ? '1 cupom disponível ou digite um código'
+    : `${count} cupons disponíveis ou digite um código`
 }
 
 export const CheckoutCoupon = ({ checkout }: { checkout?: CheckoutFacade }) => {
@@ -90,7 +94,7 @@ export const CheckoutCoupon = ({ checkout }: { checkout?: CheckoutFacade }) => {
           <Icon name="tag" size="sm" className={styles.entryIcon} />
           <Box className={styles.entryText}>
             <Text as="span" className={styles.entryTitle}>
-              Ver cupons
+              Adicionar cupom
             </Text>
             <Text as="span" className={styles.entrySummary}>
               {availableSummary(availableCount)}

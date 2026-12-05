@@ -38,9 +38,10 @@ describe('GuestContactFields', () => {
     expect(
       screen.getByLabelText(guestContactFieldsMock.phoneLabel)
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole('link', { name: /entrar/i })
-    ).toHaveAttribute('href', '/checkout?entrar=1')
+    expect(screen.getByRole('link', { name: /entrar/i })).toHaveAttribute(
+      'href',
+      '/checkout?entrar=1'
+    )
   })
 
   it('keeps the phone editable for an account without a confirmed phone', () => {

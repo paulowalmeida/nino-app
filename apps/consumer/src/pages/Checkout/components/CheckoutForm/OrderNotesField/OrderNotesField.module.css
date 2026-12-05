@@ -1,6 +1,0 @@
-@reference "@nino/ds/globals.css";
-
-/* WHY: sem sangria lateral, gatilho e campo ocupam a mesma largura. */
-.body {
-  @apply flex flex-col gap-2 pt-3;
-}

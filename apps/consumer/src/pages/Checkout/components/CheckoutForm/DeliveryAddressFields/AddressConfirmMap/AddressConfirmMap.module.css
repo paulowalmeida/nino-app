@@ -27,3 +27,15 @@
 .actions {
   @apply justify-end;
 }
+
+.addressLinePlaceholder {
+  @apply h-5 w-48 rounded-md;
+}
+
+.addressDetailPlaceholder {
+  @apply h-4 w-36 rounded-md;
+}
+
+.actionPlaceholder {
+  @apply h-10 w-36 rounded-full;
+}

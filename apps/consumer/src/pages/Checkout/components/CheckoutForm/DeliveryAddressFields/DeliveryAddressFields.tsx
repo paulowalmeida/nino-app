@@ -26,6 +26,7 @@ import type { MapPoint } from '@shared/types/address/map-point'
 import { brl } from '@utils/money'
 
 import { AddressConfirmMap } from './AddressConfirmMap/AddressConfirmMap'
+import { AddressConfirmMapSkeleton } from './AddressConfirmMap/AddressConfirmMapSkeleton'
 
 import styles from './DeliveryAddressFields.module.css'
 
@@ -364,7 +365,16 @@ export const DeliveryAddressFields = ({
               {selectionError}
             </Text>
           )}
-          {pickedAddress ? (
+          {/* WHY: a busca quase sempre termina no mapa; o carregamento já
+              mostra essa forma em vez de uma lista que talvez nem apareça. */}
+          {isLoadingAddresses && !pickedAddress ? (
+            <Box direction="column" gap={1.5} aria-live="polite">
+              <Text size="sm" color="muted">
+                Procurando {guestStreet}, {guestNumber}…
+              </Text>
+              <AddressConfirmMapSkeleton />
+            </Box>
+          ) : pickedAddress ? (
             <AddressConfirmMap
               address={pickedAddress}
               isUpdatingAddress={isUpdatingPinAddress}

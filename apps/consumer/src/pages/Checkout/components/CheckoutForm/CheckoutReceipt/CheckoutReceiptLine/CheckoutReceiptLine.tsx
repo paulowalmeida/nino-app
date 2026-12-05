@@ -66,11 +66,7 @@ export const CheckoutReceiptLine = ({ line }: { line: CartLine }) => {
       {hasDetails && isOpen && (
         <Box id={detailsId} className={styles.details}>
           {modifiers.map((modifier) => (
-            <Text
-              as="p"
-              key={modifier.optionId}
-              className={styles.detailRow}
-            >
+            <Text as="p" key={modifier.optionId} className={styles.detailRow}>
               <Text as="span">
                 {modifier.quantity > 1 && `${modifier.quantity}× `}
                 {modifier.name}

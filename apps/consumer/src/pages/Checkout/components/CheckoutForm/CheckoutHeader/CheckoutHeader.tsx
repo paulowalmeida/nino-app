@@ -9,17 +9,29 @@ import styles from './CheckoutHeader.module.css'
 
 type CheckoutHeaderProps = {
   backHref: string
+  /** Presente fora da primeira etapa: a seta volta uma etapa, não à loja. */
+  onBackStep?: () => void
   storeName: string
   storeLogoUrl?: string | null
 }
 
 export const CheckoutHeader = ({
   backHref,
+  onBackStep,
   storeName,
   storeLogoUrl,
 }: CheckoutHeaderProps) => (
   <Box as="header" direction="row" className={styles.checkoutHeader}>
-    <Link to={backHref} className={styles.back} aria-label="Voltar">
+    <Link
+      to={backHref}
+      className={styles.back}
+      aria-label={onBackStep ? 'Voltar à etapa anterior' : 'Voltar à loja'}
+      onClick={(event) => {
+        if (!onBackStep) return
+        event.preventDefault()
+        onBackStep()
+      }}
+    >
       <Icon name="arrow-left" />
     </Link>
     <Box className={styles.storeMark} aria-hidden="true">

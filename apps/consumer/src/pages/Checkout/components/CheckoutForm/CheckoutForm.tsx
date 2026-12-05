@@ -133,6 +133,7 @@ export const CheckoutForm = ({
         <>
           <CheckoutHeader
             backHref={backHref}
+            onBackStep={step > 0 ? goBack : undefined}
             storeName={storeName}
             storeLogoUrl={storeLogoUrl}
           />
@@ -160,8 +161,6 @@ export const CheckoutForm = ({
                   disabled={!isStoreOpen || isBelowMinimum}
                   continueDisabled={step === 0 && !contactReady}
                   isLastStep={isLastStep}
-                  canGoBack={step > 0}
-                  onBack={goBack}
                   onContinue={() => void goNext()}
                   checkout={facade}
                 />

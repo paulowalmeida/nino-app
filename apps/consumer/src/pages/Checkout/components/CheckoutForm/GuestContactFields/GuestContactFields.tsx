@@ -94,8 +94,8 @@ export const GuestContactFields = ({
           <Box className={styles.returningCopy}>
             <Text weight="semibold">Salvar ou recuperar seus dados</Text>
             <Text size="sm" color="muted">
-              Entre com e-mail ou Google: trazemos seus endereços, ou
-              guardamos estes dados para o próximo pedido.
+              Entre com e-mail ou Google: trazemos seus endereços, ou guardamos
+              estes dados para o próximo pedido.
             </Text>
           </Box>
           <Link
@@ -108,7 +108,6 @@ export const GuestContactFields = ({
           </Link>
         </Box>
       )}
-
     </Box>
   )
 }

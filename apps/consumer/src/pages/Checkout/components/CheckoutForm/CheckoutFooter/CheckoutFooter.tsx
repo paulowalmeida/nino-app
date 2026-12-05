@@ -12,8 +12,6 @@ type CheckoutFooterProps = {
   disabled: boolean
   continueDisabled?: boolean
   isLastStep?: boolean
-  canGoBack?: boolean
-  onBack?: () => void
   onContinue?: () => void
   checkout?: CheckoutFacade
 }
@@ -22,8 +20,6 @@ export const CheckoutFooter = ({
   disabled,
   continueDisabled = false,
   isLastStep = true,
-  canGoBack = false,
-  onBack,
   onContinue,
   checkout,
 }: CheckoutFooterProps) => {
@@ -41,16 +37,6 @@ export const CheckoutFooter = ({
         />
       </Box>
       <Box direction="row" gap={2} className={styles.checkoutFooterActions}>
-        {canGoBack && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={onBack}
-            className={styles.back}
-          >
-            Voltar
-          </Button>
-        )}
         {/* WHY: reaproveitar o mesmo <button> faz o clique em "Continuar"
             terminar como submit, porque o tipo vira 'submit' antes da ação
             padrão do clique; a key força um elemento novo. */}

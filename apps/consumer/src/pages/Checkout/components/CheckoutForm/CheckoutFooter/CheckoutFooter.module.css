@@ -33,10 +33,6 @@
   @apply h-11 flex-1 px-5 text-sm;
 }
 
-.back {
-  @apply h-11 px-4 text-sm;
-}
-
 /* WHY: >= 400px total e botão cabem lado a lado; abaixo, empilham para o
  * total não ser esmagado pelo botão. */
 @media (min-width: 400px) {
@@ -80,9 +76,5 @@
 
   .submit {
     @apply h-12 flex-1 text-base;
-  }
-
-  .back {
-    @apply h-12 px-5 text-base;
   }
 }

@@ -10,10 +10,7 @@ import { checkoutFooterMock } from './CheckoutFooter.mock'
 
 vi.mock('@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade')
 vi.mock('./CheckoutFooter.module.css', () => ({
-  default: new Proxy(
-    {},
-    { get: (_target, property: string) => property }
-  ),
+  default: new Proxy({}, { get: (_target, property: string) => property }),
 }))
 
 const mockFacade = () =>

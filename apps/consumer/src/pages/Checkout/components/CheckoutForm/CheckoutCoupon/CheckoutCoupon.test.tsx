@@ -37,9 +37,9 @@ describe('CheckoutCoupon', () => {
     withFacade({})
 
     render(<CheckoutCoupon />)
-    expect(screen.getByText('1 cupom disponível')).toBeInTheDocument()
+    expect(screen.getByText('1 cupom disponível ou digite um código')).toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: /Ver cupons/ }))
+    await userEvent.click(screen.getByRole('button', { name: /Adicionar cupom/ }))
     expect(
       await screen.findByRole('dialog', { name: 'Cupons' })
     ).toBeInTheDocument()
@@ -51,7 +51,7 @@ describe('CheckoutCoupon', () => {
     render(<CheckoutCoupon />)
 
     expect(
-      screen.getByText('Nenhum cupom vale para este pedido')
+      screen.getByText('Tem um código? Digite aqui')
     ).toBeInTheDocument()
   })
 

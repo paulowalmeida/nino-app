@@ -49,9 +49,6 @@
   }
 }
 
-
-
-
 .rule {
   @apply my-2 border-t border-border;
 }
@@ -64,7 +61,6 @@
   @apply flex items-center justify-between text-sm text-fg-muted;
   font-variant-numeric: tabular-nums;
 }
-
 
 /* WHY: o frete riscado prova o desconto; o "Grátis" em verde é o que o
  * cliente procura na revisão antes de confirmar.
