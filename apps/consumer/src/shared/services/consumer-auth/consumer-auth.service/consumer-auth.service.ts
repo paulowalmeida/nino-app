@@ -13,10 +13,13 @@ import { api } from '@shared/services/http/http.service'
  * responde "quem está logado" é o servidor, em `my/consumer`.
  */
 export const consumerAuthService = {
-  requestOtp: (credentials: OtpCredentials): Promise<{ message: string }> =>
-    api.create<OtpCredentials, { message: string }>(
+  requestOtp: (
+    credentials: OtpCredentials,
+    storeSlug?: string
+  ): Promise<{ message: string }> =>
+    api.create<OtpCredentials & { storeSlug?: string }, { message: string }>(
       'consumer/auth/otp/request',
-      credentials
+      { ...credentials, storeSlug }
     ),
   verifyOtp: (credentials: OtpCredentials, code: string): Promise<Consumer> =>
     api.create<OtpCredentials & { code: string }, Consumer>(
