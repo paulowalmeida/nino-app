@@ -18,7 +18,6 @@ export const CheckoutCouponsDrawer = ({
     coupon,
     couponBlockerOf,
     couponSuggestions,
-    zones,
     applyCouponCode,
     applyCoupon,
     isApplyingCoupon,
@@ -31,20 +30,15 @@ export const CheckoutCouponsDrawer = ({
       onOpenChange={onOpenChange}
       coupons={couponSuggestions}
       blockerOf={couponBlockerOf}
-      zones={zones}
       appliedId={coupon?.id}
       codeForm={{
         onSubmit: applyCouponCode,
         isLoading: isApplyingCoupon,
         error: couponError,
       }}
-      action={{
-        label: 'Aplicar cupom',
-        disabledWhenBlocked: true,
-        onSelect: (promotion) => {
-          applyCoupon(promotion)
-          onOpenChange(false)
-        },
+      onSelect={(promotion) => {
+        applyCoupon(promotion)
+        onOpenChange(false)
       }}
       emptyAvailable="Nenhum cupom vale para este pedido ainda."
       emptyUnavailable="Todos os cupons da loja valem para este pedido."

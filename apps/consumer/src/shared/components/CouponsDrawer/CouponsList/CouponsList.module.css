@@ -30,8 +30,8 @@
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
 }
 
-.chevron {
-  @apply shrink-0 text-fg-muted;
+.applyTag {
+  @apply shrink-0 text-xs font-semibold text-brand-strong;
 }
 
 .emptyState {

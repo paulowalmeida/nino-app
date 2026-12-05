@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
@@ -30,7 +29,9 @@ describe('CheckoutReceipt', () => {
 
     render(<CheckoutReceipt />)
 
-    expect(screen.getByRole('button')).toHaveTextContent('2 itens')
+    expect(
+      screen.getByRole('region', { name: 'Resumo do pedido' })
+    ).toHaveTextContent('2 itens')
     expect(screen.getByText('Resumo do pedido')).toBeInTheDocument()
   })
 
@@ -46,7 +47,6 @@ describe('CheckoutReceipt', () => {
     } as never)
 
     render(<CheckoutReceipt />)
-    await userEvent.click(screen.getByRole('button'))
 
     expect(screen.getByText('Grátis')).toBeInTheDocument()
     expect(screen.getByText(/R\$\s7,00/)).toHaveClass(/freeDeliveryWas/)
@@ -64,7 +64,6 @@ describe('CheckoutReceipt', () => {
     } as never)
 
     render(<CheckoutReceipt />)
-    await userEvent.click(screen.getByRole('button'))
 
     expect(
       screen.getByText('Frete grátis não vale para este endereço.')
@@ -86,7 +85,6 @@ describe('CheckoutReceipt', () => {
     } as never)
 
     render(<CheckoutReceipt />)
-    await userEvent.click(screen.getByRole('button'))
 
     expect(screen.getByText('Cupom VOLTA10')).toBeInTheDocument()
     expect(screen.getByText(/−\sR\$\s3,60/)).toBeInTheDocument()
@@ -106,7 +104,6 @@ describe('CheckoutReceipt', () => {
     } as never)
 
     render(<CheckoutReceipt />)
-    await userEvent.click(screen.getByRole('button'))
 
     expect(screen.getByText('Coca-Cola Lata · Brinde')).toBeInTheDocument()
     expect(screen.getByText('Grátis')).toBeInTheDocument()

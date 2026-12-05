@@ -37,9 +37,13 @@ describe('CheckoutCoupon', () => {
     withFacade({})
 
     render(<CheckoutCoupon />)
-    expect(screen.getByText('1 cupom disponível ou digite um código')).toBeInTheDocument()
+    expect(
+      screen.getByText('1 cupom disponível ou digite um código')
+    ).toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', { name: /Adicionar cupom/ }))
+    await userEvent.click(
+      screen.getByRole('button', { name: /Adicionar cupom/ })
+    )
     expect(
       await screen.findByRole('dialog', { name: 'Cupons' })
     ).toBeInTheDocument()
@@ -50,9 +54,7 @@ describe('CheckoutCoupon', () => {
 
     render(<CheckoutCoupon />)
 
-    expect(
-      screen.getByText('Tem um código? Digite aqui')
-    ).toBeInTheDocument()
+    expect(screen.getByText('Tem um código? Digite aqui')).toBeInTheDocument()
   })
 
   it('shows the applied coupon with swap and remove', async () => {

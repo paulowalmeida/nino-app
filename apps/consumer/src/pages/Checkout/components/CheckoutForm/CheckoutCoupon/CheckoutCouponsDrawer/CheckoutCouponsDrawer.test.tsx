@@ -29,7 +29,6 @@ const withFacade = (overrides: Record<string, unknown> = {}) =>
         ? { kind: 'minimum', missing: 10, progress: 67 }
         : null,
     couponSuggestions: [availableCouponMock, blockedCouponMock],
-    zones: [],
     applyCouponCode,
     applyCoupon,
     isApplyingCoupon: false,
@@ -43,12 +42,12 @@ const renderOpen = () =>
 describe('CheckoutCouponsDrawer', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('opens a coupon detail and applies it from there, closing the panel', async () => {
+  it('applies a tapped coupon and closes the panel', async () => {
     withFacade()
+
     renderOpen()
 
     await userEvent.click(screen.getByRole('button', { name: /Cupom VOLTA10/ }))
-    await userEvent.click(screen.getByRole('button', { name: 'Aplicar cupom' }))
 
     expect(applyCoupon).toHaveBeenCalledWith(availableCouponMock)
     expect(onOpenChange).toHaveBeenCalledWith(false)
@@ -56,16 +55,16 @@ describe('CheckoutCouponsDrawer', () => {
 
   it('does not let the customer apply a coupon that does not apply yet', async () => {
     withFacade()
+
     renderOpen()
 
     await userEvent.click(
       screen.getByRole('tab', { name: 'Indisponíveis (1)' })
     )
-    await userEvent.click(
-      screen.getByRole('button', { name: /Desconto no X-Tudo/ })
-    )
 
-    expect(screen.getByRole('button', { name: 'Aplicar cupom' })).toBeDisabled()
+    expect(
+      screen.queryByRole('button', { name: /Desconto no X-Tudo/ })
+    ).not.toBeInTheDocument()
     expect(
       screen.getAllByText(/Faltam R\$\s10,00 para usar/).length
     ).toBeGreaterThan(0)

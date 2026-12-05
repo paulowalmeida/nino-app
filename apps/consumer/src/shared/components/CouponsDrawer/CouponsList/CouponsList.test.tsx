@@ -7,7 +7,7 @@ import type { PublicPromotion } from '@custom_types/promotion/public-promotion.t
 import { CouponsList } from './CouponsList'
 import { listAvailableMock, listBlockedMock } from './CouponsList.mock'
 
-const onOpen = vi.fn()
+const onSelect = vi.fn()
 const onSubmit = vi.fn()
 
 const renderList = (props: Partial<Parameters<typeof CouponsList>[0]> = {}) =>
@@ -22,7 +22,7 @@ const renderList = (props: Partial<Parameters<typeof CouponsList>[0]> = {}) =>
       defaultTab="available"
       emptyAvailable="Nada disponível"
       emptyUnavailable="Nada indisponível"
-      onOpen={onOpen}
+      onSelect={onSelect}
       {...props}
     />
   )
@@ -41,12 +41,12 @@ describe('CouponsList', () => {
     ).toBeInTheDocument()
   })
 
-  it('opens the detail of the tapped coupon', async () => {
+  it('applies the tapped coupon straight from the list', async () => {
     renderList()
 
     await userEvent.click(screen.getByRole('button', { name: /Cupom VOLTA10/ }))
 
-    expect(onOpen).toHaveBeenCalledWith(listAvailableMock.id)
+    expect(onSelect).toHaveBeenCalledWith(listAvailableMock)
   })
 
   it('shows why an unavailable coupon does not apply, with progress', async () => {

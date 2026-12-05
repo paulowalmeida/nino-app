@@ -240,7 +240,7 @@ export const CheckoutForm = ({
                       </Box>
                     </dl>
                     <Box className={styles.mobileReceipt}>
-                      <CheckoutReceipt checkout={facade} defaultOpen />
+                      <CheckoutReceipt checkout={facade} />
                     </Box>
                   </Box>
                 )}

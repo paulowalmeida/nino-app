@@ -1,13 +1,7 @@
 @reference "@nino/ds/globals.css";
 
-/* WHY: resumo sem caixa, no papel da página. O Collapsible do DS pinta o
-   gatilho com surface-1/2/3; aqui eles seguem a página para não virar faixa. */
 .receipt {
-  @apply overflow-hidden;
-  --color-surface-raised: var(--color-surface-page);
-  --color-surface-1: var(--color-surface-page);
-  --color-surface-2: var(--color-surface-page);
-  --color-surface-3: var(--color-surface-page);
+  @apply flex flex-col gap-2;
 }
 
 .head {
@@ -23,16 +17,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-.toggle {
-  @apply shrink-0 text-xs font-bold text-brand-strong;
-}
-
 .items {
-  @apply flex flex-col gap-3 pt-2;
+  @apply flex flex-col gap-2;
 }
 
 .itemsList {
-  @apply flex flex-col gap-3;
+  @apply flex flex-col gap-2;
 }
 
 /* WHY: no desktop o resumo é `sticky`, e um pedido com muitos itens estourava
@@ -50,11 +40,11 @@
 }
 
 .rule {
-  @apply my-2 border-t border-border;
+  @apply my-1 border-t border-border;
 }
 
 .tally {
-  @apply flex flex-col gap-1.5;
+  @apply flex flex-col gap-1;
 }
 
 .tallyRow {

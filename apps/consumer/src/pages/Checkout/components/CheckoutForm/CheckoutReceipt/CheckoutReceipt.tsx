@@ -1,7 +1,4 @@
-import { useState } from 'react'
-
 import { Box } from '@nino/ds/components/Box'
-import { Collapsible } from '@nino/ds/components/Collapsible'
 import { Text } from '@nino/ds/components/Text'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
@@ -13,11 +10,8 @@ import styles from './CheckoutReceipt.module.css'
 
 export const CheckoutReceipt = ({
   checkout,
-  defaultOpen = false,
 }: {
   checkout?: CheckoutFacade
-  /** Abre aberto também no mobile, como na revisão antes de confirmar. */
-  defaultOpen?: boolean
 }) => {
   const {
     cartLines,
@@ -32,35 +26,19 @@ export const CheckoutReceipt = ({
     appliedGift,
     appliedPackage,
   } = useCheckoutFacade(checkout)
-  const [isOpen, setIsOpen] = useState(
-    () =>
-      defaultOpen ||
-      (window.matchMedia?.('(min-width: 1024px)').matches ?? false)
-  )
   const itemCount = cartLines.reduce((total, line) => total + line.quantity, 0)
   const hasZone = !!zone
 
   return (
-    <Collapsible
-      open={isOpen}
-      onOpenChange={setIsOpen}
-      className={styles.receipt}
-      trigger={
-        <>
-          <Text as="span" className={styles.head}>
-            <Text as="span" className={styles.checkoutReceiptLabel}>
-              Resumo do pedido
-            </Text>
-            <Text as="span" className={styles.checkoutReceiptCount}>
-              {itemCount} {itemCount === 1 ? 'item' : 'itens'} · {brl(subtotal)}
-            </Text>
-          </Text>
-          <Text as="span" className={styles.toggle}>
-            {isOpen ? 'Ocultar' : 'Ver itens'}
-          </Text>
-        </>
-      }
-    >
+    <Box as="section" className={styles.receipt} aria-label="Resumo do pedido">
+      <Text as="span" className={styles.head}>
+        <Text as="span" className={styles.checkoutReceiptLabel}>
+          Resumo do pedido
+        </Text>
+        <Text as="span" className={styles.checkoutReceiptCount}>
+          {itemCount} {itemCount === 1 ? 'item' : 'itens'} · {brl(subtotal)}
+        </Text>
+      </Text>
       <Box className={styles.items}>
         <Box className={styles.itemsList}>
           {cartLines.map((line) => (
@@ -126,6 +104,6 @@ export const CheckoutReceipt = ({
           )}
         </Box>
       </Box>
-    </Collapsible>
+    </Box>
   )
 }

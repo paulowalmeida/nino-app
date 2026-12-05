@@ -4,7 +4,6 @@ import type { KeyboardEvent } from 'react'
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
 import { EmptyState } from '@nino/ds/components/EmptyState'
-import { Icon } from '@nino/ds/components/Icon'
 import { Input } from '@nino/ds/components/Input'
 import { Tabs } from '@nino/ds/components/Tabs'
 import { Text } from '@nino/ds/components/Text'
@@ -27,7 +26,8 @@ type CouponsListProps = {
   defaultTab: 'available' | 'unavailable'
   emptyAvailable: string
   emptyUnavailable: string
-  onOpen: (id: string) => void
+  /** Sem ele a lista só mostra as ofertas (vitrine); com ele, tocar aplica. */
+  onSelect?: (promotion: PublicPromotion) => void
 }
 
 export const CouponsList = ({
@@ -38,7 +38,7 @@ export const CouponsList = ({
   defaultTab,
   emptyAvailable,
   emptyUnavailable,
-  onOpen,
+  onSelect,
 }: CouponsListProps) => {
   const [code, setCode] = useState('')
   const available = coupons.filter((item) => !blockerOf(item))
@@ -71,30 +71,42 @@ export const CouponsList = ({
           {emptyText}
         </EmptyState>
       )}
-      {items.map((promotion) => (
-        <li key={promotion.id}>
-          <button
-            type="button"
-            data-coupon-id={promotion.id}
-            className={styles.couponButton}
-            onClick={() => onOpen(promotion.id)}
-          >
-            <CouponCard promotion={promotion} blocker={blockerOf(promotion)}>
-              {appliedId === promotion.id ? (
-                <Text as="span" className={styles.appliedTag}>
-                  Aplicado
+      {items.map((promotion) => {
+        const blocker = blockerOf(promotion)
+        const isApplied = appliedId === promotion.id
+        const card = (
+          <CouponCard promotion={promotion} blocker={blocker}>
+            {isApplied ? (
+              <Text as="span" className={styles.appliedTag}>
+                Aplicado
+              </Text>
+            ) : (
+              onSelect &&
+              !blocker && (
+                <Text as="span" className={styles.applyTag}>
+                  Aplicar
                 </Text>
-              ) : (
-                <Icon
-                  name="chevron-right"
-                  size="sm"
-                  className={styles.chevron}
-                />
-              )}
-            </CouponCard>
-          </button>
-        </li>
-      ))}
+              )
+            )}
+          </CouponCard>
+        )
+
+        return (
+          <li key={promotion.id}>
+            {onSelect && !blocker && !isApplied ? (
+              <button
+                type="button"
+                className={styles.couponButton}
+                onClick={() => onSelect(promotion)}
+              >
+                {card}
+              </button>
+            ) : (
+              card
+            )}
+          </li>
+        )
+      })}
     </Box>
   )
 

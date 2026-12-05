@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
@@ -34,11 +34,13 @@ export const CheckoutCoupon = ({ checkout }: { checkout?: CheckoutFacade }) => {
   const [isDrawerOpen, setDrawerOpen] = useState(false)
 
   /* WHY: o cupom digitado chega depois da validação na API; quando ele entra
-   * no pedido, o painel já cumpriu o papel. */
+   * no pedido, o painel já cumpriu o papel. Ajuste no render, não em efeito. */
   const couponId = coupon?.id
-  useEffect(() => {
+  const [seenCouponId, setSeenCouponId] = useState(couponId)
+  if (couponId !== seenCouponId) {
+    setSeenCouponId(couponId)
     if (couponId) setDrawerOpen(false)
-  }, [couponId])
+  }
 
   const availableCount = couponSuggestions.filter(
     (promotion) => !couponBlockerOf(promotion)

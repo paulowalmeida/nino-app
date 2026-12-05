@@ -29,7 +29,6 @@ const withFacade = (focusedPromotionId: string | null) =>
       id === storefrontBlockedMock.id
         ? { kind: 'minimum', missing: 20, progress: 60 }
         : null,
-    deliveryZones: [],
     focusedPromotionId,
     setFocusedPromotionId,
     isCouponsOpen: false,
@@ -47,31 +46,15 @@ describe('StorefrontCouponsDrawer', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
-  it('opens on the detail page of the tapped offer', async () => {
+  it('opens on the tapped offer, showing it without applying anything', async () => {
     withFacade(storefrontAvailableMock.id)
 
     render(<StorefrontCouponsDrawer />)
 
     expect(
-      await screen.findByRole('dialog', { name: 'Detalhes do cupom' })
+      await screen.findByRole('dialog', { name: 'Cupons' })
     ).toBeInTheDocument()
-    expect(screen.getByText('Disponível para sua sacola')).toBeInTheDocument()
-    expect(screen.getByText('Toda a área de entrega')).toBeInTheDocument()
-  })
-
-  it('does not offer to apply the coupon, only to go back to the menu', async () => {
-    withFacade(storefrontBlockedMock.id)
-
-    render(<StorefrontCouponsDrawer />)
-
-    const action = await screen.findByRole('button', { name: 'Ver cardápio' })
-    expect(action).toBeEnabled()
-    expect(
-      screen.getByText('Você escolhe o cupom na revisão do pedido.')
-    ).toBeInTheDocument()
-
-    await userEvent.click(action)
-    expect(setFocusedPromotionId).toHaveBeenCalledWith(null)
+    expect(screen.queryByText('Aplicar')).not.toBeInTheDocument()
   })
 
   it('clears the focused offer when the panel closes', async () => {
