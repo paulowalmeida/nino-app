@@ -25,17 +25,18 @@
   @apply rounded-full bg-success-surface px-3 py-1 text-sm font-semibold text-success;
 }
 
-.disclosure {
-  @apply -mx-3;
-}
-
-.disclosureFields {
-  @apply flex flex-col gap-3;
+.neighborhoodRow {
+  @apply grid gap-3;
+  grid-template-columns: minmax(0, 18rem) 8.5rem;
 }
 
 @media (max-width: 420px) {
   .deliveryAddressFieldsRow {
     grid-template-columns: minmax(0, 1fr) 4.75rem;
+  }
+
+  .neighborhoodRow {
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
   }
 }
 

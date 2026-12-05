@@ -3,7 +3,6 @@ import type { ChangeEvent } from 'react'
 import { Controller, useWatch } from 'react-hook-form'
 import { Link, useParams } from 'react-router'
 
-import { Collapsible } from '@nino/ds/components/Collapsible'
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
 import { EmptyState } from '@nino/ds/components/EmptyState'
@@ -12,6 +11,7 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Input } from '@nino/ds/components/Input'
 import { MaskedInput } from '@nino/ds/components/MaskedInput'
 import { Text } from '@nino/ds/components/Text'
+import { Textarea } from '@nino/ds/components/Textarea'
 import { Heading } from '@nino/ds/components/Heading'
 import { RadioGroup } from '@nino/ds/components/RadioGroup'
 import { Spinner } from '@nino/ds/components/Spinner'
@@ -21,8 +21,6 @@ import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/u
 import { AddressSuggestionList } from '@shared/components/AddressSuggestionList/AddressSuggestionList'
 import { useStoreAddressSearch } from '@shared/hooks/useStoreAddressSearch/useStoreAddressSearch'
 import { brl } from '@utils/money'
-
-import { DisclosureTrigger } from '../DisclosureTrigger/DisclosureTrigger'
 
 import styles from './DeliveryAddressFields.module.css'
 
@@ -324,23 +322,7 @@ export const DeliveryAddressFields = ({
               </FormField>
             </Box>
 
-            <Collapsible
-              className={styles.disclosure}
-              trigger={
-                <DisclosureTrigger>Complemento ou referência</DisclosureTrigger>
-              }
-            >
-              <Box className={styles.disclosureFields}>
-                <Input
-                  placeholder="Apto, bloco ou ponto de referência"
-                  aria-label="Complemento ou ponto de referência"
-                  autoComplete="address-line2"
-                  {...guestFields.complement}
-                />
-              </Box>
-            </Collapsible>
-
-            <Box className={styles.deliveryAddressFieldsRow}>
+            <Box className={styles.neighborhoodRow}>
               <FormField error={errors.guestNeighborhood?.message}>
                 <Input
                   placeholder="Bairro"
@@ -374,6 +356,14 @@ export const DeliveryAddressFields = ({
                 />
               </FormField>
             </Box>
+
+            <Textarea
+              rows={2}
+              placeholder="Complemento: apto, bloco ou ponto de referência"
+              aria-label="Complemento ou ponto de referência"
+              autoComplete="address-line2"
+              {...guestFields.complement}
+            />
           </>
         )
       )}
