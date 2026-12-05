@@ -1,7 +1,6 @@
 import { useId, useState } from 'react'
 
 import { Box } from '@nino/ds/components/Box'
-import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
 import type { CartLine } from '@custom_types/cart/cart-line'
 import { brl } from '@utils/money'
@@ -50,11 +49,9 @@ export const CheckoutReceiptLine = ({ line }: { line: CartLine }) => {
                 </Text>
               )}
             </Text>
-            <Icon
-              name="chevron-right"
-              size="sm"
-              className={isOpen ? styles.chevronOpen : styles.chevron}
-            />
+            <Text as="span" className={styles.detailsLabel}>
+              {isOpen ? 'Ocultar' : 'Detalhes'}
+            </Text>
           </button>
         ) : (
           <Text as="span" className={styles.name}>

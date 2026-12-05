@@ -1,7 +1,13 @@
 @reference "@nino/ds/globals.css";
 
+/* WHY: resumo sem caixa, no papel da página. O Collapsible do DS pinta o
+   gatilho com surface-1/2/3; aqui eles seguem a página para não virar faixa. */
 .receipt {
-  @apply overflow-hidden rounded-4 border border-border bg-surface-raised;
+  @apply overflow-hidden;
+  --color-surface-raised: var(--color-surface-page);
+  --color-surface-1: var(--color-surface-page);
+  --color-surface-2: var(--color-surface-page);
+  --color-surface-3: var(--color-surface-page);
 }
 
 .head {

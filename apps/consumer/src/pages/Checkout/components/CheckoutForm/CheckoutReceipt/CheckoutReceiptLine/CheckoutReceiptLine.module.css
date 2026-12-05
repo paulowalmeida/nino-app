@@ -26,12 +26,8 @@
   @apply block truncate text-xs leading-snug text-fg-subtle;
 }
 
-.chevron {
-  @apply shrink-0 self-center text-fg-subtle transition-transform;
-}
-
-.chevronOpen {
-  @apply shrink-0 self-center rotate-90 text-fg-subtle transition-transform;
+.detailsLabel {
+  @apply shrink-0 text-xs font-bold text-brand-strong;
 }
 
 .price {

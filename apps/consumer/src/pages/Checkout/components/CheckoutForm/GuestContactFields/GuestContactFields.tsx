@@ -38,11 +38,28 @@ export const GuestContactFields = ({
       </Heading>
 
       <FormField
+        label="Nome"
+        error={errors.guestName?.message}
+        helperText={hasAccountName ? 'Vem da sua conta' : undefined}
+      >
+        <Input
+          aria-label="Nome"
+          autoComplete="name"
+          error={!!errors.guestName}
+          readOnly={hasAccountName}
+          {...register('guestName', { required: 'Informe seu nome' })}
+        />
+      </FormField>
+
+      <FormField
+        label="Telefone"
         error={errors.guestPhone?.message}
         helperText={
-          isSignedIn && !hasAccountPhone
-            ? 'Vai só neste pedido, para a loja falar com você'
-            : 'Também usamos para avisar sobre o pedido'
+          hasAccountPhone
+            ? 'Vem da sua conta'
+            : isSignedIn
+              ? 'Vai só neste pedido, para a loja falar com você'
+              : 'Também usamos para avisar sobre o pedido'
         }
       >
         {/* WHY: controlado pelo form. Com `register`, autofill ou a
@@ -92,16 +109,6 @@ export const GuestContactFields = ({
         </Box>
       )}
 
-      <FormField error={errors.guestName?.message}>
-        <Input
-          placeholder="Seu nome"
-          aria-label="Seu nome"
-          autoComplete="name"
-          error={!!errors.guestName}
-          readOnly={hasAccountName}
-          {...register('guestName', { required: 'Informe seu nome' })}
-        />
-      </FormField>
     </Box>
   )
 }

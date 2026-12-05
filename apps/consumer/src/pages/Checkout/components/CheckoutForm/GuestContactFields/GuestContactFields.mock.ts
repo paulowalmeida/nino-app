@@ -1,5 +1,5 @@
 export const guestContactFieldsMock = {
-  nameLabel: 'Seu nome',
+  nameLabel: 'Nome',
   phoneLabel: 'Telefone',
   consumerWithoutPhone: { name: 'Ana', email: 'ana@nino.test', phone: null },
 }

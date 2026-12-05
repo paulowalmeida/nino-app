@@ -59,7 +59,7 @@
 
 @media (min-width: 1024px) {
   .tearBar {
-    @apply static flex-col items-stretch justify-start gap-3 rounded-4 border p-4 shadow-none;
+    @apply static flex-col items-stretch justify-start gap-3 bg-transparent px-0 pb-0 pt-4 shadow-none;
   }
 
   .totals {
