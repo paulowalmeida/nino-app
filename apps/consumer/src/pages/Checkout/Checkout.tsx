@@ -4,7 +4,6 @@ import { useNavigate, useParams } from 'react-router'
 import { Box } from '@nino/ds/components/Box'
 import { CheckoutEmptyCart } from '@pages/checkout/components/CheckoutEmptyCart/CheckoutEmptyCart'
 import { CheckoutForm } from '@pages/checkout/components/CheckoutForm/CheckoutForm'
-import { OrderConfirmed } from '@pages/checkout/components/OrderConfirmed/OrderConfirmed'
 import { useCheckoutFacadeValue } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { CheckoutSkeleton } from '@pages/checkout/skeletons/CheckoutSkeleton/CheckoutSkeleton'
 import { resolveBackHref } from '@utils/resolve-back-href'
@@ -25,13 +24,11 @@ export const Checkout = () => {
     setSlug(slug ?? undefined)
   }, [slug, setSlug])
 
-  const { lastOrder } = checkout
-
-  if (checkout.isStorePending) return <CheckoutSkeleton />
-
-  if (!store) return null
-
-  if (created) {
+  /* WHY: como nos apps de delivery, confirmar leva direto ao acompanhamento;
+     a confirmação é o primeiro estado dele, não uma tela a mais. `replace`
+     tira o checkout do histórico: voltar não reabre a sacola já enviada. */
+  useEffect(() => {
+    if (!created) return
     const trackingPath = [
       pathSlug ? `/${pathSlug}` : '',
       '/pedido/',
@@ -40,15 +37,14 @@ export const Checkout = () => {
     const trackingHref = created.trackingToken
       ? `${trackingPath}?token=${created.trackingToken}`
       : trackingPath
+    void navigate(trackingHref, { replace: true, state: { justPlaced: true } })
+  }, [created, navigate, pathSlug])
 
-    return (
-      <OrderConfirmed
-        order={created}
-        onTrack={() => void navigate(trackingHref)}
-        onBackToStore={() => void navigate(backHref)}
-      />
-    )
-  }
+  const { lastOrder } = checkout
+
+  if (checkout.isStorePending || created) return <CheckoutSkeleton />
+
+  if (!store) return null
 
   if (cartLines.length === 0) {
     if (lastOrder) return <CheckoutSkeleton />

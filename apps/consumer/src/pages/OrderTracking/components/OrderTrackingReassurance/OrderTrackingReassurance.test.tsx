@@ -22,7 +22,7 @@ vi.mock('@hooks/useStoreTracking/useStoreTracking', () => ({
 }))
 
 describe('OrderTrackingReassurance', () => {
-  it('reassures the consumer about WhatsApp updates', () => {
+  it('reassures the consumer that the screen updates itself', () => {
     render(<OrderTrackingReassurance />)
     expect(
       screen.getByText(new RegExp(orderTrackingReassuranceMock.message))

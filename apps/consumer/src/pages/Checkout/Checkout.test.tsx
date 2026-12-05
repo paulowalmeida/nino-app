@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -22,11 +21,6 @@ vi.mock('@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade')
 vi.mock('@pages/checkout/hooks/useCheckoutResume/useCheckoutResume')
 vi.mock('@pages/checkout/components/CheckoutForm/CheckoutForm', () => ({
   CheckoutForm: () => <div>checkout form</div>,
-}))
-vi.mock('@pages/checkout/components/OrderConfirmed/OrderConfirmed', () => ({
-  OrderConfirmed: ({ onTrack }: { onTrack: () => void }) => (
-    <button onClick={onTrack}>Acompanhar pedido</button>
-  ),
 }))
 vi.mock('@pages/checkout/skeletons/CheckoutSkeleton/CheckoutSkeleton', () => ({
   CheckoutSkeleton: () => <div>loading</div>,
@@ -52,7 +46,7 @@ describe('Checkout', () => {
     expect(setSlug).toHaveBeenCalledWith(checkoutMock.pathSlug)
   })
 
-  it('tracks an authenticated order without adding an undefined token', async () => {
+  it('goes straight to tracking once the order is placed, without a token when logged in', () => {
     vi.mocked(useCheckoutFacadeValue).mockReturnValue({
       store: { id: 'store-1', company: { name: 'Bistrô do Zé' } },
       isStorePending: false,
@@ -68,10 +62,10 @@ describe('Checkout', () => {
     vi.mocked(useCheckoutResume).mockReturnValue(null)
 
     render(<Checkout />)
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Acompanhar pedido' })
-    )
 
-    expect(navigate).toHaveBeenCalledWith('/loja-do-ze/pedido/order-1')
+    expect(navigate).toHaveBeenCalledWith('/loja-do-ze/pedido/order-1', {
+      replace: true,
+      state: { justPlaced: true },
+    })
   })
 })

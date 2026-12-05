@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router'
+
 import { Box } from '@nino/ds/components/Box'
 import { OrderStage } from '@pages/order-tracking/components/OrderStage/OrderStage'
 import { PoweredBy } from '@shared/components/PoweredBy/PoweredBy'
@@ -22,6 +24,9 @@ export const OrderTracking = () => {
     canAsk,
     done,
   } = useOrderTrackingFacade()
+  const justPlaced =
+    (useLocation().state as { justPlaced?: boolean } | null)?.justPlaced ===
+    true
 
   if (!isSessionPending && !canAsk) {
     return <OrderNotFound backHref={backHref} reason="access" />
@@ -44,7 +49,7 @@ export const OrderTracking = () => {
             orderNumber={order.orderNumber}
           />
 
-          <OrderStage order={order} />
+          <OrderStage order={order} justPlaced={justPlaced} />
         </Box>
 
         {!done && <OrderTrackingReassurance />}

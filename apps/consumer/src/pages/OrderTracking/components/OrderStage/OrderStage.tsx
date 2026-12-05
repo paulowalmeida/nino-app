@@ -18,12 +18,14 @@ import motionStyles from '@styles/motion.module.css'
 
 type OrderStageProps = {
   order: GuestOrderStatus
+  /** Recém-saído do checkout: a bandeira confirma o envio. */
+  justPlaced?: boolean
 }
 
 /** Acima disso a contagem regressiva vira ansiedade: só o horário basta. */
 const COUNTDOWN_CEILING = 90
 
-export const OrderStage = ({ order }: OrderStageProps) => {
+export const OrderStage = ({ order, justPlaced = false }: OrderStageProps) => {
   const { stageLabel } = useStoreTracking()
   const reduceMotion = useReducedMotion()
   const minutes = useMinutesUntil(order.estimatedDeliveryAt)
@@ -51,7 +53,11 @@ export const OrderStage = ({ order }: OrderStageProps) => {
     >
       <Text as="p" className={isDone ? styles.flagDone : styles.flag}>
         <Text as="span" className={styles.flagDot} aria-hidden="true" />
-        {isDone ? 'Pedido encerrado' : 'Acompanhando ao vivo'}
+        {isDone
+          ? 'Pedido encerrado'
+          : justPlaced
+            ? 'Pedido enviado · acompanhando ao vivo'
+            : 'Acompanhando ao vivo'}
       </Text>
 
       <AnimatePresence mode="wait" initial={false}>

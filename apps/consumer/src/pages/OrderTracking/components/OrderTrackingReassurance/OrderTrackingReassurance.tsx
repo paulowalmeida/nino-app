@@ -20,7 +20,7 @@ export const OrderTrackingReassurance = () => {
     >
       <Text as="span" className={styles.whatsappDot} aria-hidden="true" />
       {waitingMessage ??
-        'Pode fechar esta tela. A gente avisa no WhatsApp a cada passo.'}
+        'Esta tela se atualiza sozinha a cada passo do pedido.'}
     </Text>
   )
 }
