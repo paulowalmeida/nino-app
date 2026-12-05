@@ -33,7 +33,6 @@ export const guestOrderRequest = (
     guestState: values.guestState,
     guestLatitude: isDelivery ? values.guestLatitude : undefined,
     guestLongitude: isDelivery ? values.guestLongitude : undefined,
-    notes: values.notes,
     ...promotions,
     items: orderItemsRequest(cartLines),
   }

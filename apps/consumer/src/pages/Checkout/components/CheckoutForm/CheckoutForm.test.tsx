@@ -35,9 +35,6 @@ vi.mock('./GuestContactFields/GuestContactFields', () => ({
 vi.mock('./PaymentMethodFields/PaymentMethodFields', () => ({
   PaymentMethodFields: () => <div>payment</div>,
 }))
-vi.mock('./OrderNotesField/OrderNotesField', () => ({
-  OrderNotesField: () => <div>notes</div>,
-}))
 vi.mock('./CheckoutFooter/CheckoutFooter', () => ({
   CheckoutFooter: ({
     isLastStep,

@@ -21,7 +21,6 @@ export const consumerOrderRequest = (
     values.channel === 'DELIVERY' ? values.deliveryZoneId : undefined,
   paymentMethod: values.paymentMethod,
   changeFor: values.paymentMethod === 'CASH' ? values.changeFor : undefined,
-  notes: values.notes,
   ...promotions,
   items: orderItemsRequest(cartLines),
   ...(contactPhoneRequired && { guestPhone: toE164(values.guestPhone) }),

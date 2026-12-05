@@ -21,7 +21,6 @@ import { CheckoutHeader } from './CheckoutHeader/CheckoutHeader'
 import { CheckoutReceipt } from './CheckoutReceipt/CheckoutReceipt'
 import { DeliveryAddressFields } from './DeliveryAddressFields/DeliveryAddressFields'
 import { GuestContactFields } from './GuestContactFields/GuestContactFields'
-import { OrderNotesField } from './OrderNotesField/OrderNotesField'
 import { PaymentMethodFields } from './PaymentMethodFields/PaymentMethodFields'
 
 import motion from '@styles/motion.module.css'
@@ -194,7 +193,6 @@ export const CheckoutForm = ({
                 {step === 2 && (
                   <Box className={styles.stepFields}>
                     <PaymentMethodFields checkout={facade} />
-                    <OrderNotesField checkout={facade} />
                     <CheckoutCoupon checkout={facade} />
                     <Box className={styles.mobileReceipt}>
                       <CheckoutReceipt checkout={facade} />

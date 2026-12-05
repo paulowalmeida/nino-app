@@ -19,5 +19,4 @@ export type CheckoutFormValues = {
   guestLongitude?: number
   paymentMethod: PaymentMethod
   changeFor?: number
-  notes?: string
 }
