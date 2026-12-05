@@ -49,6 +49,11 @@ export const orderService = {
       {},
       { headers: { 'x-guest-order-token': token } }
     ),
+  resolveMyPixCharge: (orderId: string): Promise<OrderPixCharge> =>
+    api.create<Record<string, never>, OrderPixCharge>(
+      `my/orders/${orderId}/payment/pix`,
+      {}
+    ),
   listMine: async (): Promise<MyOrder[]> => {
     const page = await api.get<{ data: MyOrder[] }>('my/orders')
     return page.data

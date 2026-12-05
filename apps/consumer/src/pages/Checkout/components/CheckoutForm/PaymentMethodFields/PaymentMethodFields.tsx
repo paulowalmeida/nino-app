@@ -32,7 +32,7 @@ export const PaymentMethodFields = ({
     paymentMethod,
     paymentOptions,
     isDelivery,
-    isAuthenticated,
+    consumer,
   } = useCheckoutFacade(checkout)
   const onlineHeadingId = useId()
   const inPersonHeadingId = useId()
@@ -102,9 +102,9 @@ export const PaymentMethodFields = ({
         )}
       />
 
-      {/* WHY: a cobrança Pix nasce no Asaas em nome do pagador. Conta logada
-          usa o CPF do perfil; o visitante informa aqui. */}
-      {paymentMethod === 'PIX_ONLINE' && !isAuthenticated && (
+      {/* WHY: a cobrança Pix nasce no Asaas em nome do pagador. Conta com
+          CPF no perfil usa esse; sem CPF, a pessoa informa aqui. */}
+      {paymentMethod === 'PIX_ONLINE' && !consumer?.cpf && (
         <FormField
           label="CPF"
           error={errors.guestCpf?.message}

@@ -4,13 +4,13 @@ import { isAwaitingPixPayment } from './awaiting-pix-payment'
 import { awaitingPixOrderMock } from './awaiting-pix-payment.mock'
 
 describe('isAwaitingPixPayment', () => {
-  it('is true for an accepted, unpaid online Pix order', () => {
+  it('is true for an unpaid online Pix order not yet sent to the store', () => {
     expect(isAwaitingPixPayment(awaitingPixOrderMock)).toBe(true)
   })
 
-  it('is false before the store accepts the order', () => {
+  it('is false once the order is cancelled', () => {
     expect(
-      isAwaitingPixPayment({ ...awaitingPixOrderMock, status: 'PENDING' })
+      isAwaitingPixPayment({ ...awaitingPixOrderMock, status: 'CANCELLED' })
     ).toBe(false)
   })
 

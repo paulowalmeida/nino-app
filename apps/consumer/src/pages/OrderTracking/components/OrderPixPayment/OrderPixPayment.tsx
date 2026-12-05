@@ -13,8 +13,8 @@ import { brl } from '@utils/money/money'
 
 import styles from './OrderPixPayment.module.css'
 
-/* WHY: a loja aceitou, mas a cozinha só começa com o Pix pago. Some
- * sozinho quando o status do pedido trouxer a baixa. */
+/* WHY: o pedido só vai para a loja depois do Pix pago. Some sozinho
+ * quando o status do pedido trouxer a baixa. */
 export const OrderPixPayment = () => {
   const { pixCharge, isPixPending, isPixError, retryPixCharge } =
     useOrderTrackingFacade()
@@ -22,7 +22,7 @@ export const OrderPixPayment = () => {
   return (
     <Box as="section" className={styles.pixPayment} aria-live="polite">
       <Heading level={2} size="md">
-        Pague o Pix para a loja começar
+        Pague o Pix para enviar o pedido à loja
       </Heading>
 
       {isPixError ? (

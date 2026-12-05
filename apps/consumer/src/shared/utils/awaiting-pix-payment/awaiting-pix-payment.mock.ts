@@ -9,7 +9,7 @@ const pixDetails = {
 export const awaitingPixOrderMock = {
   id: 'order-1',
   orderNumber: 42,
-  status: 'ACCEPTED',
+  status: 'PENDING',
   estimatedDeliveryAt: null,
   createdAt: '2026-12-05T12:00:00.000Z',
   timeline: [],

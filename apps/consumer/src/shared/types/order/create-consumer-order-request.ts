@@ -23,4 +23,5 @@ export type CreateConsumerOrderRequest = {
   // WHY: telefone de contato do pedido quando a conta ainda não tem um
   // telefone confirmado (entrou por e-mail ou Google).
   guestPhone?: string
+  guestCpf?: string
 }

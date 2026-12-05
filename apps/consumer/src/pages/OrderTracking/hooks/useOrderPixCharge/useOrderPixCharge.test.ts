@@ -9,11 +9,18 @@ import { useOrderPixCharge } from './useOrderPixCharge'
 import { useOrderPixChargeMock } from './useOrderPixCharge.mock'
 
 const resolveGuestPixCharge = vi.fn()
+const resolveMyPixCharge = vi.fn()
+const session = vi.hoisted(() => ({ consumer: null as { id: string } | null }))
+
+vi.mock('@shared/hooks/useConsumerSession/useConsumerSession', () => ({
+  useConsumerSession: () => ({ consumer: session.consumer }),
+}))
 
 vi.mock('@shared/services/order/order.service', () => ({
   orderService: {
     resolveGuestPixCharge: (...args: unknown[]) =>
       resolveGuestPixCharge(...args),
+    resolveMyPixCharge: (...args: unknown[]) => resolveMyPixCharge(...args),
   },
 }))
 
@@ -29,7 +36,10 @@ const renderWithQueryClient = (hook: () => unknown) => {
 describe('useOrderPixCharge', () => {
   beforeEach(() => {
     resolveGuestPixCharge.mockReset()
+    resolveMyPixCharge.mockReset()
+    session.consumer = null
     resolveGuestPixCharge.mockResolvedValue(useOrderPixChargeMock.pixCharge)
+    resolveMyPixCharge.mockResolvedValue(useOrderPixChargeMock.pixCharge)
   })
 
   it('resolves the Pix charge of an accepted, unpaid order', async () => {
@@ -52,7 +62,25 @@ describe('useOrderPixCharge', () => {
     )
   })
 
-  it('does not ask for a charge without the guest token', () => {
+  it('charges a logged consumer through the account route', async () => {
+    session.consumer = { id: 'consumer-1' }
+    renderWithQueryClient(() =>
+      useOrderPixCharge(
+        useOrderPixChargeMock.orderId,
+        undefined,
+        awaitingPixOrderMock
+      )
+    )
+
+    await waitFor(() =>
+      expect(resolveMyPixCharge).toHaveBeenCalledWith(
+        useOrderPixChargeMock.orderId
+      )
+    )
+    expect(resolveGuestPixCharge).not.toHaveBeenCalled()
+  })
+
+  it('does not ask for a charge without token or session', () => {
     const { result } = renderWithQueryClient(() =>
       useOrderPixCharge(
         useOrderPixChargeMock.orderId,

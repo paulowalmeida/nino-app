@@ -24,4 +24,6 @@ export const consumerOrderRequest = (
   ...promotions,
   items: orderItemsRequest(cartLines),
   ...(contactPhoneRequired && { guestPhone: toE164(values.guestPhone) }),
+  ...(values.paymentMethod === 'PIX_ONLINE' &&
+    values.guestCpf && { guestCpf: values.guestCpf }),
 })

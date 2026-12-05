@@ -4,6 +4,7 @@ import { queryKeys } from '@constants/query-keys'
 import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
 import type { OrderPixCharge } from '@custom_types/order/order-pix-charge.type'
 import { orderService } from '@shared/services/order/order.service'
+import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { isAwaitingPixPayment } from '@utils/awaiting-pix-payment/awaiting-pix-payment'
 
 /* WHY: a baixa chega pelo status do pedido, não por esta consulta; por
@@ -13,7 +14,9 @@ export const useOrderPixCharge = (
   token: string | undefined,
   order: GuestOrderStatus | undefined
 ) => {
-  const awaitingPix = !!orderId && !!token && isAwaitingPixPayment(order)
+  const { consumer } = useConsumerSession()
+  const canPay = !!token || consumer !== null
+  const awaitingPix = !!orderId && canPay && isAwaitingPixPayment(order)
   const {
     data: pixCharge,
     isPending,
@@ -22,7 +25,9 @@ export const useOrderPixCharge = (
   } = useQuery<OrderPixCharge>({
     queryKey: queryKeys.guestOrder.pixCharge(orderId ?? ''),
     queryFn: () =>
-      orderService.resolveGuestPixCharge(orderId as string, token as string),
+      token
+        ? orderService.resolveGuestPixCharge(orderId as string, token)
+        : orderService.resolveMyPixCharge(orderId as string),
     enabled: awaitingPix,
     staleTime: Infinity,
     refetchOnWindowFocus: false,

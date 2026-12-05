@@ -96,7 +96,7 @@ describe('PaymentMethodFields', () => {
     facadeWith({
       paymentMethod: 'PIX_ONLINE',
       paymentOptions: ['PIX_ONLINE'],
-      isAuthenticated: false,
+      consumer: null,
     })
 
     // Act
@@ -108,12 +108,12 @@ describe('PaymentMethodFields', () => {
     ).toBeInTheDocument()
   })
 
-  it('does not ask a signed-in consumer for the CPF', () => {
+  it('does not ask for the CPF the account already has', () => {
     // Arrange
     facadeWith({
       paymentMethod: 'PIX_ONLINE',
       paymentOptions: ['PIX_ONLINE'],
-      isAuthenticated: true,
+      consumer: { cpf: '52998224725' },
     })
 
     // Act
