@@ -52,7 +52,7 @@
 }
 
 .reviewRow {
-  @apply flex items-start justify-between gap-5 py-4;
+  @apply flex items-baseline justify-between gap-5 py-3;
 }
 
 .reviewRow dt {

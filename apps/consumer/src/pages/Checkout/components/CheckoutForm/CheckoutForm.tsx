@@ -187,13 +187,14 @@ export const CheckoutForm = ({
                   <Box className={styles.stepFields}>
                     <PaymentMethodFields checkout={facade} />
                     <OrderNotesField checkout={facade} />
+                    <CheckoutCoupon checkout={facade} />
+                    <Box className={styles.mobileReceipt}>
+                      <CheckoutReceipt checkout={facade} />
+                    </Box>
                   </Box>
                 )}
                 {step === 3 && (
                   <Box className={styles.review}>
-                    <Box className={styles.mobileReceipt}>
-                      <CheckoutReceipt checkout={facade} />
-                    </Box>
                     <Box>
                       <Heading level={2} size="md">
                         Tudo certo para enviar?
@@ -203,7 +204,7 @@ export const CheckoutForm = ({
                       </Text>
                     </Box>
                     <dl className={styles.reviewList}>
-                      <Box className={styles.reviewRow}>
+                      <Box direction="row" className={styles.reviewRow}>
                         <dt>
                           <Text color="muted">Recebimento</Text>
                         </dt>
@@ -215,7 +216,7 @@ export const CheckoutForm = ({
                           </Text>
                         </dd>
                       </Box>
-                      <Box className={styles.reviewRow}>
+                      <Box direction="row" className={styles.reviewRow}>
                         <dt>
                           <Text color="muted">Contato</Text>
                         </dt>
@@ -227,7 +228,7 @@ export const CheckoutForm = ({
                           </Text>
                         </dd>
                       </Box>
-                      <Box className={styles.reviewRow}>
+                      <Box direction="row" className={styles.reviewRow}>
                         <dt>
                           <Text color="muted">Pagamento</Text>
                         </dt>
@@ -238,7 +239,6 @@ export const CheckoutForm = ({
                         </dd>
                       </Box>
                     </dl>
-                    <CheckoutCoupon checkout={facade} />
                   </Box>
                 )}
               </Box>
