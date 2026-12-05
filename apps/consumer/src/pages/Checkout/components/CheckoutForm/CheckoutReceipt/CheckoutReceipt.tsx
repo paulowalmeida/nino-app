@@ -13,8 +13,11 @@ import styles from './CheckoutReceipt.module.css'
 
 export const CheckoutReceipt = ({
   checkout,
+  defaultOpen = false,
 }: {
   checkout?: CheckoutFacade
+  /** Abre aberto também no mobile, como na revisão antes de confirmar. */
+  defaultOpen?: boolean
 }) => {
   const {
     cartLines,
@@ -30,7 +33,9 @@ export const CheckoutReceipt = ({
     appliedPackage,
   } = useCheckoutFacade(checkout)
   const [isOpen, setIsOpen] = useState(
-    () => window.matchMedia?.('(min-width: 1024px)').matches ?? false
+    () =>
+      defaultOpen ||
+      (window.matchMedia?.('(min-width: 1024px)').matches ?? false)
   )
   const itemCount = cartLines.reduce((total, line) => total + line.quantity, 0)
   const hasZone = !!zone
