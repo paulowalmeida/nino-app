@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { useMutation, useQuery } from '@tanstack/react-query'
 
+import type { MapPoint } from '@shared/types/address/map-point'
 import { storeAddressSearchService } from '@shared/services/address-search/address-search.service/address-search.service'
 
 export const useStoreAddressSearch = (
@@ -65,6 +66,11 @@ export const useStoreAddressSearch = (
     onSettled: () => setSessionToken(crypto.randomUUID()),
   })
 
+  const reverseMutation = useMutation({
+    mutationFn: (point: MapPoint) =>
+      storeAddressSearchService.reverse(unitId as string, point),
+  })
+
   const isWaitingForDebounce =
     searchRequested &&
     normalizedSearch.length > 0 &&
@@ -77,5 +83,6 @@ export const useStoreAddressSearch = (
     retrySearch: query.refetch,
     resolveSelectedAddress: detailsMutation.mutateAsync,
     isResolvingSelectedAddress: detailsMutation.isPending,
+    resolveAddressAtPoint: reverseMutation.mutateAsync,
   }
 }

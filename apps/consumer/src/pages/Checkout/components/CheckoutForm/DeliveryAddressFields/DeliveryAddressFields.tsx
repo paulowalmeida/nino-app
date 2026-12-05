@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { Controller, useWatch } from 'react-hook-form'
 import { Link, useParams } from 'react-router'
@@ -16,11 +16,16 @@ import { Heading } from '@nino/ds/components/Heading'
 import { RadioGroup } from '@nino/ds/components/RadioGroup'
 import { Spinner } from '@nino/ds/components/Spinner'
 import { maskZipCode } from '@nino/ds/masks'
+import type { AddressSearchResult } from '@nino/lib/types/address/address-lookup'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { AddressSuggestionList } from '@shared/components/AddressSuggestionList/AddressSuggestionList'
 import { useStoreAddressSearch } from '@shared/hooks/useStoreAddressSearch/useStoreAddressSearch'
+import { toMovedPinAddress } from '@pages/checkout/utils/moved-pin-address/moved-pin-address'
+import type { MapPoint } from '@shared/types/address/map-point'
 import { brl } from '@utils/money'
+
+import { AddressConfirmMap } from './AddressConfirmMap/AddressConfirmMap'
 
 import styles from './DeliveryAddressFields.module.css'
 
@@ -54,7 +59,13 @@ export const DeliveryAddressFields = ({
   const accountAddressesHref = `${pathSlug ? `/${pathSlug}` : ''}/conta/enderecos`
   const [isConfirmingAddress, setIsConfirmingAddress] = useState(false)
   const [selectionError, setSelectionError] = useState<string | null>(null)
+  const [pickedAddress, setPickedAddress] =
+    useState<AddressSearchResult | null>(null)
+  const [isUpdatingPinAddress, setIsUpdatingPinAddress] = useState(false)
   const searchedAddress = useRef('')
+  const addressBeforePinMoves = useRef<AddressSearchResult | null>(null)
+  const pinMoveRequest = useRef(0)
+  const autoPickedPlace = useRef<string | null>(null)
   /* WHY: `register` já marca o campo como montado; sem o input na tela
    * (cliente logado) ele nunca desmonta, e o "Informe o bairro" invisível
    * barra o envio do pedido. */
@@ -77,12 +88,13 @@ export const DeliveryAddressFields = ({
     retrySearch: retryAddressSearch,
     resolveSelectedAddress,
     isResolvingSelectedAddress,
+    resolveAddressAtPoint,
   } = useStoreAddressSearch(
     store?.id,
     guestState || store?.state,
     guestStreet,
     guestNumber,
-    isConfirmingAddress
+    isConfirmingAddress && !pickedAddress
   )
   const isLoadingAddresses = isSearchingAddress || isResolvingSelectedAddress
   const hasDeliveryQuote = !!quote && !isQuoting
@@ -148,24 +160,87 @@ export const DeliveryAddressFields = ({
 
   const selectPrediction = async (placeId: string) => {
     setSelectionError(null)
-    setIsConfirmingAddress(false)
     try {
       const address = await resolveSelectedAddress(placeId)
-      const options = { shouldDirty: true, shouldValidate: true }
-      form.setValue('guestProviderId', address.providerId, options)
-      form.setValue('guestZipCode', address.zipCode, options)
-      form.setValue('guestStreet', address.street, options)
-      form.setValue('guestNumber', address.number || guestNumber, options)
-      form.setValue('guestNeighborhood', address.neighborhood, options)
-      form.setValue('guestCity', address.city, options)
-      form.setValue('guestState', address.state, options)
-      form.setValue('guestLatitude', address.latitude, options)
-      form.setValue('guestLongitude', address.longitude, options)
-      const resolvedNumber = address.number || guestNumber
-      searchedAddress.current = `${address.street}, ${resolvedNumber}`
+      setPickedAddress({ ...address, number: address.number || guestNumber })
     } catch {
       setSelectionError('A loja não entrega nesse endereço.')
     }
+  }
+
+  /* WHY: um único resultado não é escolha; o cliente vai direto ao mapa
+     para conferir o pino. A lista só aparece quando há ambiguidade. */
+  const singlePlaceId =
+    isConfirmingAddress && !isSearchingAddress && suggestions.length === 1
+      ? suggestions[0].placeId
+      : null
+  useEffect(() => {
+    if (!singlePlaceId || autoPickedPlace.current === singlePlaceId) return
+    autoPickedPlace.current = singlePlaceId
+    void selectPrediction(singlePlaceId)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [singlePlaceId])
+
+  const cancelPinMove = () => {
+    pinMoveRequest.current += 1
+    addressBeforePinMoves.current = null
+    setIsUpdatingPinAddress(false)
+  }
+
+  const movePin = async (
+    shownAddress: AddressSearchResult,
+    point: MapPoint
+  ) => {
+    const addressBeforeMove = addressBeforePinMoves.current ?? shownAddress
+    addressBeforePinMoves.current = addressBeforeMove
+    const requestId = pinMoveRequest.current + 1
+    pinMoveRequest.current = requestId
+    setSelectionError(null)
+    setIsUpdatingPinAddress(true)
+    setPickedAddress({ ...shownAddress, ...point })
+
+    try {
+      const addressAtPin = await resolveAddressAtPoint(point)
+      if (requestId !== pinMoveRequest.current) return
+      setPickedAddress(toMovedPinAddress(addressBeforeMove, addressAtPin))
+    } catch {
+      if (requestId !== pinMoveRequest.current) return
+      setPickedAddress(addressBeforeMove)
+      setSelectionError(
+        'Não foi possível usar esse ponto: sem endereço ou fora da área de entrega.'
+      )
+    } finally {
+      if (requestId === pinMoveRequest.current) cancelPinMove()
+    }
+  }
+
+  const leaveAddressConfirmation = () => {
+    cancelPinMove()
+    setPickedAddress(null)
+    setIsConfirmingAddress(false)
+    autoPickedPlace.current = null
+  }
+
+  const confirmPickedAddress = (address: AddressSearchResult) => {
+    const options = { shouldDirty: true, shouldValidate: true }
+    form.setValue('guestProviderId', address.providerId, options)
+    form.setValue('guestZipCode', address.zipCode, options)
+    form.setValue('guestStreet', address.street, options)
+    form.setValue('guestNumber', address.number, options)
+    form.setValue('guestNeighborhood', address.neighborhood, options)
+    form.setValue('guestCity', address.city, options)
+    form.setValue('guestState', address.state, options)
+    form.setValue('guestLatitude', address.latitude, options)
+    form.setValue('guestLongitude', address.longitude, options)
+    searchedAddress.current = `${address.street}, ${address.number}`
+    leaveAddressConfirmation()
+  }
+
+  const pickAnotherAddress = () => {
+    cancelPinMove()
+    setSelectionError(null)
+    setPickedAddress(null)
+    if (suggestions.length <= 1) setIsConfirmingAddress(false)
   }
 
   const addressResults = (
@@ -276,7 +351,7 @@ export const DeliveryAddressFields = ({
             type="button"
             variant="ghost"
             className={styles.confirmBack}
-            onClick={() => setIsConfirmingAddress(false)}
+            onClick={leaveAddressConfirmation}
           >
             <Icon name="arrow-left" size="sm" />
             Confirme o endereço
@@ -289,7 +364,17 @@ export const DeliveryAddressFields = ({
               {selectionError}
             </Text>
           )}
-          {addressResults}
+          {pickedAddress ? (
+            <AddressConfirmMap
+              address={pickedAddress}
+              isUpdatingAddress={isUpdatingPinAddress}
+              onPinMove={(point) => void movePin(pickedAddress, point)}
+              onConfirm={() => confirmPickedAddress(pickedAddress)}
+              onPickAnother={pickAnotherAddress}
+            />
+          ) : (
+            addressResults
+          )}
         </Box>
       ) : (
         guestFields && (

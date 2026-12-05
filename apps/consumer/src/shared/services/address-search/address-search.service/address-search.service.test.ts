@@ -50,3 +50,23 @@ describe(storeAddressSearchService.details.name, () => {
     })
   })
 })
+
+describe(storeAddressSearchService.reverse.name, () => {
+  afterEach(() => vi.clearAllMocks())
+
+  it('turns the dropped pin into an address served by the store', async () => {
+    vi.mocked(api.getAll).mockResolvedValue(checkoutAddressSearchResultMock)
+
+    await expect(
+      storeAddressSearchService.reverse('unit-1', {
+        latitude: -1.36,
+        longitude: -48.37,
+      })
+    ).resolves.toEqual(checkoutAddressSearchResultMock)
+    expect(api.getAll).toHaveBeenCalledWith('addresses/guest/reverse', {
+      unitId: 'unit-1',
+      latitude: -1.36,
+      longitude: -48.37,
+    })
+  })
+})

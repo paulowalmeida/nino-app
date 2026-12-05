@@ -30,6 +30,7 @@ describe('AddressFormFields', () => {
       isSearchError: false,
       retrySearch: vi.fn(),
       resolveSelectedAddress,
+      resolveAddressAtPoint: vi.fn(),
       isResolvingSelectedAddress: false,
     })
   })

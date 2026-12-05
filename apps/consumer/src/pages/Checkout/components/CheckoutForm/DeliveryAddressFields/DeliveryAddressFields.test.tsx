@@ -69,6 +69,7 @@ describe('DeliveryAddressFields', () => {
       isSearching: false,
       resolveSelectedAddress: vi.fn(),
       isResolvingSelectedAddress: false,
+      resolveAddressAtPoint: vi.fn(),
       ...searchOverrides,
       isSearchError: searchOverrides.isSearchError ?? false,
       retrySearch: searchOverrides.retrySearch ?? vi.fn(),
@@ -181,7 +182,7 @@ describe('DeliveryAddressFields', () => {
     expect(screen.getByText(addressPredictionMock.mainText)).toBeInTheDocument()
   })
 
-  it('resolves the full address once a prediction is selected', async () => {
+  it('goes straight to the pin when the search finds a single place', async () => {
     const resolveSelectedAddress = vi
       .fn()
       .mockResolvedValue(addressSearchResultMock)
@@ -198,23 +199,47 @@ describe('DeliveryAddressFields', () => {
       target: { value: '123' },
     })
     fireEvent.blur(screen.getByLabelText('Número'))
-    await waitFor(() =>
-      expect(
-        screen.getByText(addressPredictionMock.mainText)
-      ).toBeInTheDocument()
-    )
 
-    fireEvent.click(screen.getByText(addressPredictionMock.mainText))
-
-    // Assert: the details call resolved and the fields view returns, filled.
+    // Assert: no list to pick from; the place resolves on its own.
     await waitFor(() =>
       expect(resolveSelectedAddress).toHaveBeenCalledWith('place-1')
     )
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Confirmar endereço' })
+    )
+
     await waitFor(() =>
       expect(screen.getByLabelText('CEP')).toHaveValue(
         addressSearchResultMock.zipCode
       )
     )
+  })
+
+  it('lists the places only when the search is ambiguous', async () => {
+    const resolveSelectedAddress = vi.fn()
+    setup({
+      suggestions: [
+        addressPredictionMock,
+        {
+          ...addressPredictionMock,
+          placeId: 'place-2',
+          mainText: 'Rua das Flores, 123 B',
+        },
+      ],
+      resolveSelectedAddress,
+    })
+    render(<Harness />)
+
+    fireEvent.change(screen.getByLabelText('Endereço'), {
+      target: { value: 'Rua das Flores' },
+    })
+    fireEvent.change(screen.getByLabelText('Número'), {
+      target: { value: '123' },
+    })
+    fireEvent.blur(screen.getByLabelText('Número'))
+
+    expect(await screen.findByText('Rua das Flores, 123 B')).toBeInTheDocument()
+    expect(resolveSelectedAddress).not.toHaveBeenCalled()
   })
 
   it('shows an error and returns to the fields when the store does not deliver there', async () => {
