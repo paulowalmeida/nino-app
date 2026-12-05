@@ -34,7 +34,8 @@ describe('useNewOrderPlacement', () => {
   it('sends the ticket with the payment the availability settled', async () => {
     submit.mockResolvedValue(placedOrderIdMock)
     const { result } = renderHook(
-      () => useNewOrderPlacement('unit-1', placementDraftMock, 'PIX'),
+      () =>
+        useNewOrderPlacement('unit-1', placementDraftMock, 'PIX_ON_DELIVERY'),
       { wrapper: MemoryRouter }
     )
 
@@ -43,7 +44,7 @@ describe('useNewOrderPlacement', () => {
     expect(submit).toHaveBeenCalledWith({
       lines: placementDraftMock.lines,
       channel: placementDraftMock.channel,
-      paymentMethod: 'PIX',
+      paymentMethod: 'PIX_ON_DELIVERY',
       recipient: placementDraftMock.recipient,
       notes: placementDraftMock.notes,
     })

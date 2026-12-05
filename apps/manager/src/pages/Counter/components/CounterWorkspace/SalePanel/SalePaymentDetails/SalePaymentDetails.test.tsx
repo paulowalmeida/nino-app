@@ -12,7 +12,7 @@ describe(SalePaymentDetails.name, () => {
     render(
       <SalePaymentDetails
         {...salePaymentDetailsMock}
-        methods={['CASH', 'PIX']}
+        methods={['CASH', 'PIX_ON_DELIVERY']}
         onMethod={onMethod}
         changeFor=""
         changeAmount={0}
@@ -26,7 +26,7 @@ describe(SalePaymentDetails.name, () => {
     fireEvent.click(screen.getByRole('button', { name: /PIX/i }))
 
     // Assert
-    expect(onMethod).toHaveBeenCalledWith('PIX')
+    expect(onMethod).toHaveBeenCalledWith('PIX_ON_DELIVERY')
   })
 
   it('shows the change for cash payments', () => {
@@ -135,8 +135,8 @@ describe(SalePaymentDetails.name, () => {
     render(
       <SalePaymentDetails
         {...salePaymentDetailsMock}
-        methods={['PIX']}
-        method="PIX"
+        methods={['PIX_ON_DELIVERY']}
+        method="PIX_ON_DELIVERY"
         onMethod={vi.fn()}
         changeFor=""
         changeAmount={0}

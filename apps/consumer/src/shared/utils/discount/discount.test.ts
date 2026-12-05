@@ -49,9 +49,12 @@ describe('discount', () => {
   })
 
   it('accepts a payment-restricted campaign only for that method', () => {
-    const pixOnly = { ...percentageOfferMock, paymentMethods: ['PIX'] }
+    const pixOnly = {
+      ...percentageOfferMock,
+      paymentMethods: ['PIX_ON_DELIVERY'],
+    }
 
-    expect(acceptsPayment(pixOnly, 'PIX')).toBe(true)
+    expect(acceptsPayment(pixOnly, 'PIX_ON_DELIVERY')).toBe(true)
     expect(acceptsPayment(pixOnly, 'CASH')).toBe(false)
     expect(acceptsPayment(pixOnly, undefined)).toBe(false)
     expect(acceptsPayment(percentageOfferMock, 'CASH')).toBe(true)

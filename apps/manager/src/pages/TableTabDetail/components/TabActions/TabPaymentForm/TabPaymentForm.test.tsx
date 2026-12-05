@@ -58,7 +58,7 @@ describe('TabPaymentForm', () => {
 
     expect(amountField()).toHaveValue('18,00')
     expect(submitPay).toHaveBeenCalledWith(
-      { method: 'PIX', amount: 18 },
+      { method: 'PIX_ON_DELIVERY', amount: 18 },
       expect.objectContaining({ onSuccess: expect.any(Function) })
     )
   })

@@ -33,10 +33,12 @@ export const COUNTER_CHANNEL_HINT: Record<OrderChannel, string> = {
  * nome próprio e mantém a maiúscula, os outros dois não.
  */
 export const COUNTER_PAYMENT_SPOKEN: Record<PaymentMethod, string> = {
+  PIX_ONLINE: 'Pix',
+  CREDIT_CARD_ONLINE: 'crédito',
+  PIX_ON_DELIVERY: 'Pix',
+  CREDIT_CARD_ON_DELIVERY: 'crédito',
+  DEBIT_CARD_ON_DELIVERY: 'débito',
   CASH: 'dinheiro',
-  PIX: 'Pix',
-  CARD_ON_DELIVERY: 'cartão',
-  CARD_ONLINE: 'cartão',
 }
 
 /** A ordem em que o checkout do balcão pergunta as coisas. */

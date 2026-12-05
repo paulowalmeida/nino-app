@@ -28,11 +28,13 @@ export const reportsContentMock = {
   },
   paymentBreakdown: {
     granularity: 'day',
-    series: [{ key: 'PIX', points: [] }],
+    series: [{ key: 'PIX_ON_DELIVERY', points: [] }],
   },
-  labels: { channel: { DELIVERY: 'Delivery' }, payment: { PIX: 'Pix' } },
+  labels: { channel: { DELIVERY: 'Delivery' }, payment: { PIX_ON_DELIVERY: 'Pix' } },
   channelItems: [
     { id: 'DELIVERY', label: 'Delivery', value: 120, display: 'R$ 120,00' },
   ],
-  paymentItems: [{ id: 'PIX', label: 'Pix', value: 120, display: 'R$ 120,00' }],
+  paymentItems: [
+    { id: 'PIX_ON_DELIVERY', label: 'Pix', value: 120, display: 'R$ 120,00' },
+  ],
 }

@@ -40,7 +40,7 @@ describe('useNewOrderAvailability', () => {
     const { result } = renderAvailability(counterDraftMock)
 
     await waitFor(() => expect(result.current.methods).toHaveLength(2))
-    expect(result.current.methods).toEqual(['CASH', 'PIX'])
+    expect(result.current.methods).toEqual(['CASH', 'PIX_ON_DELIVERY'])
     expect(result.current.method).toBe('CASH')
   })
 
@@ -52,7 +52,7 @@ describe('useNewOrderAvailability', () => {
     const { result } = renderAvailability(deliveryDraftMock)
 
     await waitFor(() => expect(result.current.fee).toBe(12))
-    expect(result.current.method).toBe('PIX')
+    expect(result.current.method).toBe('PIX_ON_DELIVERY')
     expect(result.current.zoneOptions[0].label).toMatch(/^Centro · R\$\s5,00$/)
     expect(result.current.missingRecipient).toBe(false)
   })

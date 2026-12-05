@@ -10,7 +10,7 @@ export const paymentRulesSettingsMock = {
   minOrderAmount: 25,
   preparationMinutes: 35,
   deliveryMinutes: 15,
-  acceptedPaymentMethods: ['PIX' as const],
+  acceptedPaymentMethods: ['PIX_ON_DELIVERY' as const],
   cashbackEnabled: false,
   cashbackPercent: 0,
   cashbackMinRedeem: 0,

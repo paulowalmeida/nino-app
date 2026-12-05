@@ -13,7 +13,7 @@ export const tabPaymentListMock = {
       },
       {
         id: 'payment-2',
-        method: 'CARD_ON_DELIVERY' as const,
+        method: 'CREDIT_CARD_ON_DELIVERY' as const,
         amount: 16,
         changeAmount: null,
         paidAt: '2026-10-19T13:10:00.000Z',

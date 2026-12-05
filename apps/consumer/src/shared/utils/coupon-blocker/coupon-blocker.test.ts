@@ -20,7 +20,7 @@ describe(couponBlocker.name, () => {
   it('blocks on a payment method the coupon does not accept', () => {
     expect(
       couponBlocker(
-        { ...couponBlockerMock, paymentMethods: ['PIX'] },
+        { ...couponBlockerMock, paymentMethods: ['PIX_ON_DELIVERY'] },
         { subtotal: 60, paymentMethod: 'CASH' }
       )
     ).toEqual({ kind: 'payment' })
@@ -53,11 +53,12 @@ describe(couponBlocker.name, () => {
   })
 
   it('explains each blocker in plain words', () => {
-    expect(couponBlockerReason({ kind: 'minimum', missing: 10, progress: 50 }))
-      .toMatch(/^Faltam R\$\s10,00 para usar$/)
-    expect(couponBlockerReason({ kind: 'product', productName: 'X-Tudo' })).toBe(
-      'Vale só no X-Tudo'
-    )
+    expect(
+      couponBlockerReason({ kind: 'minimum', missing: 10, progress: 50 })
+    ).toMatch(/^Faltam R\$\s10,00 para usar$/)
+    expect(
+      couponBlockerReason({ kind: 'product', productName: 'X-Tudo' })
+    ).toBe('Vale só no X-Tudo')
     expect(couponBlockerReason({ kind: 'product', productName: null })).toBe(
       'Vale só em itens selecionados'
     )

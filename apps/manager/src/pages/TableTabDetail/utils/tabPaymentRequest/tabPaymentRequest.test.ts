@@ -27,10 +27,10 @@ describe('tabPaymentRequest', () => {
   it('ignores a typed received amount for methods that give no change', () => {
     expect(
       tabPaymentRequest(
-        'PIX',
+        'PIX_ON_DELIVERY',
         tabPaymentRequestMock.amountText,
         tabPaymentRequestMock.receivedAmountText
       )
-    ).toEqual({ method: 'PIX', amount: 18 })
+    ).toEqual({ method: 'PIX_ON_DELIVERY', amount: 18 })
   })
 })

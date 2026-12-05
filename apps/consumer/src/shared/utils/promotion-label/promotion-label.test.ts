@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { promotionBenefit, promotionDetail, promotionLabel } from './promotion-label'
+import {
+  promotionBenefit,
+  promotionDetail,
+  promotionLabel,
+} from './promotion-label'
 import {
   labelNowMock,
   labelOfferMock,
@@ -74,12 +78,15 @@ describe(promotionLabel.name, () => {
       })
     ).toBe('R$\u00a010,00 de desconto em alguns bairros')
     expect(
-      promotionLabel({ ...restrictedDiscountMock, paymentMethods: ['PIX'] })
-    ).toBe('R$\u00a010,00 de desconto pagando no Pix')
+      promotionLabel({
+        ...restrictedDiscountMock,
+        paymentMethods: ['PIX_ON_DELIVERY'],
+      })
+    ).toBe('R$\u00a010,00 de desconto pagando no Pix na entrega')
     expect(
       promotionLabel({
         ...restrictedDiscountMock,
-        paymentMethods: ['PIX', 'CASH'],
+        paymentMethods: ['PIX_ON_DELIVERY', 'CASH'],
       })
     ).toBe('R$\u00a010,00 de desconto em formas de pagamento selecionadas')
     expect(

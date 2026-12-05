@@ -32,7 +32,7 @@ describe(PaymentRules.name, () => {
       />
     )
 
-    await user.click(screen.getByRole('button', { name: 'Cartão online' }))
+    await user.click(screen.getByRole('button', { name: 'Crédito online' }))
     await user.click(
       screen.getByRole('checkbox', { name: 'Pedir CPF na nota' })
     )
@@ -47,7 +47,7 @@ describe(PaymentRules.name, () => {
       ...paymentRulesSettingsMock,
       requireCpf: true,
       minOrderAmount: 30,
-      acceptedPaymentMethods: ['PIX', 'CARD_ONLINE'],
+      acceptedPaymentMethods: ['PIX_ON_DELIVERY', 'CREDIT_CARD_ONLINE'],
     })
   })
 })

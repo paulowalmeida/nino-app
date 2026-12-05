@@ -25,10 +25,12 @@ export const SERVICE_RULES_CHANNELS: {
 ]
 
 export const SERVICE_RULES_METHODS: PaymentMethod[] = [
+  'PIX_ONLINE',
+  'CREDIT_CARD_ONLINE',
+  'PIX_ON_DELIVERY',
+  'CREDIT_CARD_ON_DELIVERY',
+  'DEBIT_CARD_ON_DELIVERY',
   'CASH',
-  'CARD_ON_DELIVERY',
-  'PIX',
-  'CARD_ONLINE',
 ]
 
 export const EMPTY_SERVICE_RULES_DRAFT: ServiceRulesDraft = {

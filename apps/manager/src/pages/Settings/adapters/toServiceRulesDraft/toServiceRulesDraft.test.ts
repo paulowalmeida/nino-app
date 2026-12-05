@@ -15,7 +15,7 @@ describe(toServiceRulesDraft.name, () => {
       minOrderAmount: '25,00',
       preparationMinutes: '35',
       deliveryMinutes: '15',
-      acceptedPaymentMethods: ['PIX'],
+      acceptedPaymentMethods: ['PIX_ON_DELIVERY'],
     })
   })
 })

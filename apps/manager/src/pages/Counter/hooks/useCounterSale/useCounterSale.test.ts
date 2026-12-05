@@ -58,7 +58,7 @@ describe(useCounterSale.name, () => {
       result.current.sell({
         lines: [],
         channel: 'DELIVERY',
-        paymentMethod: 'PIX',
+        paymentMethod: 'PIX_ON_DELIVERY',
         consumerName: '',
         recipient: {
           name: 'Ana',

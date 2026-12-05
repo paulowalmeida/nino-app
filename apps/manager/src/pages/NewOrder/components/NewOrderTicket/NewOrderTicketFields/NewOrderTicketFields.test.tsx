@@ -114,9 +114,9 @@ describe('NewOrderTicketFields', () => {
     render(<NewOrderTicketFields />)
     await userEvent.selectOptions(
       screen.getByRole('combobox', { name: 'Pagamento' }),
-      'PIX'
+      'PIX_ON_DELIVERY'
     )
 
-    expect(setChosenMethod).toHaveBeenCalledWith('PIX')
+    expect(setChosenMethod).toHaveBeenCalledWith('PIX_ON_DELIVERY')
   })
 })

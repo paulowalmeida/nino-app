@@ -19,7 +19,7 @@ export const tabBillMock = {
     payments: [
       {
         id: 'payment-1',
-        method: 'PIX' as const,
+        method: 'PIX_ON_DELIVERY' as const,
         amount: 20,
         changeAmount: null,
         paidAt: '2026-10-19T13:05:00.000Z',

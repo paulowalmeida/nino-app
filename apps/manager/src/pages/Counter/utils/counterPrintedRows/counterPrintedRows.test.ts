@@ -109,13 +109,13 @@ describe(counterPrintedRows.name, () => {
     })
   })
 
-  it('prints a card paid to the courier', () => {
+  it('prints a credit card paid to the courier', () => {
     // Act
     const rows = counterPrintedRows({
       channel: 'DELIVERY',
       consumerName: 'Ana',
       recipient: deliveryRecipientMock,
-      method: 'CARD_ON_DELIVERY',
+      method: 'CREDIT_CARD_ON_DELIVERY',
       changeFor: '',
       changeAmount: 0,
     })
@@ -123,7 +123,7 @@ describe(counterPrintedRows.name, () => {
     // Assert
     expect(rows.at(-1)).toEqual({
       label: 'Pagamento',
-      value: 'Cartão na entrega',
+      value: 'Crédito na entrega',
     })
   })
 })

@@ -14,7 +14,7 @@ const state: {
   chosenPaymentMethod: PaymentMethod | null
   changeFor: string
 } = {
-  chosenPaymentMethod: 'PIX',
+  chosenPaymentMethod: 'PIX_ON_DELIVERY',
   changeFor: '',
 }
 
@@ -25,15 +25,15 @@ vi.mock('@pages/Counter/states/counter/counter.store', () => ({
 
 describe(useCounterPaymentSelection.name, () => {
   beforeEach(() => {
-    state.chosenPaymentMethod = 'PIX'
+    state.chosenPaymentMethod = 'PIX_ON_DELIVERY'
     state.changeFor = ''
   })
 
   it('keeps a selected available method', () => {
     const { result } = renderHook(() =>
-      useCounterPaymentSelection(['CASH', 'PIX'])
+      useCounterPaymentSelection(['CASH', 'PIX_ON_DELIVERY'])
     )
-    expect(result.current.method).toBe('PIX')
+    expect(result.current.method).toBe('PIX_ON_DELIVERY')
   })
 
   it('falls back to the first available method', () => {
@@ -97,7 +97,7 @@ describe(useCounterPaymentSelection.name, () => {
 
     // Act
     const { result } = renderHook(() =>
-      useCounterPaymentSelection(['PIX'], counterSaleTotalMock)
+      useCounterPaymentSelection(['PIX_ON_DELIVERY'], counterSaleTotalMock)
     )
 
     // Assert

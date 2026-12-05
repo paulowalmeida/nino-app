@@ -1,1 +1,1 @@
-export const acceptedPaymentsMock = ['PIX', 'CREDIT_CARD'] as const
+export const acceptedPaymentsMock = ['PIX_ON_DELIVERY', 'CREDIT_CARD'] as const

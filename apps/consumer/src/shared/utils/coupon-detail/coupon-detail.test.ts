@@ -19,7 +19,7 @@ describe(couponConditions.name, () => {
       'audience',
     ])
     expect(conditions[1].value).toBe('X-Tudo')
-    expect(conditions[2].value).toBe('Em dinheiro, no Pix')
+    expect(conditions[2].value).toBe('Em dinheiro, no Pix na entrega')
   })
 
   it('names the zones of free delivery with the fee the customer saves', () => {

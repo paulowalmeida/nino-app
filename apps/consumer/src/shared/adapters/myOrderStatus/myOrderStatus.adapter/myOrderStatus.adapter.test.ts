@@ -22,7 +22,7 @@ describe('myOrderStatus', () => {
       name: 'Pizza',
       modifiers: [{ name: 'Borda' }],
     })
-    expect(order.details?.paymentMethod).toBe('PIX')
+    expect(order.details?.paymentMethod).toBe('PIX_ON_DELIVERY')
   })
 
   it('has no details when the API does not send them', () => {

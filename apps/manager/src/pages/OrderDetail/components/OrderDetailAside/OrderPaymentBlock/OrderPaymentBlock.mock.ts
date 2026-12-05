@@ -12,7 +12,7 @@ export const cashOnDeliveryOrderMock = {
 export const paidOrderMock = {
   id: 'order-2',
   channel: 'DELIVERY',
-  paymentMethod: 'PIX',
+  paymentMethod: 'PIX_ON_DELIVERY',
   paymentStatus: 'PAID',
   totalAmount: '47.90',
   changeFor: null,

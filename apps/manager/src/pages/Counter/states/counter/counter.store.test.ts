@@ -50,12 +50,12 @@ describe(useCounterStore.name, () => {
   it('stores checkout fields and resets the complete ticket', () => {
     const store = useCounterStore.getState()
     store.setSheet(true)
-    store.setChosenPaymentMethod('PIX')
+    store.setChosenPaymentMethod('PIX_ON_DELIVERY')
     store.setConsumerName('Ana')
 
     expect(useCounterStore.getState()).toMatchObject({
       sheet: true,
-      chosenPaymentMethod: 'PIX',
+      chosenPaymentMethod: 'PIX_ON_DELIVERY',
       consumerName: 'Ana',
     })
 

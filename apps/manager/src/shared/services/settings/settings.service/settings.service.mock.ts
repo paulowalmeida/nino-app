@@ -10,11 +10,11 @@ export const unitSettingsMock = {
   minOrderAmount: 20,
   preparationMinutes: 30,
   deliveryMinutes: 10,
-  acceptedPaymentMethods: ['PIX' as const, 'CASH' as const],
+  acceptedPaymentMethods: ['PIX_ON_DELIVERY' as const, 'CASH' as const],
 }
 
 export const publicUnitSettingsMock = {
-  acceptedPaymentMethods: ['PIX' as const, 'CASH' as const],
+  acceptedPaymentMethods: ['PIX_ON_DELIVERY' as const, 'CASH' as const],
   preparationMinutes: 30,
   deliveryMinutes: 10,
   isDeliveryEnabled: true,

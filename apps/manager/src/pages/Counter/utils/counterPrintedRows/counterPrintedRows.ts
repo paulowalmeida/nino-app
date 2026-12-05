@@ -1,5 +1,8 @@
 import { COUNTER_CHANNEL_HINT } from '@pages/Counter/constants/counter.constants'
-import { PAYMENT_METHOD_LABEL } from '@shared/constants/order.constants'
+import {
+  PAYMENT_METHOD_LABEL,
+  PAYMENT_METHOD_LABEL_BY_CHANNEL,
+} from '@shared/constants/order.constants'
 import type { OrderChannel } from '@shared/types/order/order-channel'
 import type { PaymentMethod } from '@shared/types/order/payment-method'
 import type { Recipient } from '@shared/types/order/recipient'
@@ -34,11 +37,9 @@ const paymentRow = (
   changeFor: string,
   changeAmount: number
 ): PrintedRow => {
-  if (method === 'CARD_ON_DELIVERY' && channel === 'DELIVERY') {
-    return { label: 'Pagamento', value: 'Cartão na entrega' }
-  }
-
-  const label = PAYMENT_METHOD_LABEL[method]
+  const label = channel
+    ? PAYMENT_METHOD_LABEL_BY_CHANNEL[channel][method]
+    : PAYMENT_METHOD_LABEL[method]
   if (method !== 'CASH' || !changeFor)
     return { label: 'Pagamento', value: label }
 

@@ -35,10 +35,12 @@ export const counterReadback = ({
   const who = consumerName.trim() || 'o cliente'
   const destination = destinationPhrase(channel, who, addressLine)
 
-  const payment =
-    method === 'CARD_ON_DELIVERY'
-      ? 'Paga com cartão na entrega'
-      : `Paga com ${method ? COUNTER_PAYMENT_SPOKEN[method] : '—'}`
+  const isCardOnDelivery =
+    method === 'CREDIT_CARD_ON_DELIVERY' || method === 'DEBIT_CARD_ON_DELIVERY'
+  const spokenMethod = method ? COUNTER_PAYMENT_SPOKEN[method] : '—'
+  const payment = isCardOnDelivery
+    ? `Paga com ${spokenMethod} na entrega`
+    : `Paga com ${spokenMethod}`
   const change = changeAmount > 0 ? `, troco de ${brl(changeAmount)}` : ''
 
   return `${destination} ${payment}${change}.`

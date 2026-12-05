@@ -1,1 +1,7 @@
-export type PaymentMethod = 'CASH' | 'CARD_ON_DELIVERY' | 'PIX' | 'CARD_ONLINE'
+export type PaymentMethod =
+  | 'PIX_ONLINE'
+  | 'CREDIT_CARD_ONLINE'
+  | 'PIX_ON_DELIVERY'
+  | 'CREDIT_CARD_ON_DELIVERY'
+  | 'DEBIT_CARD_ON_DELIVERY'
+  | 'CASH'

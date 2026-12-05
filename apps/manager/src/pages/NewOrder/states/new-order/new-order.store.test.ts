@@ -28,7 +28,7 @@ describe('useNewOrderStore', () => {
   it('keeps channel, payment, recipient, and notes the attendant chose', () => {
     act(() => {
       useNewOrderStore.getState().setChannel('DELIVERY')
-      useNewOrderStore.getState().setChosenMethod('PIX')
+      useNewOrderStore.getState().setChosenMethod('PIX_ON_DELIVERY')
       useNewOrderStore
         .getState()
         .setRecipient({ name: storeDraftMock.recipientName })
@@ -37,7 +37,7 @@ describe('useNewOrderStore', () => {
 
     const draft = useNewOrderStore.getState()
     expect(draft.channel).toBe('DELIVERY')
-    expect(draft.chosenMethod).toBe('PIX')
+    expect(draft.chosenMethod).toBe('PIX_ON_DELIVERY')
     expect(draft.recipient.name).toBe(storeDraftMock.recipientName)
     expect(draft.notes).toBe(storeDraftMock.notes)
   })

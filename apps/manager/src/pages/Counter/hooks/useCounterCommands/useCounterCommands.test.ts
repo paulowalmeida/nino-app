@@ -69,7 +69,9 @@ describe(useCounterCommands.name, () => {
   it('sends the current quoted zone instead of the previous recipient zone', async () => {
     spies.channel = 'DELIVERY'
     spies.sell.mockResolvedValue(null)
-    const { result } = renderHook(() => useCounterCommands('unit-1', 'PIX'))
+    const { result } = renderHook(() =>
+      useCounterCommands('unit-1', 'PIX_ON_DELIVERY')
+    )
 
     await act(() => result.current.finish())
 

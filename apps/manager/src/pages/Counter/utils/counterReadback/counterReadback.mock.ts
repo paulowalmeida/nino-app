@@ -2,7 +2,7 @@ export const counterReadbackLocalMock = {
   channel: 'COUNTER' as const,
   consumerName: 'Ana',
   addressLine: '',
-  method: 'PIX' as const,
+  method: 'PIX_ON_DELIVERY' as const,
   changeAmount: 0,
 }
 

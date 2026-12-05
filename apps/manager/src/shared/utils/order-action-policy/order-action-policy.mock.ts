@@ -15,7 +15,7 @@ export const baseOrderMock: Order = {
   deliveryFee: '5.00',
   totalAmount: '55.00',
   deliveryZoneName: 'Centro',
-  paymentMethod: 'PIX',
+  paymentMethod: 'PIX_ON_DELIVERY',
   paymentStatus: 'PAID',
   changeFor: null,
   cancelReason: null,

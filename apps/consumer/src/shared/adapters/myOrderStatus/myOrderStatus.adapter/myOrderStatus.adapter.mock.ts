@@ -37,6 +37,6 @@ export const myOrderStatusMock = {
     ],
     subtotal: '35.00',
     totalAmount: '35.00',
-    paymentMethod: 'PIX' as const,
+    paymentMethod: 'PIX_ON_DELIVERY' as const,
   },
 }

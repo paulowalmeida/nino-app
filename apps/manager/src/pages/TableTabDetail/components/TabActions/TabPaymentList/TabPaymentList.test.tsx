@@ -29,7 +29,7 @@ describe('TabPaymentList', () => {
     expect(within(rows[0]).getByText('R$ 20,00')).toBeInTheDocument()
     expect(within(rows[0]).getByText('Troco de R$ 5,00')).toBeInTheDocument()
     expect(
-      within(rows[1]).getByText('Cartão na maquininha')
+      within(rows[1]).getByText('Crédito na maquininha')
     ).toBeInTheDocument()
     expect(within(rows[1]).getByText('19/10/2026, 10:10')).toBeInTheDocument()
     expect(within(rows[1]).queryByText(/Troco/)).not.toBeInTheDocument()

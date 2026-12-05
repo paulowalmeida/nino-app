@@ -1,4 +1,4 @@
 export const newOrderFacadeMock = {
   unitId: 'unit-1',
-  paymentMethod: 'PIX',
+  paymentMethod: 'PIX_ON_DELIVERY',
 }

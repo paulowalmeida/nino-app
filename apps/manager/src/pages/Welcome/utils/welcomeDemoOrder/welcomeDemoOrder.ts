@@ -36,7 +36,7 @@ export const demoOrder = (
   deliveryFee: '7.00',
   totalAmount: '56.80',
   deliveryZoneName: 'Centro',
-  paymentMethod: 'PIX',
+  paymentMethod: 'PIX_ON_DELIVERY',
   paymentStatus: 'PAID',
   changeFor: null,
   cancelReason: null,

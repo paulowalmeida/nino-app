@@ -212,14 +212,14 @@ describe('promotionForm.adapter', () => {
       campaignType: 'discount',
       discountValue: '10',
       firstOrderOnly: true,
-      paymentMethods: ['PIX'],
+      paymentMethods: ['PIX_ON_DELIVERY'],
       productScope: 'chosen',
       scopeCategoryIds: ['burgers'],
       scopeProductIds: ['x-salada'],
     })
     expect(discount).toMatchObject({
       firstOrderOnly: true,
-      paymentMethods: ['PIX'],
+      paymentMethods: ['PIX_ON_DELIVERY'],
       categoryIds: ['burgers'],
       productIds: ['x-salada'],
     })
@@ -229,7 +229,7 @@ describe('promotionForm.adapter', () => {
         ...filledFormMock,
         campaignType: 'gift',
         firstOrderOnly: true,
-        paymentMethods: ['PIX'],
+        paymentMethods: ['PIX_ON_DELIVERY'],
         productScope: 'chosen',
         scopeCategoryIds: ['burgers'],
       })

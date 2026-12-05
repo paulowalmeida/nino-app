@@ -42,9 +42,11 @@ export const CAMPAIGN_TYPE_ICONS = {
 } as const
 
 export const PROMOTION_PAYMENT_METHODS = [
-  'PIX',
-  'CARD_ONLINE',
-  'CARD_ON_DELIVERY',
+  'PIX_ONLINE',
+  'CREDIT_CARD_ONLINE',
+  'PIX_ON_DELIVERY',
+  'CREDIT_CARD_ON_DELIVERY',
+  'DEBIT_CARD_ON_DELIVERY',
   'CASH',
 ] as const
 

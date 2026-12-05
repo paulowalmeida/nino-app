@@ -15,7 +15,7 @@ export const couponDetailMock: PublicPromotion = {
   giftProduct: null,
   eligibleProductIds: ['x-tudo'],
   eligibleProductName: 'X-Tudo',
-  paymentMethods: ['CASH', 'PIX'],
+  paymentMethods: ['CASH', 'PIX_ON_DELIVERY'],
   firstOrderOnly: true,
 }
 

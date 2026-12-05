@@ -26,7 +26,8 @@ vi.mock(
       labelOf: (key: string) => string
     }) => (
       <div>
-        {title}:{labelOf(title.includes('canal') ? 'DELIVERY' : 'PIX')}
+        {title}:
+        {labelOf(title.includes('canal') ? 'DELIVERY' : 'PIX_ON_DELIVERY')}
       </div>
     ),
   })

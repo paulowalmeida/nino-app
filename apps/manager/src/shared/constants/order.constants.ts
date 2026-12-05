@@ -28,35 +28,51 @@ export const CHANNEL_LABEL = {
 } as const satisfies Readonly<Record<OrderChannel, string>>
 
 export const PAYMENT_METHOD_LABEL = {
+  PIX_ONLINE: 'Pix online',
+  CREDIT_CARD_ONLINE: 'Crédito online',
+  PIX_ON_DELIVERY: 'Pix na entrega',
+  CREDIT_CARD_ON_DELIVERY: 'Crédito na entrega',
+  DEBIT_CARD_ON_DELIVERY: 'Débito na entrega',
   CASH: 'Dinheiro',
-  CARD_ON_DELIVERY: 'Cartão na entrega',
-  PIX: 'Pix',
-  CARD_ONLINE: 'Cartão online',
 } as const satisfies Readonly<Record<PaymentMethod, string>>
+
+/** Cobrados pelo processador no app do cliente; a equipe não lança no balcão. */
+export const ONLINE_PAYMENT_METHODS: readonly PaymentMethod[] = [
+  'PIX_ONLINE',
+  'CREDIT_CARD_ONLINE',
+]
 
 export const PAYMENT_METHOD_LABEL_BY_CHANNEL = {
   DELIVERY: PAYMENT_METHOD_LABEL,
   PICKUP: {
     ...PAYMENT_METHOD_LABEL,
-    CARD_ON_DELIVERY: 'Cartão',
+    PIX_ON_DELIVERY: 'Pix',
+    CREDIT_CARD_ON_DELIVERY: 'Crédito',
+    DEBIT_CARD_ON_DELIVERY: 'Débito',
   },
   COUNTER: {
     ...PAYMENT_METHOD_LABEL,
-    CARD_ON_DELIVERY: 'Cartão',
+    PIX_ON_DELIVERY: 'Pix',
+    CREDIT_CARD_ON_DELIVERY: 'Crédito',
+    DEBIT_CARD_ON_DELIVERY: 'Débito',
   },
   TABLE_TAB: {
     ...PAYMENT_METHOD_LABEL,
-    CARD_ON_DELIVERY: 'Cartão',
+    PIX_ON_DELIVERY: 'Pix',
+    CREDIT_CARD_ON_DELIVERY: 'Crédito',
+    DEBIT_CARD_ON_DELIVERY: 'Débito',
   },
 } as const satisfies Readonly<
   Record<OrderChannel, Readonly<Record<PaymentMethod, string>>>
 >
 
 export const PAYMENT_METHOD_ICON = {
+  PIX_ONLINE: 'payment-pix',
+  CREDIT_CARD_ONLINE: 'payment-card',
+  PIX_ON_DELIVERY: 'payment-pix',
+  CREDIT_CARD_ON_DELIVERY: 'payment-card',
+  DEBIT_CARD_ON_DELIVERY: 'payment-card',
   CASH: 'payment-cash',
-  CARD_ON_DELIVERY: 'payment-card',
-  PIX: 'payment-pix',
-  CARD_ONLINE: 'payment-card',
 } as const satisfies Readonly<Record<PaymentMethod, IconName>>
 
 export const PAYMENT_STATUS_LABEL = {

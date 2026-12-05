@@ -18,15 +18,18 @@ export const TAB_STATUS_LABEL = {
 
 export const TAB_PAYMENT_OPTIONS = [
   { value: 'CASH', label: 'Dinheiro' },
-  { value: 'CARD_ON_DELIVERY', label: 'Cartão na maquininha' },
-  { value: 'PIX', label: 'Pix' },
+  { value: 'CREDIT_CARD_ON_DELIVERY', label: 'Crédito na maquininha' },
+  { value: 'DEBIT_CARD_ON_DELIVERY', label: 'Débito na maquininha' },
+  { value: 'PIX_ON_DELIVERY', label: 'Pix' },
 ] as const satisfies readonly { value: PaymentMethod; label: string }[]
 
 export const TAB_PAYMENT_METHOD_LABEL = {
+  PIX_ONLINE: 'Pix online',
+  CREDIT_CARD_ONLINE: 'Crédito online',
+  PIX_ON_DELIVERY: 'Pix',
+  CREDIT_CARD_ON_DELIVERY: 'Crédito na maquininha',
+  DEBIT_CARD_ON_DELIVERY: 'Débito na maquininha',
   CASH: 'Dinheiro',
-  CARD_ON_DELIVERY: 'Cartão na maquininha',
-  PIX: 'Pix',
-  CARD_ONLINE: 'Cartão online',
 } as const satisfies Readonly<Record<PaymentMethod, string>>
 
 export const TAB_STATUS_BADGE_VARIANT = {

@@ -33,7 +33,7 @@ export const deliverySubmissionMock: NewOrderSubmissionInput = {
     },
   ],
   channel: 'DELIVERY',
-  paymentMethod: 'PIX',
+  paymentMethod: 'PIX_ON_DELIVERY',
   recipient: {
     name: 'João',
     phone: '11977776666',
