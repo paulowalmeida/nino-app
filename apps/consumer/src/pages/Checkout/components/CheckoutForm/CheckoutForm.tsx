@@ -5,7 +5,6 @@ import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/u
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { Box } from '@nino/ds/components/Box'
 import { Heading } from '@nino/ds/components/Heading'
-import { Icon } from '@nino/ds/components/Icon'
 import { Stepper } from '@nino/ds/components/Stepper'
 import { Text } from '@nino/ds/components/Text'
 import { FormBuilder } from '@nino/forms/FormBuilder'
