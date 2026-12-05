@@ -24,6 +24,8 @@ export const guestOrderRequest = (
     changeFor: values.paymentMethod === 'CASH' ? values.changeFor : undefined,
     guestName: values.guestName,
     guestPhone: toE164(values.guestPhone),
+    guestCpf:
+      values.paymentMethod === 'PIX_ONLINE' ? values.guestCpf : undefined,
     guestZipCode: isDelivery ? values.guestZipCode : undefined,
     guestStreet: isDelivery ? values.guestStreet : undefined,
     guestNumber: isDelivery ? values.guestNumber : undefined,

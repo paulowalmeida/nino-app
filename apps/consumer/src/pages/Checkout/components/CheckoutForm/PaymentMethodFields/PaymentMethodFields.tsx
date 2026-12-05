@@ -3,10 +3,12 @@ import { Controller } from 'react-hook-form'
 
 import { FormField } from '@nino/ds/components/FormField'
 import { Box } from '@nino/ds/components/Box'
+import { CpfInput } from '@nino/ds/components/CpfInput'
 import { Input } from '@nino/ds/components/Input'
 import { RadioGroup } from '@nino/ds/components/RadioGroup'
 import { Heading } from '@nino/ds/components/Heading'
 import { Text } from '@nino/ds/components/Text'
+import { isValidCpf } from '@nino/ds/validators'
 import type { PaymentMethod } from '@custom_types/order/payment-method'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
@@ -23,8 +25,15 @@ export const PaymentMethodFields = ({
 }: {
   checkout?: CheckoutFacade
 }) => {
-  const { control, register, paymentMethod, paymentOptions, isDelivery } =
-    useCheckoutFacade(checkout)
+  const {
+    control,
+    register,
+    errors,
+    paymentMethod,
+    paymentOptions,
+    isDelivery,
+    isAuthenticated,
+  } = useCheckoutFacade(checkout)
   const onlineHeadingId = useId()
   const inPersonHeadingId = useId()
 
@@ -92,6 +101,26 @@ export const PaymentMethodFields = ({
           </Box>
         )}
       />
+
+      {/* WHY: a cobrança Pix nasce no Asaas em nome do pagador. Conta logada
+          usa o CPF do perfil; o visitante informa aqui. */}
+      {paymentMethod === 'PIX_ONLINE' && !isAuthenticated && (
+        <FormField
+          label="CPF"
+          error={errors.guestCpf?.message}
+          helperText="O Pix sai no seu nome"
+        >
+          <CpfInput
+            aria-label="CPF"
+            inputMode="numeric"
+            error={!!errors.guestCpf}
+            {...register('guestCpf', {
+              required: 'Informe seu CPF',
+              validate: (value) => isValidCpf(value ?? '') || 'CPF inválido',
+            })}
+          />
+        </FormField>
+      )}
 
       {paymentMethod === 'CASH' && (
         <FormField helperText="Deixe vazio se não precisar de troco">

@@ -38,6 +38,8 @@ export const queryKeys = {
   guestOrder: {
     all: ['guest-order'] as const,
     byId: (orderId: string) => [...queryKeys.guestOrder.all, orderId] as const,
+    pixCharge: (orderId: string) =>
+      [...queryKeys.guestOrder.all, orderId, 'pix-charge'] as const,
   },
   session: {
     all: ['session'] as const,

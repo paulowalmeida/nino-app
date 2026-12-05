@@ -1,0 +1,25 @@
+@reference "@nino/ds/globals.css";
+
+.pixPayment {
+  @apply mt-6 flex flex-col items-center gap-4 border-y border-border py-6 text-center;
+}
+
+.qrPlaceholder {
+  @apply h-[200px] w-[200px];
+}
+
+.qrCode {
+  @apply self-center;
+}
+
+.copyPaste {
+  @apply flex w-full flex-col gap-2 text-left;
+}
+
+.waiting {
+  @apply flex items-center gap-2 text-fg-muted;
+}
+
+.retryAction {
+  @apply mt-3;
+}

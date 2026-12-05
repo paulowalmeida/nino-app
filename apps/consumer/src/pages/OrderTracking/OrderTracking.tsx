@@ -5,6 +5,7 @@ import { Box } from '@nino/ds/components/Box'
 import { OrderStage } from '@pages/order-tracking/components/OrderStage/OrderStage'
 import { PoweredBy } from '@shared/components/PoweredBy/PoweredBy'
 import { OrderDetails } from '@pages/order-tracking/components/OrderDetails/OrderDetails'
+import { OrderPixPayment } from '@pages/order-tracking/components/OrderPixPayment/OrderPixPayment'
 import { OrderNotFound } from '@pages/order-tracking/components/OrderNotFound/OrderNotFound'
 import { OrderTrackingAgainLink } from '@pages/order-tracking/components/OrderTrackingAgainLink/OrderTrackingAgainLink'
 import { OrderTrackingHeader } from '@pages/order-tracking/components/OrderTrackingHeader/OrderTrackingHeader'
@@ -28,6 +29,7 @@ export const OrderTracking = () => {
     isError,
     canAsk,
     done,
+    awaitingPix,
   } = useOrderTrackingFacade()
   /* WHY: ver o pedido aqui é ver a novidade; a bolinha de Avisos apaga. */
   const latestEventAt = order
@@ -65,7 +67,9 @@ export const OrderTracking = () => {
           <OrderStage order={order} justPlaced={justPlaced} />
         </Box>
 
-        {!done && <OrderTrackingReassurance />}
+        {awaitingPix && <OrderPixPayment />}
+
+        {!done && !awaitingPix && <OrderTrackingReassurance />}
 
         <OrderTrackingSteps order={order} />
 

@@ -16,6 +16,7 @@ const facadeWith = (overrides: Record<string, unknown>) =>
   vi.mocked(useCheckoutFacade).mockReturnValue({
     control: {},
     register: () => ({}),
+    errors: {},
     paymentMethod: 'CASH',
     paymentOptions: ['CASH'],
     isDelivery: true,
@@ -88,5 +89,39 @@ describe('PaymentMethodFields', () => {
     expect(
       screen.getByRole('radiogroup', { name: 'Pagar na retirada' })
     ).toHaveTextContent('Na maquininha da loja')
+  })
+
+  it('asks a guest paying by online Pix for the payer CPF', () => {
+    // Arrange
+    facadeWith({
+      paymentMethod: 'PIX_ONLINE',
+      paymentOptions: ['PIX_ONLINE'],
+      isAuthenticated: false,
+    })
+
+    // Act
+    render(<PaymentMethodFields />)
+
+    // Assert
+    expect(
+      screen.getByLabelText(paymentMethodFieldsMock.cpfLabel)
+    ).toBeInTheDocument()
+  })
+
+  it('does not ask a signed-in consumer for the CPF', () => {
+    // Arrange
+    facadeWith({
+      paymentMethod: 'PIX_ONLINE',
+      paymentOptions: ['PIX_ONLINE'],
+      isAuthenticated: true,
+    })
+
+    // Act
+    render(<PaymentMethodFields />)
+
+    // Assert
+    expect(
+      screen.queryByLabelText(paymentMethodFieldsMock.cpfLabel)
+    ).not.toBeInTheDocument()
   })
 })

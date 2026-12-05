@@ -24,6 +24,9 @@ vi.mock(
   '@pages/order-tracking/hooks/useOrderTrackingStatus/useOrderTrackingStatus',
   () => ({ useOrderTrackingStatus: () => ({ isPending: false }) })
 )
+vi.mock('@pages/order-tracking/hooks/useOrderPixCharge/useOrderPixCharge', () => ({
+  useOrderPixCharge: () => ({ awaitingPix: false }),
+}))
 vi.mock('@hooks/useScrollProgress/useScrollProgress', () => ({
   useScrollProgress: () => useOrderTrackingFacadeMock.progress,
 }))

@@ -7,6 +7,8 @@ export type CheckoutFormValues = {
   deliveryAddressId?: string
   guestName: string
   guestPhone: string
+  // WHY: só visitante com Pix online; o Asaas exige CPF do pagador.
+  guestCpf?: string
   guestZipCode?: string
   guestProviderId?: string
   guestStreet?: string

@@ -1,0 +1,39 @@
+import { useQuery } from '@tanstack/react-query'
+
+import { queryKeys } from '@constants/query-keys'
+import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
+import type { OrderPixCharge } from '@custom_types/order/order-pix-charge.type'
+import { orderService } from '@shared/services/order/order.service'
+import { isAwaitingPixPayment } from '@utils/awaiting-pix-payment/awaiting-pix-payment'
+
+/* WHY: a baixa chega pelo status do pedido, não por esta consulta; por
+ * isso ela não reconsulta sozinha. O QR vale até `expiresAt`. */
+export const useOrderPixCharge = (
+  orderId: string | undefined,
+  token: string | undefined,
+  order: GuestOrderStatus | undefined
+) => {
+  const awaitingPix = !!orderId && !!token && isAwaitingPixPayment(order)
+  const {
+    data: pixCharge,
+    isPending,
+    isError,
+    refetch,
+  } = useQuery<OrderPixCharge>({
+    queryKey: queryKeys.guestOrder.pixCharge(orderId ?? ''),
+    queryFn: () =>
+      orderService.resolveGuestPixCharge(orderId as string, token as string),
+    enabled: awaitingPix,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: 1,
+  })
+
+  return {
+    awaitingPix,
+    pixCharge,
+    isPixPending: isPending,
+    isPixError: isError,
+    retryPixCharge: refetch,
+  }
+}

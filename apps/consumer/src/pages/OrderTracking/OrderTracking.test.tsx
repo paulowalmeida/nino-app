@@ -46,6 +46,12 @@ vi.mock(
     OrderTrackingAgainLink: () => <p>again</p>,
   })
 )
+vi.mock(
+  '@pages/order-tracking/components/OrderPixPayment/OrderPixPayment',
+  () => ({
+    OrderPixPayment: () => <p>pix</p>,
+  })
+)
 vi.mock('@shared/components/PoweredBy/PoweredBy', () => ({
   PoweredBy: () => <p>powered</p>,
 }))
@@ -115,6 +121,19 @@ describe('OrderTracking', () => {
     renderTracking()
 
     expect(screen.getByText('again')).toBeInTheDocument()
+    expect(screen.queryByText('reassurance')).not.toBeInTheDocument()
+  })
+
+  it('asks for the Pix in place of the reassurance while it is unpaid', () => {
+    facadeWith({
+      canAsk: true,
+      order: orderTrackingMock.order,
+      awaitingPix: true,
+    })
+
+    renderTracking()
+
+    expect(screen.getByText('pix')).toBeInTheDocument()
     expect(screen.queryByText('reassurance')).not.toBeInTheDocument()
   })
 })

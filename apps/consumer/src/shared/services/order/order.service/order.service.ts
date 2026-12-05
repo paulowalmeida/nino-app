@@ -4,6 +4,7 @@ import type { GuestOrderCreatedResponse } from '@custom_types/order/guest-order-
 import type { OrderCreatedResponse } from '@custom_types/order/order-created-response'
 import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
 import type { MyOrder } from '@custom_types/order/my-order'
+import type { OrderPixCharge } from '@custom_types/order/order-pix-charge.type'
 import { guestOrderStatus } from '@shared/adapters/guestOrderStatus/guestOrderStatus.adapter'
 import { myOrderStatus } from '@shared/adapters/myOrderStatus/myOrderStatus.adapter'
 import { api } from '@shared/services/http/http.service'
@@ -38,6 +39,16 @@ export const orderService = {
     )
     return guestOrderStatus(order)
   },
+  // WHY: idempotente na API; repetir devolve o mesmo QR enquanto ele vale.
+  resolveGuestPixCharge: (
+    orderId: string,
+    token: string
+  ): Promise<OrderPixCharge> =>
+    api.create<Record<string, never>, OrderPixCharge>(
+      `orders/guest/${orderId}/payment/pix`,
+      {},
+      { headers: { 'x-guest-order-token': token } }
+    ),
   listMine: async (): Promise<MyOrder[]> => {
     const page = await api.get<{ data: MyOrder[] }>('my/orders')
     return page.data
