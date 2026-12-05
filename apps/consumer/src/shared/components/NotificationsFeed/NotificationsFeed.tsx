@@ -18,6 +18,8 @@ import {
   recordGuestOrderStatus,
 } from '@shared/lib/last-order/last-order'
 import { isTerminal } from '@utils/order-journey'
+import { riseDelay } from '@utils/rise-delay'
+import motion from '@styles/motion.module.css'
 
 import { StoreNotificationCard } from './components/StoreNotificationCard/StoreNotificationCard'
 import styles from './NotificationsFeed.module.css'
@@ -68,15 +70,28 @@ const trackingHref = (reference: OrderRow, pathSlug?: string) => {
 
 const FeedEmpty = ({ menuHref }: { menuHref: string }) => (
   <Box className={styles.emptyShell}>
-    <UpdatesEmptyIllustration className={styles.emptyArt} />
-    <Heading level={2} className={styles.emptyTitle}>
+    <UpdatesEmptyIllustration className={`${motion.land} ${styles.emptyArt}`} />
+    <Heading
+      level={2}
+      className={`${motion.land} ${styles.emptyTitle}`}
+      style={riseDelay(80)}
+    >
       Nenhum pedido para acompanhar
     </Heading>
-    <Text as="p" align="center" className={styles.emptyCopy}>
+    <Text
+      as="p"
+      align="center"
+      className={`${motion.land} ${styles.emptyCopy}`}
+      style={riseDelay(140)}
+    >
       Esta área aparece quando há um pedido em andamento, recém-concluído ou um
       aviso da loja.
     </Text>
-    <Link to={menuHref} className={styles.emptyAction}>
+    <Link
+      to={menuHref}
+      className={`${motion.land} ${styles.emptyAction}`}
+      style={riseDelay(200)}
+    >
       Ver cardápio
       <Icon name="arrow-right" size="sm" />
     </Link>
@@ -215,13 +230,18 @@ export const NotificationsFeed = () => {
           <Text as="p" className={styles.sectionLabel}>
             Seus pedidos
           </Text>
-          {orders.map((reference) => (
-            <OrderCard
+          {orders.map((reference, index) => (
+            <Box
               key={reference.orderId}
-              reference={reference}
-              pathSlug={slug}
-              hasSession={!!consumer}
-            />
+              className={motion.land}
+              style={riseDelay(80 + index * 45)}
+            >
+              <OrderCard
+                reference={reference}
+                pathSlug={slug}
+                hasSession={!!consumer}
+              />
+            </Box>
           ))}
         </Box>
       )}
@@ -237,12 +257,17 @@ export const NotificationsFeed = () => {
           <Text as="p" className={styles.sectionLabel}>
             Avisos da loja
           </Text>
-          {notifications.map((notification) => (
-            <StoreNotificationCard
+          {notifications.map((notification, index) => (
+            <Box
               key={notification.id}
-              notification={notification}
-              onSeen={markRead}
-            />
+              className={motion.land}
+              style={riseDelay(80 + (orders.length + index) * 45)}
+            >
+              <StoreNotificationCard
+                notification={notification}
+                onSeen={markRead}
+              />
+            </Box>
           ))}
         </Box>
       )}

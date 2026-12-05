@@ -5,6 +5,8 @@ import { Text } from '@nino/ds/components/Text'
 import { ItemThumb } from '@shared/components/ItemThumb/ItemThumb'
 import type { MenuItem } from '@shared/types/product/menu-item'
 import { brl } from '@shared/utils/money/money'
+import { riseDelay } from '@shared/utils/rise-delay/rise-delay'
+import motion from '@styles/motion.module.css'
 
 import styles from './ProductPreviewModal.module.css'
 
@@ -33,15 +35,24 @@ export const ProductPreviewModal = ({
             fallbackUrl={item.fallbackUrl}
             className={styles.photo}
           />
-          <Header
-            level={2}
-            size="lg"
-            title={item.name}
-            description={item.description ?? undefined}
-          />
-          <Text size="lg" weight="bold" color="brand" className={styles.price}>
-            {brl(item.price)}
-          </Text>
+          <Box className={motion.land} style={riseDelay(80)}>
+            <Header
+              level={2}
+              size="lg"
+              title={item.name}
+              description={item.description ?? undefined}
+            />
+          </Box>
+          <Box className={motion.land} style={riseDelay(140)}>
+            <Text
+              size="lg"
+              weight="bold"
+              color="brand"
+              className={styles.price}
+            >
+              {brl(item.price)}
+            </Text>
+          </Box>
         </Box>
       )
     }

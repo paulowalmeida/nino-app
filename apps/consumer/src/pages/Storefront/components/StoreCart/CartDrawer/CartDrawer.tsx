@@ -13,7 +13,7 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Image } from '@nino/ds/components/Image'
 import { QuantityStepper } from '@nino/ds/components/QuantityStepper'
 import { AnimatedNumber } from '@shared/components/AnimatedNumber/AnimatedNumber'
-import { EXPO_OUT_EASE } from '@constants/motion.constants'
+import { BACK_EASE, EXPO_OUT_EASE } from '@constants/motion.constants'
 import { categoryIcon } from '@utils/category-icon'
 import { brl } from '@utils/money'
 import { cartItemPrice } from '@utils/cart-item-price/cart-item-price'
@@ -134,7 +134,7 @@ export const CartDrawer = () => {
             ) : (
               <>
                 <Box className={styles.lines}>
-                  <AnimatePresence initial={false}>
+                  <AnimatePresence>
                     {lines.map(({ id, item, quantity }, index) => {
                       const isLastUnit = quantity === 1
                       const details = (
@@ -166,8 +166,16 @@ export const CartDrawer = () => {
                         <motion.div
                           key={id}
                           layout
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
+                          initial={{ opacity: 0, y: -16 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            transition: {
+                              duration: 0.66,
+                              ease: BACK_EASE,
+                              delay: 0.08 + index * 0.045,
+                            },
+                          }}
                           exit={{
                             opacity: 0,
                             x: -24,

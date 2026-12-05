@@ -1,7 +1,11 @@
 import { useNavigate } from 'react-router'
 
+import { Box } from '@nino/ds/components/Box'
+
 import { useIsDesktop } from '@pages/Storefront/hooks/useIsDesktop/useIsDesktop'
 import { resolveBackHref } from '@utils/resolve-back-href'
+import { riseDelay } from '@utils/rise-delay'
+import motion from '@styles/motion.module.css'
 
 import { ProductAddBar } from './components/ProductAddBar/ProductAddBar'
 import { ProductChoices } from './components/ProductChoices/ProductChoices'
@@ -54,9 +58,15 @@ export const ProductDetail = () => {
       stickyDetails={<ProductSummary compact />}
       details={
         <>
-          <ProductSummary />
-          <ProductChoices />
-          <ProductNotes />
+          <Box className={motion.land} style={riseDelay(80)}>
+            <ProductSummary />
+          </Box>
+          <Box className={motion.land} style={riseDelay(140)}>
+            <ProductChoices />
+          </Box>
+          <Box className={motion.land} style={riseDelay(200)}>
+            <ProductNotes />
+          </Box>
           <ProductReplacementDialog />
         </>
       }

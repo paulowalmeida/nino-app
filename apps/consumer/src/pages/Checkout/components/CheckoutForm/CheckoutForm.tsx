@@ -24,6 +24,8 @@ import { GuestContactFields } from './GuestContactFields/GuestContactFields'
 import { OrderNotesField } from './OrderNotesField/OrderNotesField'
 import { PaymentMethodFields } from './PaymentMethodFields/PaymentMethodFields'
 
+import motion from '@styles/motion.module.css'
+
 import styles from './CheckoutForm.module.css'
 
 const CHECKOUT_STEPS = [
@@ -175,7 +177,13 @@ export const CheckoutForm = ({
                 className={styles.stepper}
               />
 
-              <Box as="section" className={styles.stepContent}>
+              {/* WHY: a key remonta a seção a cada etapa para o riseIn
+                  tocar de novo; os campos já desmontam por etapa. */}
+              <Box
+                as="section"
+                key={step}
+                className={`${motion.riseIn} ${styles.stepContent}`}
+              >
                 {step === 0 && <GuestContactFields checkout={facade} />}
                 {step === 1 && (
                   <Box className={styles.stepFields}>
