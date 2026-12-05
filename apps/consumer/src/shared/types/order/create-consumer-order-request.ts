@@ -20,4 +20,7 @@ export type CreateConsumerOrderRequest = {
   expectsPackage?: boolean
   package?: CreateOrderPackageRequest
   items: CreateOrderItemRequest[]
+  // WHY: telefone de contato do pedido quando a conta ainda não tem um
+  // telefone confirmado (entrou por e-mail ou Google).
+  guestPhone?: string
 }

@@ -63,6 +63,9 @@ export const useCheckoutWorkflow = ({
   refetchOffers,
 }: UseCheckoutWorkflowParams) => {
   const isAuthenticated = consumer !== null
+  /* WHY: conta de e-mail/Google sem telefone confirmado ainda precisa de um
+     contato no pedido; ele vai só no pedido, sem virar identidade da conta. */
+  const needsContactPhone = isAuthenticated && !consumer?.phone
   const paymentOptions = configuredPaymentOptions ?? ['CASH']
   const form = useForm<CheckoutFormValues>({
     defaultValues: { channel: 'DELIVERY', paymentMethod: 'CASH' },
@@ -73,7 +76,7 @@ export const useCheckoutWorkflow = ({
     isError: submitFailed,
     error: submitError,
     data: created,
-  } = usePlaceOrder(isAuthenticated)
+  } = usePlaceOrder(isAuthenticated, needsContactPhone)
 
   const {
     register,
@@ -111,7 +114,7 @@ export const useCheckoutWorkflow = ({
 
   useEffect(() => {
     if (!consumer) return
-    setValue('guestName', consumer.name)
+    if (consumer.name) setValue('guestName', consumer.name)
     if (consumer.phone) setValue('guestPhone', formatPhone(consumer.phone))
   }, [consumer, setValue])
 
@@ -243,6 +246,7 @@ export const useCheckoutWorkflow = ({
     onSubmit,
     isDelivery,
     isAuthenticated,
+    needsContactPhone,
     consumer,
     addresses,
     paymentMethod,

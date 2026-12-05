@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 import { Alert } from '@nino/ds/components/Alert'
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
@@ -8,6 +10,7 @@ import { PhoneInput } from '@nino/ds/components/PhoneInput'
 import { Text } from '@nino/ds/components/Text'
 import { isCompletePhone } from '@utils/phone'
 import { riseDelay } from '@utils/rise-delay'
+import { PHONE_OTP_AVAILABLE } from '@constants/otp.constants'
 import { useSignInFacade } from '@pages/sign-in/facades/useSignInFacade/useSignInFacade'
 import { resolveProfileName } from '@pages/sign-in/utils/resolveProfileName/resolveProfileName'
 
@@ -23,8 +26,17 @@ import motion from '@styles/motion.module.css'
  * Quem entrou pelo Google chega com nome, e-mail e foto já verificados: aí
  * a tela deixa de perguntar quem é a pessoa e passa a mostrar o que veio,
  * para ela conferir — a única lacuna real é o telefone.
+ *
+ * Vindo do checkout, o nome já digitado lá vem sugerido e o telefone não é
+ * perguntado: ele segue como contato do pedido.
  */
-export const SignInCompleteProfile = () => {
+export const SignInCompleteProfile = ({
+  suggestedName = '',
+  askPhone = true,
+}: {
+  suggestedName?: string
+  askPhone?: boolean
+}) => {
   const {
     consumer,
     name,
@@ -36,11 +48,18 @@ export const SignInCompleteProfile = () => {
     finishProfileFailed,
   } = useSignInFacade()
 
-  const hasPhone = Boolean(consumer?.phone)
+  const suggested = useRef(false)
+  useEffect(() => {
+    if (suggested.current) return
+    suggested.current = true
+    if (!name && suggestedName) setName(suggestedName)
+  }, [name, setName, suggestedName])
+
+  const showPhone = PHONE_OTP_AVAILABLE && askPhone && !consumer?.phone
   const knownName = resolveProfileName(consumer?.name ?? '')
   const imported = Boolean(consumer?.photoUrl) || Boolean(knownName)
   const trimmedName = name.trim()
-  const normalizedPhone = phone.trim()
+  const normalizedPhone = showPhone ? phone.trim() : ''
   const phoneIsValid = !normalizedPhone || isCompletePhone(normalizedPhone)
   const ready = trimmedName.length >= 2 && phoneIsValid
 
@@ -109,7 +128,7 @@ export const SignInCompleteProfile = () => {
         </FormField>
       </Box>
 
-      {!hasPhone && (
+      {showPhone && (
         <Box className={motion.deal} style={riseDelay(255)}>
           <FormField
             label="Telefone (opcional agora)"

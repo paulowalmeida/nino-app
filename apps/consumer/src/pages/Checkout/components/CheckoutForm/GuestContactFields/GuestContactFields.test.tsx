@@ -39,7 +39,31 @@ describe('GuestContactFields', () => {
       screen.getByLabelText(guestContactFieldsMock.phoneLabel)
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: /recuperar dados/i })
+      screen.getByRole('link', { name: /entrar/i })
     ).toHaveAttribute('href', '/checkout?entrar=1')
+  })
+
+  it('keeps the phone editable for an account without a confirmed phone', () => {
+    const { result } = renderHook(() => useForm<CheckoutFormValues>())
+    vi.mocked(useCheckoutFacade).mockReturnValue({
+      register: () => ({}),
+      errors: {},
+      control: result.current.control,
+      consumer: guestContactFieldsMock.consumerWithoutPhone,
+    } as never)
+
+    render(
+      <MemoryRouter initialEntries={['/demo/checkout']}>
+        <GuestContactFields />
+      </MemoryRouter>
+    )
+
+    expect(
+      screen.getByLabelText(guestContactFieldsMock.phoneLabel)
+    ).not.toHaveAttribute('readonly')
+    expect(
+      screen.getByLabelText(guestContactFieldsMock.nameLabel)
+    ).toHaveAttribute('readonly')
+    expect(screen.queryByRole('link', { name: /entrar/i })).toBeNull()
   })
 })

@@ -6,7 +6,10 @@ import { Button } from '@nino/ds/components/Button'
 import { OTPInput } from '@nino/ds/components/OTPInput'
 import { PhoneInput } from '@nino/ds/components/PhoneInput'
 import { Text } from '@nino/ds/components/Text'
-import { OTP_CODE_LENGTH } from '@constants/otp.constants'
+import {
+  OTP_CODE_LENGTH,
+  PHONE_OTP_AVAILABLE,
+} from '@constants/otp.constants'
 import { formatPhone, isCompletePhone, toE164 } from '@utils/phone'
 import { useProfileFacade } from '@pages/Profile/facades/useProfileFacade/useProfileFacade'
 
@@ -145,13 +148,16 @@ export const AccountProfilePhoneField = () => {
           aria-labelledby="profile-phone-label"
           autoComplete="tel"
           className={styles.accountProfilePhoneFieldInput}
+          disabled={!PHONE_OTP_AVAILABLE}
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
         />
         <Button
           type="submit"
           className={styles.accountProfilePhoneFieldAction}
-          disabled={!phoneReady || isRequestingPhoneLink}
+          disabled={
+            !PHONE_OTP_AVAILABLE || !phoneReady || isRequestingPhoneLink
+          }
         >
           {isRequestingPhoneLink ? 'Enviando…' : 'Adicionar'}
         </Button>

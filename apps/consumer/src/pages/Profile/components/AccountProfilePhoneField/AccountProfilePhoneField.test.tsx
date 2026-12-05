@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useProfileFacade } from '@pages/Profile/facades/useProfileFacade/useProfileFacade'
 
@@ -7,6 +7,14 @@ import { AccountProfilePhoneField } from './AccountProfilePhoneField'
 import { accountProfilePhoneFieldMock } from './AccountProfilePhoneField.mock'
 
 vi.mock('@pages/Profile/facades/useProfileFacade/useProfileFacade')
+
+const phoneOtp = vi.hoisted(() => ({ available: true }))
+vi.mock('@constants/otp.constants', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  get PHONE_OTP_AVAILABLE() {
+    return phoneOtp.available
+  },
+}))
 
 const facadeWith = (overrides: Record<string, unknown>) =>
   vi.mocked(useProfileFacade).mockReturnValue({
@@ -21,6 +29,22 @@ const facadeWith = (overrides: Record<string, unknown>) =>
   } as unknown as ReturnType<typeof useProfileFacade>)
 
 describe('AccountProfilePhoneField', () => {
+  beforeEach(() => {
+    phoneOtp.available = true
+  })
+
+  it('keeps adding a phone inactive while phone codes are unavailable', () => {
+    // Arrange
+    phoneOtp.available = false
+    facadeWith({})
+
+    // Act
+    render(<AccountProfilePhoneField />)
+
+    // Assert
+    expect(screen.getByRole('button', { name: 'Adicionar' })).toBeDisabled()
+  })
+
   it('shows the phone as read-only once the account already has one', () => {
     // Arrange
     facadeWith({ consumer: accountProfilePhoneFieldMock.consumerWithPhone })

@@ -47,18 +47,17 @@ describe('SignInMethods', () => {
     expect(screen.getByText('Entre para fazer seu pedido.')).toBeInTheDocument()
   })
 
-  it('opens the phone field from the phone option', async () => {
+  it('keeps the phone option inactive while phone codes are unavailable', () => {
     // Arrange
     facadeWith({})
-    render(<SignInMethods />)
 
     // Act
-    await userEvent.click(
-      screen.getByRole('button', { name: signInMethodsMock.phoneOption })
-    )
+    render(<SignInMethods />)
 
     // Assert
-    expect(setChannel).toHaveBeenCalledWith('phone')
+    expect(
+      screen.getByRole('button', { name: signInMethodsMock.phoneOption })
+    ).toBeDisabled()
   })
 
   it('opens the email field from the email option', async () => {

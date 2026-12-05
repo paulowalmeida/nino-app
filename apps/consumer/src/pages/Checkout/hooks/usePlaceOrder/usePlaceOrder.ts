@@ -21,14 +21,23 @@ type PlaceOrderInput = {
  * timeout/rede ruim reaproveita a mesma chave e deixa a API devolver o mesmo
  * pedido em vez de criar outro.
  */
-export const usePlaceOrder = (isAuthenticated: boolean) => {
+export const usePlaceOrder = (
+  isAuthenticated: boolean,
+  contactPhoneRequired = false
+) => {
   const [idempotencyKey] = useState(() => globalThis.crypto.randomUUID())
 
   return useMutation({
     mutationFn: ({ values, store, cartLines, promotions }: PlaceOrderInput) =>
       isAuthenticated
         ? orderService.createMine(
-            consumerOrderRequest(values, store, cartLines, promotions),
+            consumerOrderRequest(
+              values,
+              store,
+              cartLines,
+              promotions,
+              contactPhoneRequired
+            ),
             idempotencyKey
           )
         : orderService.createGuest(

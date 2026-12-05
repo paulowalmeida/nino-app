@@ -88,22 +88,21 @@ describe('SignInDrawer', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('opens phone identification with the number carried from checkout', () => {
+  it('starts at the method choice when coming from checkout', async () => {
     // Arrange
     const reset = vi.fn()
-    const setChannel = vi.fn()
-    const setPhone = vi.fn()
     const goToIdentify = vi.fn()
-    facadeWith({ reset, setChannel, setPhone, goToIdentify })
+    facadeWith({ reset, goToIdentify })
 
     // Act
-    renderDrawer({ phone: signInDrawerMock.phone })
+    renderDrawer({ checkoutName: signInDrawerMock.checkoutName })
 
     // Assert
     expect(reset).toHaveBeenCalled()
-    expect(setChannel).toHaveBeenCalledWith('phone')
-    expect(setPhone).toHaveBeenCalledWith(signInDrawerMock.phone)
-    expect(goToIdentify).toHaveBeenCalled()
+    expect(goToIdentify).not.toHaveBeenCalled()
+    expect(
+      await screen.findByText(signInDrawerMock.identifyTitle)
+    ).toBeInTheDocument()
   })
 
   it('does not reset the flow while closed', () => {

@@ -6,6 +6,7 @@ import { Text } from '@nino/ds/components/Text'
 import { displayName } from '@utils/store-info'
 import { riseDelay } from '@utils/rise-delay'
 import { SignInGoogleButton } from '@pages/sign-in/components/SignInGoogleButton/SignInGoogleButton'
+import { PHONE_OTP_AVAILABLE } from '@constants/otp.constants'
 import { useSignInFacade } from '@pages/sign-in/facades/useSignInFacade/useSignInFacade'
 
 import styles from './SignInMethods.module.css'
@@ -42,6 +43,7 @@ export const SignInMethods = () => {
           type="button"
           className={`${motion.press} ${styles.signInMethodsPrimary}`}
           onClick={() => setChannel('phone')}
+          disabled={!PHONE_OTP_AVAILABLE}
         >
           Entrar com celular
         </Button>

@@ -22,9 +22,12 @@ export const GuestContactFields = ({
 }) => {
   const { slug } = useParams()
   const { register, errors, control, consumer } = useCheckoutFacade(checkout)
-  /* conta confirmada pelo código: telefone e nome vêm dela e ficam fixos */
-  const isConfirmed = consumer !== null
-  const phone = useWatch({ control, name: 'guestPhone' }) ?? ''
+  /* WHY: só trava o que a conta confirmou. Conta de e-mail sem telefone
+     ainda digita o contato do pedido aqui. */
+  const isSignedIn = consumer !== null
+  const hasAccountPhone = Boolean(consumer?.phone)
+  const hasAccountName = Boolean(consumer?.name)
+  const name = useWatch({ control, name: 'guestName' }) ?? ''
   const base = slug ? `/${slug}` : ''
   const signInHref = buildSignInHref(`${base}/checkout`)
 
@@ -36,13 +39,17 @@ export const GuestContactFields = ({
 
       <FormField
         error={errors.guestPhone?.message}
-        helperText="Também usamos para avisar sobre o pedido"
+        helperText={
+          isSignedIn && !hasAccountPhone
+            ? 'Vai só neste pedido, para a loja falar com você'
+            : 'Também usamos para avisar sobre o pedido'
+        }
       >
         <PhoneInput
           aria-label="Telefone"
           autoComplete="tel"
           error={!!errors.guestPhone}
-          readOnly={isConfirmed}
+          readOnly={hasAccountPhone}
           {...register('guestPhone', {
             required: 'Informe seu telefone',
             validate: (value) =>
@@ -51,20 +58,21 @@ export const GuestContactFields = ({
         />
       </FormField>
 
-      {!isConfirmed && isCompletePhone(phone) && (
+      {!isSignedIn && (
         <Box className={styles.returningCustomer}>
           <Box className={styles.returningCopy}>
-            <Text weight="semibold">Já usou este número?</Text>
+            <Text weight="semibold">Salvar ou recuperar seus dados</Text>
             <Text size="sm" color="muted">
-              Confirme por código para recuperar seu nome e endereços.
+              Entre com e-mail ou Google: trazemos seus endereços, ou
+              guardamos estes dados para o próximo pedido.
             </Text>
           </Box>
           <Link
             to={signInHref}
-            state={{ phone }}
+            state={{ checkoutName: name }}
             className={styles.returningAction}
           >
-            Recuperar dados
+            Entrar
             <Icon name="arrow-right" size="sm" />
           </Link>
         </Box>
@@ -76,7 +84,7 @@ export const GuestContactFields = ({
           aria-label="Seu nome"
           autoComplete="name"
           error={!!errors.guestName}
-          readOnly={isConfirmed}
+          readOnly={hasAccountName}
           {...register('guestName', { required: 'Informe seu nome' })}
         />
       </FormField>

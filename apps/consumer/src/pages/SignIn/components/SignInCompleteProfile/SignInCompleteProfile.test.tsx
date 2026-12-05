@@ -74,4 +74,19 @@ describe('SignInCompleteProfile', () => {
     // Assert
     expect(screen.queryByLabelText(/Telefone/)).not.toBeInTheDocument()
   })
+
+  it('suggests the checkout name and leaves the phone to the order', () => {
+    // Arrange
+    const setName = vi.fn()
+    const finishProfile = vi.fn()
+    facadeWith({ setName, finishProfile, name: 'Ana', phone: '91980001234' })
+
+    // Act
+    render(<SignInCompleteProfile suggestedName="Ana" askPhone={false} />)
+    screen.getByRole('button', { name: 'Continuar' }).click()
+
+    // Assert
+    expect(screen.queryByText(/Telefone/)).not.toBeInTheDocument()
+    expect(finishProfile).toHaveBeenCalledWith('Ana', '')
+  })
 })

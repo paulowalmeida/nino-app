@@ -18,17 +18,13 @@ import styles from './SignInDrawer.module.css'
  * as outras gavetas do header — sair da loja para entrar quebrava o pedido. */
 export const SignInDrawer = () => {
   const { state } = useLocation()
-  const {
-    isOpen,
-    close,
-    step,
-    reset,
-    setChannel,
-    setPhone,
-    goToIdentify,
-  } = useSignInFacade()
-  const checkoutPhone = (state as { phone?: unknown } | null)?.phone
-  const hasCheckoutPhone = typeof checkoutPhone === 'string' && !!checkoutPhone
+  const { isOpen, close, step, reset } = useSignInFacade()
+  /* WHY: vindo do checkout, o nome digitado lá vira sugestão no cadastro e o
+     telefone fica no pedido — vincular telefone pede código por WhatsApp,
+     que ainda não está disponível em produção. */
+  const checkoutName = (state as { checkoutName?: unknown } | null)
+    ?.checkoutName
+  const fromCheckout = typeof checkoutName === 'string'
 
   /* WHY: regra "Modal, Drawer e Dialog nascem fechados" — o retorno do
      Google chega com `?entrar=1` já na primeira renderização, e montar a
@@ -37,16 +33,8 @@ export const SignInDrawer = () => {
   useEffect(() => setIsMounted(true), [])
 
   useEffect(() => {
-    if (!isOpen) return
-
-    reset()
-    const phone = (state as { phone?: unknown } | null)?.phone
-    if (typeof phone !== 'string' || !phone) return
-
-    setChannel('phone')
-    setPhone(phone)
-    goToIdentify()
-  }, [goToIdentify, isOpen, reset, setChannel, setPhone, state])
+    if (isOpen) reset()
+  }, [isOpen, reset])
 
   return (
     <Drawer
@@ -62,13 +50,14 @@ export const SignInDrawer = () => {
       <StoreTintScope>
         <Box className={styles.signInDrawerShell}>
           {step === 'method' && <SignInMethods />}
-          {step === 'identify' && (
-            <SignInIdentifyForm
-              submitLabel={hasCheckoutPhone ? 'Recuperar dados' : undefined}
+          {step === 'identify' && <SignInIdentifyForm />}
+          {step === 'code' && <SignInCodeForm />}
+          {step === 'complete-profile' && (
+            <SignInCompleteProfile
+              suggestedName={fromCheckout ? checkoutName : ''}
+              askPhone={!fromCheckout}
             />
           )}
-          {step === 'code' && <SignInCodeForm />}
-          {step === 'complete-profile' && <SignInCompleteProfile />}
           {step === 'complete-phone-code' && <SignInCompletePhoneCode />}
           {step === 'done' && <SignInSuccess />}
         </Box>

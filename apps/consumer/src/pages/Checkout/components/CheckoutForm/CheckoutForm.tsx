@@ -63,7 +63,8 @@ export const CheckoutForm = ({
 
   const fieldsForStep = (): FieldPath<CheckoutFormValues>[] => {
     if (step === 0) {
-      return facade.isAuthenticated ? [] : ['guestName', 'guestPhone']
+      if (!facade.isAuthenticated) return ['guestName', 'guestPhone']
+      return facade.needsContactPhone ? ['guestPhone'] : []
     }
     if (step === 1 && isDelivery) {
       return facade.isAuthenticated
@@ -211,9 +212,9 @@ export const CheckoutForm = ({
                         </dt>
                         <dd>
                           <Text weight="semibold">
-                            {facade.consumer?.name ?? values.guestName}
+                            {facade.consumer?.name || values.guestName}
                             {' · '}
-                            {facade.consumer?.phone ?? values.guestPhone}
+                            {facade.consumer?.phone || values.guestPhone}
                           </Text>
                         </dd>
                       </Box>

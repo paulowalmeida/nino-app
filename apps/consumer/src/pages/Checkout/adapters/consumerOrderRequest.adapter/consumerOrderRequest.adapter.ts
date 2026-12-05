@@ -3,13 +3,15 @@ import type { CheckoutFormValues } from '@pages/checkout/types/checkout/Checkout
 import type { CreateConsumerOrderRequest } from '@custom_types/order/create-consumer-order-request'
 import type { OrderPromotionsRequest } from '@custom_types/order/order-promotions-request.type'
 import type { Store } from '@custom_types/store/store'
+import { toE164 } from '@utils/phone'
 import { orderItemsRequest } from '@pages/checkout/adapters/orderItemsRequest.adapter/orderItemsRequest.adapter'
 
 export const consumerOrderRequest = (
   values: CheckoutFormValues,
   store: Store,
   cartLines: CartLine[],
-  promotions: OrderPromotionsRequest = {}
+  promotions: OrderPromotionsRequest = {},
+  contactPhoneRequired = false
 ): CreateConsumerOrderRequest => ({
   unitId: store.id,
   channel: values.channel,
@@ -22,4 +24,5 @@ export const consumerOrderRequest = (
   notes: values.notes,
   ...promotions,
   items: orderItemsRequest(cartLines),
+  ...(contactPhoneRequired && { guestPhone: toE164(values.guestPhone) }),
 })
