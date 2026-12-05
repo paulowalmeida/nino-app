@@ -25,6 +25,32 @@
   @apply data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled;
 }
 
+.listSurface {
+  @apply gap-0 overflow-hidden rounded-3 border border-border bg-surface-raised;
+  @apply divide-y divide-border;
+}
+
+/* A faixa da opção escolhida é o próprio sinal de seleção: o rádio confirma. */
+.optionListRow {
+  @apply flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3;
+  @apply transition-colors duration-fast hover:bg-surface-mute;
+  @apply data-[state=checked]:bg-brand-soft;
+  @apply data-[disabled]:cursor-not-allowed data-[disabled]:opacity-disabled;
+}
+
+.optionListRow .cardTextBlock {
+  @apply flex-1;
+}
+
+.optionIcon {
+  @apply flex size-10 shrink-0 items-center justify-center rounded-2;
+  @apply bg-brand-soft text-brand-strong transition-colors duration-fast;
+}
+
+.optionListRow[data-state='checked'] .optionIcon {
+  @apply bg-brand text-fg-on-brand;
+}
+
 .radioCircle {
   @apply flex size-4 shrink-0 items-center justify-center rounded-full;
   @apply border border-input-border bg-surface-raised outline-none;

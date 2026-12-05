@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Controller } from 'react-hook-form'
 
 import { FormField } from '@nino/ds/components/FormField'
@@ -5,9 +6,15 @@ import { Box } from '@nino/ds/components/Box'
 import { Input } from '@nino/ds/components/Input'
 import { RadioGroup } from '@nino/ds/components/RadioGroup'
 import { Heading } from '@nino/ds/components/Heading'
+import { Text } from '@nino/ds/components/Text'
+import type { PaymentMethod } from '@custom_types/order/payment-method'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
-import { PAYMENT_METHOD_LABEL } from '@pages/checkout/constants/paymentMethodLabel.constants'
+import {
+  ONLINE_PAYMENT_METHODS,
+  PAYMENT_METHOD_OPTION,
+  PAYMENT_METHOD_ORDER,
+} from '@pages/checkout/constants/paymentMethodOption.constants'
 
 import styles from './PaymentMethodFields.module.css'
 
@@ -16,8 +23,31 @@ export const PaymentMethodFields = ({
 }: {
   checkout?: CheckoutFacade
 }) => {
-  const { control, register, paymentMethod, paymentOptions } =
+  const { control, register, paymentMethod, paymentOptions, isDelivery } =
     useCheckoutFacade(checkout)
+  const onlineHeadingId = useId()
+  const inPersonHeadingId = useId()
+
+  const acceptedMethods = PAYMENT_METHOD_ORDER.filter((method) =>
+    paymentOptions.includes(method)
+  )
+  const onlineMethods = acceptedMethods.filter((method) =>
+    ONLINE_PAYMENT_METHODS.includes(method)
+  )
+  const inPersonMethods = acceptedMethods.filter(
+    (method) => !ONLINE_PAYMENT_METHODS.includes(method)
+  )
+
+  const toRadioOptions = (methods: PaymentMethod[]) =>
+    methods.map((method) => {
+      const option = PAYMENT_METHOD_OPTION[method]
+      return {
+        value: method,
+        label: option.title,
+        description: isDelivery ? option.deliveryHint : option.pickupHint,
+        icon: option.icon,
+      }
+    })
 
   return (
     <Box className={styles.block}>
@@ -29,17 +59,37 @@ export const PaymentMethodFields = ({
         name="paymentMethod"
         control={control}
         render={({ field }) => (
-          <RadioGroup
-            variant="card"
-            orientation="horizontal"
-            aria-label="Forma de pagamento"
-            value={field.value}
-            onValueChange={field.onChange}
-            options={paymentOptions.map((method) => ({
-              value: method,
-              label: PAYMENT_METHOD_LABEL[method],
-            }))}
-          />
+          <Box className={styles.groups}>
+            {onlineMethods.length > 0 && (
+              <Box className={styles.group}>
+                <Text id={onlineHeadingId} className={styles.groupLabel}>
+                  Pagar agora pelo app
+                </Text>
+                <RadioGroup
+                  variant="list"
+                  aria-labelledby={onlineHeadingId}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={toRadioOptions(onlineMethods)}
+                />
+              </Box>
+            )}
+
+            {inPersonMethods.length > 0 && (
+              <Box className={styles.group}>
+                <Text id={inPersonHeadingId} className={styles.groupLabel}>
+                  {isDelivery ? 'Pagar na entrega' : 'Pagar na retirada'}
+                </Text>
+                <RadioGroup
+                  variant="list"
+                  aria-labelledby={inPersonHeadingId}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  options={toRadioOptions(inPersonMethods)}
+                />
+              </Box>
+            )}
+          </Box>
         )}
       />
 

@@ -105,4 +105,39 @@ describe(RadioGroup.name, () => {
       screen.getByRole('radiogroup', { name: 'Forma de pagamento' })
     ).toBeInTheDocument()
   })
+
+  it('draws the icon and the description of a list option', () => {
+    const { container } = render(
+      <RadioGroup
+        variant="list"
+        options={[
+          {
+            value: 'PIX',
+            label: 'Pix',
+            description: 'Na chave da loja',
+            icon: 'payment-pix',
+          },
+        ]}
+      />
+    )
+    expect(screen.getByText('Na chave da loja')).toBeInTheDocument()
+    expect(container.querySelector('svg')).toBeInTheDocument()
+  })
+
+  it('keeps the list stacked even when asked to go horizontal', () => {
+    render(
+      <RadioGroup
+        variant="list"
+        orientation="horizontal"
+        options={[
+          { value: 'a', label: 'A' },
+          { value: 'b', label: 'B' },
+        ]}
+      />
+    )
+    expect(screen.getByRole('radiogroup')).toHaveAttribute(
+      'aria-orientation',
+      'vertical'
+    )
+  })
 })

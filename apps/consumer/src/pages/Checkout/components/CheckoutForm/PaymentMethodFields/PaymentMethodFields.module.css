@@ -8,6 +8,18 @@
   @apply font-display text-xl font-extrabold tracking-snug text-fg-strong;
 }
 
+.groups {
+  @apply flex flex-col gap-5;
+}
+
+.group {
+  @apply flex flex-col gap-2;
+}
+
+.groupLabel {
+  @apply text-xs font-semibold uppercase tracking-wide text-fg-subtle;
+}
+
 /* WHY: As setinhas do input number não têm uso num valor de troco digitado.
  */
 .noSpin {

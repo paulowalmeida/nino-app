@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
@@ -12,22 +12,81 @@ vi.mock('react-hook-form', () => ({
     render({ field: { value: 'CASH', onChange: vi.fn() } }),
 }))
 
+const facadeWith = (overrides: Record<string, unknown>) =>
+  vi.mocked(useCheckoutFacade).mockReturnValue({
+    control: {},
+    register: () => ({}),
+    paymentMethod: 'CASH',
+    paymentOptions: ['CASH'],
+    isDelivery: true,
+    ...overrides,
+  } as never)
+
 describe('PaymentMethodFields', () => {
   it('shows the cash change field when cash is selected', () => {
-    vi.mocked(useCheckoutFacade).mockReturnValue({
-      control: {},
-      register: () => ({}),
-      paymentMethod: 'CASH',
-      paymentOptions: ['CASH'],
-    } as never)
+    // Arrange
+    facadeWith({})
 
+    // Act
     render(<PaymentMethodFields />)
 
+    // Assert
     expect(
       screen.getByText(paymentMethodFieldsMock.cashLabel)
     ).toBeInTheDocument()
     expect(
       screen.getByLabelText(paymentMethodFieldsMock.changeLabel)
     ).toBeInTheDocument()
+  })
+
+  it('lists in-person methods in a fixed order with how each one is paid', () => {
+    // Arrange
+    facadeWith({ paymentOptions: paymentMethodFieldsMock.inPersonOptions })
+
+    // Act
+    render(<PaymentMethodFields />)
+
+    // Assert
+    const group = screen.getByRole('radiogroup', { name: 'Pagar na entrega' })
+    const labels = within(group)
+      .getAllByRole('radio')
+      .map((radio) => radio.closest('label')?.textContent)
+    expect(labels).toEqual([
+      'PixQR ou chave da loja na entrega',
+      'Cartão de débitoNa maquininha do entregador',
+      'DinheiroAvise se precisa de troco',
+    ])
+  })
+
+  it('separates paying now in the app from paying on delivery', () => {
+    // Arrange
+    facadeWith({ paymentOptions: paymentMethodFieldsMock.mixedOptions })
+
+    // Act
+    render(<PaymentMethodFields />)
+
+    // Assert
+    expect(
+      screen.getByRole('radiogroup', { name: 'Pagar agora pelo app' })
+    ).toHaveTextContent('Pix')
+    expect(
+      screen.getByRole('radiogroup', { name: 'Pagar na entrega' })
+    ).toHaveTextContent('Cartão de crédito')
+  })
+
+  it('speaks of pickup when the order is picked up', () => {
+    // Arrange
+    facadeWith({
+      paymentOptions: paymentMethodFieldsMock.inPersonOptions,
+      isDelivery: false,
+    })
+
+    // Act
+    render(<PaymentMethodFields />)
+
+    // Assert
+    expect(
+      screen.getByRole('radiogroup', { name: 'Pagar na retirada' })
+    ).toHaveTextContent('Na maquininha da loja')
   })
 })

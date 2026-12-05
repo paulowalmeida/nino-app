@@ -109,3 +109,35 @@ export const CardsStacked: Story = {
     </div>
   ),
 }
+
+export const List: Story = {
+  render: () => (
+    <div className="w-96">
+      <RadioGroup
+        variant="list"
+        defaultValue="pix"
+        aria-label="Forma de pagamento"
+        options={[
+          {
+            value: 'pix',
+            label: 'Pix',
+            description: 'QR ou chave da loja na entrega',
+            icon: 'payment-pix',
+          },
+          {
+            value: 'credit',
+            label: 'Cartão de crédito',
+            description: 'Na maquininha do entregador',
+            icon: 'payment-card',
+          },
+          {
+            value: 'cash',
+            label: 'Dinheiro',
+            description: 'Avise se precisa de troco',
+            icon: 'payment-cash',
+          },
+        ]}
+      />
+    </div>
+  ),
+}

@@ -1,6 +1,8 @@
 import { FocusEventHandler, Ref } from 'react'
 
 import { RadioGroup as ArkRadioGroup } from '@ark-ui/react/radio-group'
+import { Icon } from '@ds/components/Icon/Icon'
+import { IconName } from '@ds/components/Icon/Icon.types'
 import { mergeClasses } from '@ds/lib/mergeClasses/mergeClasses'
 
 import styles from './RadioGroup.module.css'
@@ -12,17 +14,20 @@ type RadioOption = {
   description?: string
   /** Optional value aligned to the right of the option. */
   trailing?: string
+  /** Leading glyph — only the `list` variant draws it. */
+  icon?: IconName
   disabled?: boolean
 }
 
-type RadioGroupVariant = 'default' | 'card'
+type RadioGroupVariant = 'default' | 'card' | 'list'
 
 type RadioGroupProps = {
   /** Choices, each with `value`, `label` and optional `description` */
   options: RadioOption[]
   /**
    * `card` turns each option into a surface of its own — for choices that
-   * carry a description and deserve a bigger touch target.
+   * carry a description and deserve a bigger touch target. `list` stacks the
+   * options as rows of one surface, icon first and the radio last.
    */
   variant?: RadioGroupVariant
   /** Stacking direction. Default: `vertical` */
@@ -48,6 +53,7 @@ type RadioGroupProps = {
 const itemClasses: Record<RadioGroupVariant, string> = {
   default: styles.optionRow,
   card: styles.optionCard,
+  list: styles.optionListRow,
 }
 
 /**
@@ -67,7 +73,8 @@ const itemClasses: Record<RadioGroupVariant, string> = {
  *   ]}
  * />
  *
- * - `variant` — `card` gives each option its own surface. Default: `default`
+ * - `variant` — `card` gives each option its own surface; `list` stacks rows
+ *   with an icon in one surface. Default: `default`
  * ```
  */
 export function RadioGroup({
@@ -79,63 +86,81 @@ export function RadioGroup({
   ref,
   ...props
 }: RadioGroupProps) {
-  const isCard = variant === 'card'
+  const hasDescription = variant !== 'default'
+  const isList = variant === 'list'
 
   return (
     <ArkRadioGroup.Root
       className={mergeClasses(
         styles.radioGroup,
-        orientation === 'vertical'
+        orientation === 'vertical' || isList
           ? styles.stackVertical
           : styles.stackHorizontal,
+        isList && styles.listSurface,
         className
       )}
       onValueChange={({ value }) => value !== null && onValueChange?.(value)}
-      orientation={orientation}
+      orientation={isList ? 'vertical' : orientation}
       {...props}
     >
-      {options.map((option, index) => (
-        <ArkRadioGroup.Item
-          key={option.value}
-          value={option.value}
-          disabled={option.disabled}
-          className={itemClasses[variant]}
-        >
+      {options.map((option, index) => {
+        const radioControl = (
           <ArkRadioGroup.ItemControl
             className={mergeClasses(
               styles.radioCircle,
-              isCard && styles.radioCircleInCard
+              variant === 'card' && styles.radioCircleInCard
             )}
           >
             <ArkRadioGroup.Indicator>
               <span className={styles.selectedDot} />
             </ArkRadioGroup.Indicator>
           </ArkRadioGroup.ItemControl>
+        )
 
-          {isCard ? (
-            <span className={styles.cardTextBlock}>
-              <ArkRadioGroup.ItemText className={styles.cardLabelText}>
+        return (
+          <ArkRadioGroup.Item
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+            className={itemClasses[variant]}
+          >
+            {!isList && radioControl}
+
+            {isList && option.icon && (
+              <span className={styles.optionIcon} aria-hidden>
+                <Icon name={option.icon} size="md" />
+              </span>
+            )}
+
+            {hasDescription ? (
+              <span className={styles.cardTextBlock}>
+                <ArkRadioGroup.ItemText className={styles.cardLabelText}>
+                  {option.label}
+                </ArkRadioGroup.ItemText>
+                {option.description && (
+                  <span className={styles.descriptionText}>
+                    {option.description}
+                  </span>
+                )}
+              </span>
+            ) : (
+              <ArkRadioGroup.ItemText className={styles.labelText}>
                 {option.label}
               </ArkRadioGroup.ItemText>
-              {option.description && (
-                <span className={styles.descriptionText}>
-                  {option.description}
-                </span>
-              )}
-            </span>
-          ) : (
-            <ArkRadioGroup.ItemText className={styles.labelText}>
-              {option.label}
-            </ArkRadioGroup.ItemText>
-          )}
+            )}
 
-          {option.trailing && (
-            <span className={styles.trailing}>{option.trailing}</span>
-          )}
+            {option.trailing && (
+              <span className={styles.trailing}>{option.trailing}</span>
+            )}
 
-          <ArkRadioGroup.ItemHiddenInput ref={index === 0 ? ref : undefined} />
-        </ArkRadioGroup.Item>
-      ))}
+            {isList && radioControl}
+
+            <ArkRadioGroup.ItemHiddenInput
+              ref={index === 0 ? ref : undefined}
+            />
+          </ArkRadioGroup.Item>
+        )
+      })}
     </ArkRadioGroup.Root>
   )
 }
