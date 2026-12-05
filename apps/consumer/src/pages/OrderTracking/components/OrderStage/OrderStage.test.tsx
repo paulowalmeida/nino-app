@@ -97,6 +97,21 @@ describe('OrderStage', () => {
     expect(screen.queryByTestId('order-rail')).not.toBeInTheDocument()
   })
 
+  it('tells the customer why the store cancelled', () => {
+    render(
+      <OrderStage
+        order={{
+          ...orderStageMock.order,
+          status: 'CANCELLED',
+          cancellation: { by: 'UNIT', reason: 'Acabou o pão' },
+        }}
+      />
+    )
+
+    expect(screen.getByText('Motivo informado pela loja')).toBeInTheDocument()
+    expect(screen.getByText('Acabou o pão')).toBeInTheDocument()
+  })
+
   it('disables status transition motion when reduced motion is preferred', () => {
     motionState.reduce = true
 

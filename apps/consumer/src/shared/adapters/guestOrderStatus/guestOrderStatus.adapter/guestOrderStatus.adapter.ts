@@ -19,5 +19,6 @@ export const guestOrderStatus = (
   createdAt: order.createdAt,
   timeline: order.timeline,
   storeMessage: order.storeMessage,
+  cancellation: order.cancellation ?? null,
   details: toOrderDetails(order),
 })

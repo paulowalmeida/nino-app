@@ -81,6 +81,19 @@ export const OrderStage = ({ order, justPlaced = false }: OrderStageProps) => {
         </motion.div>
       </AnimatePresence>
 
+      {isCancelled && order.cancellation?.reason && (
+        <Box className={styles.cancelReason}>
+          <Text as="p" className={styles.cancelReasonLabel}>
+            {order.cancellation.by === 'CONSUMER'
+              ? 'Motivo que você informou'
+              : 'Motivo informado pela loja'}
+          </Text>
+          <Text as="p" className={styles.cancelReasonText}>
+            {order.cancellation.reason}
+          </Text>
+        </Box>
+      )}
+
       {isCounting && (
         <Box className={styles.eta}>
           <Text as="p" className={styles.etaLead}>

@@ -1,3 +1,4 @@
+import type { OrderCancellation } from './order-cancellation'
 import type { OrderChannel } from './order-channel'
 import type { OrderDetails } from './order-details'
 import type { OrderStatus } from './order-status'
@@ -14,6 +15,8 @@ export type GuestOrderStatus = {
   timeline: OrderTimelineEntry[]
   /** Mensagem opcional publicada pela loja para este pedido. */
   storeMessage?: string | null
+  /** Presente só em pedido cancelado. */
+  cancellation?: OrderCancellation | null
   /** Comanda do pedido; vem tanto do cliente logado quanto do visitante com token. */
   details?: OrderDetails
 }

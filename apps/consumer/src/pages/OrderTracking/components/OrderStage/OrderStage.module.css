@@ -50,6 +50,20 @@
   @apply mt-2 max-w-prose text-sm leading-snug text-fg-muted;
 }
 
+/* WHY: cancelar sem dizer por quê deixa o cliente no escuro; o motivo vem
+   destacado logo abaixo da explicação. */
+.cancelReason {
+  @apply mt-4 border-l-2 border-brand pl-3;
+}
+
+.cancelReasonLabel {
+  @apply text-xs font-semibold text-fg-muted;
+}
+
+.cancelReasonText {
+  @apply mt-0.5 text-base font-semibold text-fg-strong;
+}
+
 /* WHY: A previsão é a resposta que a pessoa veio buscar, então ela é o maior
  * número da tela — e conta sozinha, minuto a minuto. Antes era uma linha de
  * 13px abaixo do nome do estado, do mesmo tamanho de todo o resto.

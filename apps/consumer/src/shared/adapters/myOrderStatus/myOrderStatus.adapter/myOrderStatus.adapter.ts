@@ -1,4 +1,5 @@
 import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
+import type { OrderCancellation } from '@custom_types/order/order-cancellation'
 import {
   toOrderDetails,
   type OrderDetailsSource,
@@ -12,6 +13,8 @@ type MyOrderStatusResponse = OrderDetailsSource & {
   estimatedDeliveryAt: string | null
   createdAt: string
   statusHistory: { status: GuestOrderStatus['status']; createdAt: string }[]
+  cancelledBy?: OrderCancellation['by'] | null
+  cancelReason?: string | null
 }
 
 export const myOrderStatus = (
@@ -27,5 +30,9 @@ export const myOrderStatus = (
     status,
     at: createdAt,
   })),
+  cancellation:
+    order.status === 'CANCELLED' && order.cancelledBy
+      ? { by: order.cancelledBy, reason: order.cancelReason ?? null }
+      : null,
   details: toOrderDetails(order),
 })
