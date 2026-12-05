@@ -10,6 +10,7 @@ import styles from './CheckoutFooter.module.css'
 
 type CheckoutFooterProps = {
   disabled: boolean
+  continueDisabled?: boolean
   isLastStep?: boolean
   canGoBack?: boolean
   onBack?: () => void
@@ -19,6 +20,7 @@ type CheckoutFooterProps = {
 
 export const CheckoutFooter = ({
   disabled,
+  continueDisabled = false,
   isLastStep = true,
   canGoBack = false,
   onBack,
@@ -56,7 +58,7 @@ export const CheckoutFooter = ({
           key={isLastStep ? 'confirm' : 'continue'}
           type={isLastStep ? 'submit' : 'button'}
           loading={isLastStep && isSubmitting}
-          disabled={isLastStep && disabled}
+          disabled={isLastStep ? disabled : continueDisabled}
           onClick={isLastStep ? undefined : onContinue}
           className={styles.submit}
         >

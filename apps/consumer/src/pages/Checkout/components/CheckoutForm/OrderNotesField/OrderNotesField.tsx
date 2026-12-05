@@ -20,25 +20,26 @@ export const OrderNotesField = ({
 
   return (
     <Collapsible
-      className={styles.disclosure}
       trigger={<DisclosureTrigger>Observação para a loja</DisclosureTrigger>}
     >
-      <Textarea
-        rows={3}
-        placeholder="Sem cebola, ponto da carne, portaria…"
-        aria-label="Observação para a loja"
-        maxLength={ORDER_NOTES_LIMIT}
-        {...register('notes', {
-          maxLength: {
-            value: ORDER_NOTES_LIMIT,
-            message: `Use até ${ORDER_NOTES_LIMIT} caracteres`,
-          },
-        })}
-      />
-      <Box direction="row" justify="end">
-        <Text size="xs" color="muted">
-          Máximo de {ORDER_NOTES_LIMIT} caracteres
-        </Text>
+      <Box className={styles.body}>
+        <Textarea
+          rows={3}
+          placeholder="Portaria, ponto de referência, interfone…"
+          aria-label="Observação para a loja"
+          maxLength={ORDER_NOTES_LIMIT}
+          {...register('notes', {
+            maxLength: {
+              value: ORDER_NOTES_LIMIT,
+              message: `Use até ${ORDER_NOTES_LIMIT} caracteres`,
+            },
+          })}
+        />
+        <Box direction="row" justify="end">
+          <Text size="xs" color="muted">
+            Máximo de {ORDER_NOTES_LIMIT} caracteres
+          </Text>
+        </Box>
       </Box>
     </Collapsible>
   )

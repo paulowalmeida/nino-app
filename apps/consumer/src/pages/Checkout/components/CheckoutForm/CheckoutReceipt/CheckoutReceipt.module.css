@@ -43,18 +43,8 @@
   }
 }
 
-.checkoutReceiptItem {
-  @apply flex items-baseline justify-between gap-3 text-sm text-fg-default;
-  font-variant-numeric: tabular-nums;
-}
 
-.qty {
-  @apply mr-1.5 font-bold text-brand-strong;
-}
 
-.name {
-  @apply min-w-0 flex-1;
-}
 
 .rule {
   @apply my-2 border-t border-border;
@@ -69,9 +59,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.choices {
-  @apply block text-xs leading-snug text-fg-subtle;
-}
 
 /* WHY: o frete riscado prova o desconto; o "Grátis" em verde é o que o
  * cliente procura na revisão antes de confirmar.

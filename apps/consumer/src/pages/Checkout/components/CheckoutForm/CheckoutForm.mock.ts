@@ -3,3 +3,8 @@ export const checkoutFormMock = {
   backHref: '/loja-do-ze',
   isStoreOpen: true,
 }
+
+export const checkoutContactMock = {
+  guestName: 'Paulo',
+  guestPhone: '(91) 99999-9999',
+}

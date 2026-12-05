@@ -1,0 +1,51 @@
+@reference "@nino/ds/globals.css";
+
+.line {
+  @apply flex flex-col gap-1;
+}
+
+.row {
+  @apply items-baseline justify-between gap-3 text-sm text-fg-default;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle {
+  @apply flex min-w-0 flex-1 items-baseline gap-1 rounded-2 text-left;
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-brand;
+}
+
+.name {
+  @apply min-w-0 flex-1;
+}
+
+.qty {
+  @apply mr-1.5 font-bold text-brand-strong;
+}
+
+.summary {
+  @apply block truncate text-xs leading-snug text-fg-subtle;
+}
+
+.chevron {
+  @apply shrink-0 self-center text-fg-subtle transition-transform;
+}
+
+.chevronOpen {
+  @apply shrink-0 self-center rotate-90 text-fg-subtle transition-transform;
+}
+
+.price {
+  @apply shrink-0;
+}
+
+.details {
+  @apply ml-6 flex flex-col gap-0.5 border-l border-border pl-3;
+}
+
+.detailRow {
+  @apply flex justify-between gap-3 text-xs text-fg-muted;
+}
+
+.note {
+  @apply text-xs italic text-fg-muted;
+}

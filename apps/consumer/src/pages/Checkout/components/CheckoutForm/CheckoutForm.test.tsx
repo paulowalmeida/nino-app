@@ -1,11 +1,18 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import {
+  fireEvent,
+  render,
+  renderHook,
+  screen,
+  waitFor,
+} from '@testing-library/react'
+import { useForm } from 'react-hook-form'
 import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 
 import { CheckoutForm } from './CheckoutForm'
-import { checkoutFormMock } from './CheckoutForm.mock'
+import { checkoutContactMock, checkoutFormMock } from './CheckoutForm.mock'
 
 vi.mock('@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade')
 vi.mock('@nino/forms/FormBuilder', () => ({
@@ -50,11 +57,15 @@ describe('CheckoutForm', () => {
 
   const setupFacade = (trigger = vi.fn().mockResolvedValue(true)) => {
     const clearErrors = vi.fn()
+    const { result } = renderHook(() =>
+      useForm({ defaultValues: checkoutContactMock })
+    )
     vi.mocked(useCheckoutFacade).mockReturnValue({
       onSubmit: vi.fn(),
       form: {
         trigger,
         clearErrors,
+        control: result.current.control,
         getValues: () => ({
           channel: 'PICKUP',
           guestName: 'Paulo',

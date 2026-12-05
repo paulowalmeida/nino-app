@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useWatch } from 'react-hook-form'
 import type { FieldPath } from 'react-hook-form'
 
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
@@ -10,6 +11,7 @@ import { Text } from '@nino/ds/components/Text'
 import { FormBuilder } from '@nino/forms/FormBuilder'
 import type { CheckoutFormValues } from '@pages/checkout/types/checkout/CheckoutFormValues.type'
 import { PAYMENT_METHOD_LABEL } from '@pages/checkout/constants/paymentMethodLabel.constants'
+import { isCompletePhone } from '@utils/phone'
 
 import { ChannelFields } from './ChannelFields/ChannelFields'
 import { CheckoutAlerts } from './CheckoutAlerts/CheckoutAlerts'
@@ -60,6 +62,13 @@ export const CheckoutForm = ({
   const [step, setStep] = useState(0)
   const [furthestStep, setFurthestStep] = useState(0)
   const isLastStep = step === CHECKOUT_STEPS.length - 1
+  const [guestName = '', guestPhone = ''] = useWatch({
+    control: form.control,
+    name: ['guestName', 'guestPhone'],
+  })
+  const contactReady = facade.isAuthenticated
+    ? !facade.needsContactPhone || isCompletePhone(guestPhone)
+    : guestName.trim().length > 0 && isCompletePhone(guestPhone)
 
   const fieldsForStep = (): FieldPath<CheckoutFormValues>[] => {
     if (step === 0) {
@@ -149,6 +158,7 @@ export const CheckoutForm = ({
               <Box className={styles.footerArea}>
                 <CheckoutFooter
                   disabled={!isStoreOpen || isBelowMinimum}
+                  continueDisabled={step === 0 && !contactReady}
                   isLastStep={isLastStep}
                   canGoBack={step > 0}
                   onBack={goBack}

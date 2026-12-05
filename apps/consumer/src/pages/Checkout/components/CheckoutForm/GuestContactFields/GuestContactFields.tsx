@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import { useWatch } from 'react-hook-form'
+import { Controller, useWatch } from 'react-hook-form'
 
 import { FormField } from '@nino/ds/components/FormField'
 import { Box } from '@nino/ds/components/Box'
@@ -45,16 +45,30 @@ export const GuestContactFields = ({
             : 'Também usamos para avisar sobre o pedido'
         }
       >
-        <PhoneInput
-          aria-label="Telefone"
-          autoComplete="tel"
-          error={!!errors.guestPhone}
-          readOnly={hasAccountPhone}
-          {...register('guestPhone', {
+        {/* WHY: controlado pelo form. Com `register`, autofill ou a
+            restauração do navegador (volta do Google) enchiam o campo sem
+            avisar o form, que seguia achando o telefone vazio. */}
+        <Controller
+          control={control}
+          name="guestPhone"
+          rules={{
             required: 'Informe seu telefone',
             validate: (value) =>
-              isCompletePhone(value) || 'Telefone incompleto',
-          })}
+              isCompletePhone(value ?? '') || 'Telefone incompleto',
+          }}
+          render={({ field }) => (
+            <PhoneInput
+              aria-label="Telefone"
+              autoComplete="tel"
+              error={!!errors.guestPhone}
+              readOnly={hasAccountPhone}
+              name={field.name}
+              ref={field.ref}
+              value={field.value ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
         />
       </FormField>
 

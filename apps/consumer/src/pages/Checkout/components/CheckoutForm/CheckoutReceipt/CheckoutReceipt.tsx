@@ -6,7 +6,8 @@ import { Text } from '@nino/ds/components/Text'
 import { useCheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import type { CheckoutFacade } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { brl } from '@utils/money'
-import { cartItemPrice } from '@utils/cart-item-price/cart-item-price'
+
+import { CheckoutReceiptLine } from './CheckoutReceiptLine/CheckoutReceiptLine'
 
 import styles from './CheckoutReceipt.module.css'
 
@@ -57,29 +58,8 @@ export const CheckoutReceipt = ({
     >
       <Box className={styles.items}>
         <Box className={styles.itemsList}>
-          {cartLines.map(({ id, item, quantity }) => (
-            <Text
-              as="p"
-              key={id ?? item.id}
-              className={styles.checkoutReceiptItem}
-            >
-              <Text as="span" className={styles.name}>
-                <Text as="span" className={styles.qty}>
-                  {quantity}×
-                </Text>
-                {item.name}
-                {item.modifiers && item.modifiers.length > 0 && (
-                  <Text as="span" className={styles.choices}>
-                    {item.modifiers.map((modifier) => modifier.name).join(', ')}
-                  </Text>
-                )}
-              </Text>
-              <Text as="span">
-                {brl(
-                  (item.package?.listPrice ?? cartItemPrice(item)) * quantity
-                )}
-              </Text>
-            </Text>
+          {cartLines.map((line) => (
+            <CheckoutReceiptLine key={line.id ?? line.item.id} line={line} />
           ))}
         </Box>
 

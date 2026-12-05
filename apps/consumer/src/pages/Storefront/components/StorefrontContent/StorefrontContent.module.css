@@ -15,9 +15,11 @@
   padding-bottom: calc(6rem + env(safe-area-inset-bottom));
 }
 
+/* WHY: sem a tab bar no desktop, o rodapé fecha a página e o respiro de
+   baixo é dele — padding aqui empurrava o "powered by" para o topo. */
 @media (min-width: 769px) {
   .storefrontContentPage {
-    padding-bottom: 3rem;
+    padding-bottom: 0;
   }
 }
 
