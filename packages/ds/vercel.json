@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "framework": null,
   "ignoreCommand": "cd ../.. && sh scripts/skip-unaffected-build.sh @nino/ds",
   "installCommand": "cd ../.. && npm install",
