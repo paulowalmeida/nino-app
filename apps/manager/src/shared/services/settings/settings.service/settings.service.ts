@@ -1,3 +1,4 @@
+import { toUpdateUnitSettingsRequest } from '@shared/adapters/unit-settings-request.adapter/unit-settings-request.adapter'
 import { api } from '@shared/services/http/http.service'
 import type { PublicUnitSettings } from '@shared/types/settings/public-unit-settings'
 import type { UnitSettings } from '@shared/types/settings/unit-settings.type'
@@ -16,6 +17,6 @@ export const SettingsService = {
   ): Promise<UnitSettings> =>
     api.update<UpdateUnitSettingsRequest, UnitSettings>(
       `units/${unitId}/settings`,
-      data
+      toUpdateUnitSettingsRequest(data)
     ),
 }

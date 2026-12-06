@@ -9,8 +9,8 @@ export const useSaveSettings = (unitId: string | null) => {
 
   return useMutation({
     meta: {
-      success: 'Atendimento salvo',
-      errorTitle: 'O atendimento não foi salvo',
+      success: 'Configurações salvas',
+      errorTitle: 'As configurações não foram salvas',
     },
     mutationFn: (data: UpdateUnitSettingsRequest) =>
       SettingsService.saveSettings(unitId as string, data),

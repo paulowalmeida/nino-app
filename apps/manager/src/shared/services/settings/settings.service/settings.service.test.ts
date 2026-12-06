@@ -40,9 +40,7 @@ describe('SettingsService', () => {
     const result = await SettingsService.getPublicSettings(unitIdMock)
 
     // Assert
-    expect(api.get).toHaveBeenCalledWith(
-      `units/${unitIdMock}/settings/public`
-    )
+    expect(api.get).toHaveBeenCalledWith(`units/${unitIdMock}/settings/public`)
     expect(result).toBe(publicUnitSettingsMock)
   })
 
@@ -59,7 +57,10 @@ describe('SettingsService', () => {
     // Assert
     expect(api.update).toHaveBeenCalledWith(
       `units/${unitIdMock}/settings`,
-      updateUnitSettingsRequestMock
+      expect.objectContaining({
+        acceptedPaymentMethods:
+          updateUnitSettingsRequestMock.acceptedPaymentMethods,
+      })
     )
     expect(result).toBe(unitSettingsMock)
   })
