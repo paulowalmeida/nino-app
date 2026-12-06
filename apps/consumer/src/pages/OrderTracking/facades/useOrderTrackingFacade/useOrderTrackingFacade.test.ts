@@ -24,9 +24,6 @@ vi.mock(
   '@pages/order-tracking/hooks/useOrderTrackingStatus/useOrderTrackingStatus',
   () => ({ useOrderTrackingStatus: () => ({ isPending: false }) })
 )
-vi.mock('@pages/order-tracking/hooks/useOrderPixCharge/useOrderPixCharge', () => ({
-  useOrderPixCharge: () => ({ awaitingPix: false }),
-}))
 vi.mock('@hooks/useScrollProgress/useScrollProgress', () => ({
   useScrollProgress: () => useOrderTrackingFacadeMock.progress,
 }))
@@ -43,6 +40,7 @@ describe('useOrderTrackingFacade', () => {
     const { result } = renderHook(() => useOrderTrackingFacade())
     expect(result.current.backHref).toBe(useOrderTrackingFacadeMock.backHref)
     expect(result.current.progress).toBe(useOrderTrackingFacadeMock.progress)
+    expect(result.current.paymentHref).toBe('/loja/pedido/order-1/pagamento')
     expect(setSearchParams).toHaveBeenCalledWith(new URLSearchParams(), {
       replace: true,
     })

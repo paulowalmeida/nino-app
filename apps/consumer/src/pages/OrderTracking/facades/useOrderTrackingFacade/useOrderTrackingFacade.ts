@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 
-import { useOrderPixCharge } from '@pages/order-tracking/hooks/useOrderPixCharge/useOrderPixCharge'
 import { useOrderTrackingStatus } from '@pages/order-tracking/hooks/useOrderTrackingStatus/useOrderTrackingStatus'
 import { useScrollProgress } from '@hooks/useScrollProgress/useScrollProgress'
+import { isAwaitingPixPayment } from '@utils/awaiting-pix-payment/awaiting-pix-payment'
 import { readGuestOrder, writeLastOrder } from '@utils/last-order'
+import { orderPath } from '@utils/order-path/order-path'
 import { resolveBackHref } from '@utils/resolve-back-href'
 import { resolveSlug } from '@utils/resolve-slug'
 
@@ -17,7 +18,6 @@ export const useOrderTrackingFacade = () => {
   const backHref = resolveBackHref(pathSlug)
   const progress = useScrollProgress(60)
   const trackingStatus = useOrderTrackingStatus(orderId, token)
-  const pixPayment = useOrderPixCharge(orderId, token, trackingStatus.order)
 
   useEffect(() => {
     if (!orderId || !routeToken || !searchParams.has('token')) return
@@ -36,6 +36,7 @@ export const useOrderTrackingFacade = () => {
     backHref,
     progress,
     ...trackingStatus,
-    ...pixPayment,
+    awaitingPix: isAwaitingPixPayment(trackingStatus.order),
+    paymentHref: `${orderPath(pathSlug, orderId ?? '')}/pagamento`,
   }
 }

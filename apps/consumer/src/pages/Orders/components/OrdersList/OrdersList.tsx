@@ -12,7 +12,7 @@ import { isTerminal, stageIcon } from '@utils/order-journey'
 import { riseDelay } from '@utils/rise-delay'
 
 import { orderDateLabel } from '../../utils/order-date/order-date'
-import { orderPath } from '../../utils/order-path/order-path'
+import { orderPath } from '@utils/order-path/order-path'
 import styles from './OrdersList.module.css'
 import motion from '@styles/motion.module.css'
 

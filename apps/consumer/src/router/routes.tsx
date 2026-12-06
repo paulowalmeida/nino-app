@@ -27,6 +27,11 @@ const orderTrackingLazy = () =>
     Component: OrderTracking,
   }))
 
+const orderPaymentLazy = () =>
+  import('@pages/order-payment/OrderPayment').then(({ OrderPayment }) => ({
+    Component: OrderPayment,
+  }))
+
 const storeLayoutLazy = () =>
   import('@layouts/StoreLayout/StoreLayout').then(({ StoreLayout }) => ({
     Component: StoreLayout,
@@ -100,6 +105,7 @@ const storeChildren: RouteObject[] = [
   },
   { path: 'checkout', lazy: checkoutLazy },
   { path: 'pedido/:orderId', lazy: orderTrackingLazy },
+  { path: 'pedido/:orderId/pagamento', lazy: orderPaymentLazy },
   consumerAccountRoute,
 ]
 

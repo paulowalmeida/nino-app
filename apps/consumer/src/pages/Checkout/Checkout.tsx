@@ -6,6 +6,7 @@ import { CheckoutEmptyCart } from '@pages/checkout/components/CheckoutEmptyCart/
 import { CheckoutForm } from '@pages/checkout/components/CheckoutForm/CheckoutForm'
 import { useCheckoutFacadeValue } from '@pages/checkout/facades/useCheckoutFacade/useCheckoutFacade'
 import { CheckoutSkeleton } from '@pages/checkout/skeletons/CheckoutSkeleton/CheckoutSkeleton'
+import { orderPath } from '@utils/order-path/order-path'
 import { resolveBackHref } from '@utils/resolve-back-href'
 import { resolveSlug } from '@utils/resolve-slug'
 import { toStoreTheme } from '@utils/toStoreTheme/toStoreTheme'
@@ -25,19 +26,19 @@ export const Checkout = () => {
   }, [slug, setSlug])
 
   /* WHY: como nos apps de delivery, confirmar leva direto ao acompanhamento;
-     a confirmação é o primeiro estado dele, não uma tela a mais. `replace`
-     tira o checkout do histórico: voltar não reabre a sacola já enviada. */
+     Pix online passa antes pela tela de pagamento, porque o pedido só chega
+     à loja depois de pago. `replace` tira o checkout do histórico: voltar
+     não reabre a sacola já enviada. */
   useEffect(() => {
     if (!created) return
-    const trackingPath = [
-      pathSlug ? `/${pathSlug}` : '',
-      '/pedido/',
-      created.id,
-    ].join('')
-    const trackingHref = created.trackingToken
-      ? `${trackingPath}?token=${created.trackingToken}`
-      : trackingPath
-    void navigate(trackingHref, { replace: true, state: { justPlaced: true } })
+    const nextPath =
+      created.paymentMethod === 'PIX_ONLINE'
+        ? `${orderPath(pathSlug, created.id)}/pagamento`
+        : orderPath(pathSlug, created.id)
+    const nextHref = created.trackingToken
+      ? `${nextPath}?token=${created.trackingToken}`
+      : nextPath
+    void navigate(nextHref, { replace: true, state: { justPlaced: true } })
   }, [created, navigate, pathSlug])
 
   const { lastOrder } = checkout

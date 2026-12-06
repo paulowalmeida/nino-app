@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
 import { OrderStage } from '@pages/order-tracking/components/OrderStage/OrderStage'
 import { PoweredBy } from '@shared/components/PoweredBy/PoweredBy'
 import { OrderDetails } from '@pages/order-tracking/components/OrderDetails/OrderDetails'
-import { OrderPixPayment } from '@pages/order-tracking/components/OrderPixPayment/OrderPixPayment'
 import { OrderNotFound } from '@pages/order-tracking/components/OrderNotFound/OrderNotFound'
 import { OrderTrackingAgainLink } from '@pages/order-tracking/components/OrderTrackingAgainLink/OrderTrackingAgainLink'
 import { OrderTrackingHeader } from '@pages/order-tracking/components/OrderTrackingHeader/OrderTrackingHeader'
@@ -30,6 +29,7 @@ export const OrderTracking = () => {
     canAsk,
     done,
     awaitingPix,
+    paymentHref,
   } = useOrderTrackingFacade()
   /* WHY: ver o pedido aqui é ver a novidade; a bolinha de Avisos apaga. */
   const latestEventAt = order
@@ -55,6 +55,10 @@ export const OrderTracking = () => {
     return <OrderNotFound backHref={backHref} reason="invalid-link" />
   }
 
+  /* WHY: Pix em aberto não é pedido na loja ainda; quem cobra é a tela de
+   * pagamento, e ela devolve para cá quando a baixa chegar. */
+  if (awaitingPix) return <Navigate to={paymentHref} replace />
+
   return (
     <Box className={styles.orderTrackingPage}>
       <Box className={styles.orderTrackingShell}>
@@ -67,9 +71,7 @@ export const OrderTracking = () => {
           <OrderStage order={order} justPlaced={justPlaced} />
         </Box>
 
-        {awaitingPix && <OrderPixPayment />}
-
-        {!done && !awaitingPix && <OrderTrackingReassurance />}
+        {!done && <OrderTrackingReassurance />}
 
         <OrderTrackingSteps order={order} />
 

@@ -7,7 +7,7 @@ import { LoadingDots } from '@nino/ds/components/LoadingDots'
 import { QRCode } from '@nino/ds/components/QRCode'
 import { Skeleton } from '@nino/ds/components/Skeleton'
 import { Text } from '@nino/ds/components/Text'
-import { useOrderTrackingFacade } from '@pages/order-tracking/facades/useOrderTrackingFacade/useOrderTrackingFacade'
+import { useOrderPaymentFacade } from '@pages/order-payment/facades/useOrderPaymentFacade/useOrderPaymentFacade'
 import { clockLabel } from '@utils/clock/clock'
 import { brl } from '@utils/money/money'
 
@@ -17,7 +17,7 @@ import styles from './OrderPixPayment.module.css'
  * quando o status do pedido trouxer a baixa. */
 export const OrderPixPayment = () => {
   const { pixCharge, isPixPending, isPixError, retryPixCharge } =
-    useOrderTrackingFacade()
+    useOrderPaymentFacade()
 
   return (
     <Box as="section" className={styles.pixPayment} aria-live="polite">

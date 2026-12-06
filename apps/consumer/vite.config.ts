@@ -66,6 +66,7 @@ export default defineConfig({
     alias: {
       '@ds': resolve(__dirname, '../../packages/ds/src'),
       '@pages/checkout': resolve(__dirname, 'src/pages/Checkout'),
+      '@pages/order-payment': resolve(__dirname, 'src/pages/OrderPayment'),
       '@pages/order-tracking': resolve(__dirname, 'src/pages/OrderTracking'),
       '@pages/sign-in': resolve(__dirname, 'src/pages/SignIn'),
       '@adapters': resolve(__dirname, 'src/adapters'),

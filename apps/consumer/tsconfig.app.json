@@ -40,6 +40,8 @@
       "@pages/*": ["src/pages/*"],
       "@pages/checkout": ["src/pages/Checkout"],
       "@pages/checkout/*": ["src/pages/Checkout/*"],
+      "@pages/order-payment": ["src/pages/OrderPayment"],
+      "@pages/order-payment/*": ["src/pages/OrderPayment/*"],
       "@pages/order-tracking": ["src/pages/OrderTracking"],
       "@pages/order-tracking/*": ["src/pages/OrderTracking/*"],
       "@pages/sign-in": ["src/pages/SignIn"],

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
 import { useOrderTrackingFacade } from '@pages/order-tracking/facades/useOrderTrackingFacade/useOrderTrackingFacade'
@@ -44,12 +44,6 @@ vi.mock(
   '@pages/order-tracking/components/OrderTrackingAgainLink/OrderTrackingAgainLink',
   () => ({
     OrderTrackingAgainLink: () => <p>again</p>,
-  })
-)
-vi.mock(
-  '@pages/order-tracking/components/OrderPixPayment/OrderPixPayment',
-  () => ({
-    OrderPixPayment: () => <p>pix</p>,
   })
 )
 vi.mock('@shared/components/PoweredBy/PoweredBy', () => ({
@@ -124,16 +118,27 @@ describe('OrderTracking', () => {
     expect(screen.queryByText('reassurance')).not.toBeInTheDocument()
   })
 
-  it('asks for the Pix in place of the reassurance while it is unpaid', () => {
+  it('sends an unpaid Pix order to the payment screen', () => {
     facadeWith({
       canAsk: true,
       order: orderTrackingMock.order,
       awaitingPix: true,
+      paymentHref: '/loja/pedido/order-1/pagamento',
     })
 
-    renderTracking()
+    render(
+      <MemoryRouter initialEntries={['/loja/pedido/order-1']}>
+        <Routes>
+          <Route path="/loja/pedido/order-1" element={<OrderTracking />} />
+          <Route
+            path="/loja/pedido/order-1/pagamento"
+            element={<p>payment</p>}
+          />
+        </Routes>
+      </MemoryRouter>
+    )
 
-    expect(screen.getByText('pix')).toBeInTheDocument()
-    expect(screen.queryByText('reassurance')).not.toBeInTheDocument()
+    expect(screen.getByText('payment')).toBeInTheDocument()
+    expect(screen.queryByText('stage')).not.toBeInTheDocument()
   })
 })

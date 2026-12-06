@@ -68,4 +68,31 @@ describe('Checkout', () => {
       state: { justPlaced: true },
     })
   })
+
+  it('sends an online Pix order to the payment screen first', () => {
+    vi.mocked(useCheckoutFacadeValue).mockReturnValue({
+      store: { id: 'store-1', company: { name: 'Bistrô do Zé' } },
+      isStorePending: false,
+      cartLines: [],
+      created: {
+        id: 'order-1',
+        trackingToken: 'token-1',
+        paymentMethod: 'PIX_ONLINE',
+      },
+      setSlug: vi.fn(),
+      isHoursPending: false,
+      hours: [],
+    } as never)
+    vi.mocked(useCheckoutResume).mockReturnValue(null)
+
+    render(<Checkout />)
+
+    expect(navigate).toHaveBeenCalledWith(
+      '/loja-do-ze/pedido/order-1/pagamento?token=token-1',
+      {
+        replace: true,
+        state: { justPlaced: true },
+      }
+    )
+  })
 })

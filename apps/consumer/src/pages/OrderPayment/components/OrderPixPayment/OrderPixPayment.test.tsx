@@ -10,8 +10,8 @@ const facade = vi.hoisted(() => ({
 const retryPixCharge = vi.fn()
 
 vi.mock(
-  '@pages/order-tracking/facades/useOrderTrackingFacade/useOrderTrackingFacade',
-  () => ({ useOrderTrackingFacade: () => facade.value })
+  '@pages/order-payment/facades/useOrderPaymentFacade/useOrderPaymentFacade',
+  () => ({ useOrderPaymentFacade: () => facade.value })
 )
 
 describe('OrderPixPayment', () => {

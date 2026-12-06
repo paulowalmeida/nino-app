@@ -1,0 +1,13 @@
+@reference "@nino/ds/globals.css";
+
+.orderPaymentPage {
+  @apply flex min-h-dvh w-full flex-col overflow-x-clip bg-surface-page pb-16;
+}
+
+.orderPaymentShell {
+  @apply mx-auto w-full max-w-2xl flex-1 px-5 sm:px-6;
+}
+
+.orderPaymentFooter {
+  @apply mt-auto w-full;
+}

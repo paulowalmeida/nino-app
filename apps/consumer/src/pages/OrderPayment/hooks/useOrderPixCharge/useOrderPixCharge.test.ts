@@ -42,7 +42,7 @@ describe('useOrderPixCharge', () => {
     resolveMyPixCharge.mockResolvedValue(useOrderPixChargeMock.pixCharge)
   })
 
-  it('resolves the Pix charge of an accepted, unpaid order', async () => {
+  it('resolves the Pix charge of an unpaid order', async () => {
     const { result } = renderWithQueryClient(() =>
       useOrderPixCharge(
         useOrderPixChargeMock.orderId,
