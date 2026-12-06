@@ -21,8 +21,8 @@ export const PAYMENT_METHOD_OPTION: Record<PaymentMethod, PaymentMethodOption> =
     PIX_ONLINE: {
       title: 'Pix',
       icon: 'payment-pix',
-      deliveryHint: 'O QR aparece assim que a loja aceitar',
-      pickupHint: 'O QR aparece assim que a loja aceitar',
+      deliveryHint: 'Pague agora com QR ou copia e cola',
+      pickupHint: 'Pague agora com QR ou copia e cola',
     },
     CREDIT_CARD_ONLINE: {
       title: 'Cartão de crédito',
