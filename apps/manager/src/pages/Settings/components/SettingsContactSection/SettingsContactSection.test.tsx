@@ -28,7 +28,7 @@ describe('SettingsContactSection', () => {
 
     expect(screen.getByRole('heading', { name: 'Contato' })).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Adicionar telefone' })
+      screen.getByRole('button', { name: 'Adicionar telefone' })
     ).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Remover' }))
