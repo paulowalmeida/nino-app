@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router'
 
+import { ONLINE_PAYMENT_METHODS } from '@constants/online-payment-methods'
 import { Box } from '@nino/ds/components/Box'
 import { CheckoutEmptyCart } from '@pages/checkout/components/CheckoutEmptyCart/CheckoutEmptyCart'
 import { CheckoutForm } from '@pages/checkout/components/CheckoutForm/CheckoutForm'
@@ -26,15 +27,15 @@ export const Checkout = () => {
   }, [slug, setSlug])
 
   /* WHY: como nos apps de delivery, confirmar leva direto ao acompanhamento;
-     Pix online passa antes pela tela de pagamento, porque o pedido só chega
+     pagamento online passa antes pela tela de pagamento, porque o pedido só chega
      à loja depois de pago. `replace` tira o checkout do histórico: voltar
      não reabre a sacola já enviada. */
   useEffect(() => {
     if (!created) return
-    const nextPath =
-      created.paymentMethod === 'PIX_ONLINE'
-        ? `${orderPath(pathSlug, created.id)}/pagamento`
-        : orderPath(pathSlug, created.id)
+    const isPaidOnline = ONLINE_PAYMENT_METHODS.includes(created.paymentMethod)
+    const nextPath = isPaidOnline
+      ? `${orderPath(pathSlug, created.id)}/pagamento`
+      : orderPath(pathSlug, created.id)
     const nextHref = created.trackingToken
       ? `${nextPath}?token=${created.trackingToken}`
       : nextPath

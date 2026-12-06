@@ -19,6 +19,15 @@ vi.mock(
   () => ({ OrderPixPayment: () => <p>pix</p> })
 )
 
+vi.mock(
+  '@pages/order-payment/components/OrderCardPayment/OrderCardPayment',
+  () => ({ OrderCardPayment: () => <p>card</p> })
+)
+
+vi.mock('@pages/order-payment/components/PaymentTicket/PaymentTicket', () => ({
+  PaymentTicket: ({ children }: { children: React.ReactNode }) => children,
+}))
+
 const TrackingProbe = () => {
   const state = useLocation().state as { justPlaced?: boolean } | null
   return <p>{state?.justPlaced ? 'tracking just placed' : 'tracking'}</p>
@@ -49,6 +58,14 @@ describe('OrderPayment', () => {
       screen.getByRole('heading', { name: 'Pagamento' })
     ).toBeInTheDocument()
     expect(screen.getByText('pix')).toBeInTheDocument()
+  })
+
+  it('asks for the card on a card order', () => {
+    facade.value = { ...facade.value, paymentMethod: 'CREDIT_CARD_ONLINE' }
+    renderPage()
+
+    expect(screen.getByText('card')).toBeInTheDocument()
+    expect(screen.queryByText('pix')).not.toBeInTheDocument()
   })
 
   it('moves on to the tracking once the Pix is paid', () => {

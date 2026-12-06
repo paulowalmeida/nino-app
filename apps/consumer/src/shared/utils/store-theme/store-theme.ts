@@ -75,8 +75,7 @@ export const storeThemeVariables = (store?: Store): ThemeVars => {
     vars['--color-brand-light'] = secondary ?? primary
     // A terciária pode ser branca (texto sobre botão), mas brand-strong
     // aparece em textos e ícones sobre superfícies claras, como cupons.
-    vars['--color-brand-strong'] =
-      `color-mix(in srgb, ${primary} 80%, black)`
+    vars['--color-brand-strong'] = `color-mix(in srgb, ${primary} 80%, black)`
     vars['--color-input-border-focus'] = primary
   }
 

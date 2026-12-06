@@ -86,8 +86,4 @@ export const promotionLabel = (
   promotion: PublicPromotion,
   now: Date = new Date()
 ): string =>
-  withUntil(
-    `${benefitOf(promotion)} ${conditionOf(promotion)}`,
-    promotion,
-    now
-  )
+  withUntil(`${benefitOf(promotion)} ${conditionOf(promotion)}`, promotion, now)

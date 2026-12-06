@@ -1,0 +1,31 @@
+@reference "@nino/ds/globals.css";
+
+.newCardFields {
+  @apply mt-5 flex flex-col gap-4;
+}
+
+.numberField {
+  @apply relative;
+}
+
+.numberInput {
+  @apply pr-24 tracking-[0.08em] tabular-nums;
+}
+
+/* WHY: a bandeira aparece dentro do campo no instante em que os primeiros
+ * dígitos a revelam — a confirmação de que o número está sendo lido. */
+.brandTag {
+  @apply pointer-events-none absolute inset-y-0 right-3 my-auto h-fit rounded-md bg-surface-2 px-2 py-1 font-semibold text-fg-strong;
+}
+
+.pair {
+  @apply gap-3 *:min-w-0 *:flex-1;
+}
+
+.zipCode {
+  @apply flex-[1.4];
+}
+
+.holderName {
+  @apply uppercase;
+}

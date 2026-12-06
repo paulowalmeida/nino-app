@@ -107,16 +107,12 @@ describe(couponValidity.name, () => {
 
   it('leaves the remaining time out when the end is far', () => {
     expect(
-      couponValidity(
-        couponDetailMock,
-        new Date('2026-01-01T12:00:00.000Z')
-      )?.remaining
+      couponValidity(couponDetailMock, new Date('2026-01-01T12:00:00.000Z'))
+        ?.remaining
     ).toBeNull()
   })
 
   it('has no validity for a promotion without end', () => {
-    expect(
-      couponValidity({ ...couponDetailMock, endsAt: null })
-    ).toBeNull()
+    expect(couponValidity({ ...couponDetailMock, endsAt: null })).toBeNull()
   })
 })

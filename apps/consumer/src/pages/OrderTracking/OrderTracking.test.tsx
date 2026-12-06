@@ -122,7 +122,7 @@ describe('OrderTracking', () => {
     facadeWith({
       canAsk: true,
       order: orderTrackingMock.order,
-      awaitingPix: true,
+      awaitingPayment: true,
       paymentHref: '/loja/pedido/order-1/pagamento',
     })
 

@@ -3,12 +3,12 @@ import { useQuery } from '@tanstack/react-query'
 import { queryKeys } from '@constants/query-keys'
 import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
 import { orderService } from '@shared/services/order/order.service'
-import { isAwaitingPixPayment } from '@utils/awaiting-pix-payment/awaiting-pix-payment'
+import { isAwaitingOnlinePayment } from '@utils/awaiting-online-payment/awaiting-online-payment'
 
 const TERMINAL = new Set(['DELIVERED', 'COMPLETED', 'CANCELLED'])
 const STATUS_POLL_MS = 10000
 /* WHY: quem acabou de pagar o Pix está olhando a tela esperando a baixa. */
-const PIX_PAYMENT_POLL_MS = 3000
+const ONLINE_PAYMENT_POLL_MS = 3000
 
 /**
  * Reconsulta o status a cada 10s até o pedido chegar a um estado final.
@@ -31,6 +31,6 @@ export const useGuestOrderStatus = (
     enabled: !!orderId && (!!token || hasSession),
     refetchInterval: ({ state: { data } }) => {
       if (data && TERMINAL.has(data.status)) return false
-      return isAwaitingPixPayment(data) ? PIX_PAYMENT_POLL_MS : STATUS_POLL_MS
+      return isAwaitingOnlinePayment(data) ? ONLINE_PAYMENT_POLL_MS : STATUS_POLL_MS
     },
   })

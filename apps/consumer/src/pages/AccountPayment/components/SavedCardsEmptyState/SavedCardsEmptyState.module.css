@@ -1,0 +1,9 @@
+@reference "@nino/ds/globals.css";
+
+.savedCardsEmptyState {
+  @apply mt-8;
+}
+
+.emptyIcon {
+  @apply size-12 text-fg-faint;
+}

@@ -1,0 +1,84 @@
+@reference "@nino/ds/globals.css";
+
+.savedCardTile {
+  @apply flex flex-col gap-2;
+}
+
+/* WHY: proporção ISO 7810 e um único brilho diagonal — o cartão é o objeto
+ * físico, não mais um retângulo de interface. */
+.cardFace {
+  @apply relative flex aspect-[1.586] flex-col justify-between overflow-hidden rounded-2xl bg-warm-900 p-5 text-fg-inverse shadow-warm-md;
+  @apply transition-[opacity,transform,filter] duration-300 ease-out;
+}
+
+.cardFace::before {
+  @apply pointer-events-none absolute inset-0 content-[''];
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgb(255 255 255 / 0.09) 48%,
+    transparent 58%
+  );
+}
+
+.cardFace::after {
+  @apply pointer-events-none absolute -right-10 -bottom-16 size-48 rounded-full border-[28px] border-white/[0.05] content-[''];
+}
+
+.cardFaceLeaving {
+  @apply scale-[0.97] opacity-50 blur-[1px];
+}
+
+.cardTop {
+  @apply items-center justify-between;
+}
+
+.chip {
+  @apply size-9 text-warm-300;
+}
+
+.brand {
+  @apply font-display text-lg font-extrabold tracking-[-0.01em];
+}
+
+.number {
+  @apply font-display text-xl tracking-[0.14em] tabular-nums sm:text-2xl;
+}
+
+.cardBottom {
+  @apply items-end justify-between gap-3 text-xs font-semibold tracking-[0.06em] uppercase;
+}
+
+.holder {
+  @apply min-w-0 truncate text-white/85;
+}
+
+.expiry {
+  @apply shrink-0 text-white/70 tabular-nums;
+}
+
+.removeAction {
+  @apply self-start text-fg-muted;
+}
+
+.confirm {
+  @apply flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface-2 px-3.5 py-2;
+}
+
+.confirmText {
+  @apply text-sm font-semibold text-fg-strong;
+}
+
+.confirmActions {
+  @apply gap-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardFace {
+    @apply transition-opacity;
+  }
+
+  .cardFaceLeaving {
+    @apply scale-100 blur-none;
+  }
+}

@@ -25,10 +25,12 @@ describe('OrderPixPayment', () => {
     }
   })
 
-  it('shows the amount, the QR code and the copy-and-paste code', () => {
+  it('shows the QR code, the copy-and-paste code and the waiting state', () => {
     render(<OrderPixPayment />)
 
-    expect(screen.getByText(/58,90/)).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Aguardando o pagamento'
+    )
     expect(screen.getByLabelText('QR code do Pix')).toBeInTheDocument()
     expect(
       screen.getByDisplayValue(orderPixPaymentMock.pixCharge.copyPaste)

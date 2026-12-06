@@ -38,6 +38,16 @@ vi.mock(
   '@pages/order-payment/hooks/useOrderPixCharge/useOrderPixCharge',
   () => ({ useOrderPixCharge: () => ({ awaitingPix: true }) })
 )
+vi.mock(
+  '@pages/order-payment/hooks/useCardPaymentForm/useCardPaymentForm',
+  () => ({ useCardPaymentForm: () => ({ isNewCard: false }) })
+)
+vi.mock('@shared/hooks/useMySavedCards/useMySavedCards', () => ({
+  useMySavedCards: () => ({ data: undefined }),
+}))
+vi.mock('@shared/hooks/useStore/useStore', () => ({
+  useStore: () => ({ store: { id: 'unit-1' } }),
+}))
 
 describe('useOrderPaymentFacade', () => {
   beforeEach(() => {

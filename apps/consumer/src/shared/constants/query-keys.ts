@@ -50,6 +50,11 @@ export const queryKeys = {
   myAddresses: {
     all: ['my-addresses'] as const,
   },
+  mySavedCards: {
+    all: ['my-saved-cards'] as const,
+    byUnit: (unitId: string) =>
+      [...queryKeys.mySavedCards.all, unitId] as const,
+  },
   myNotifications: {
     all: ['my-notifications'] as const,
   },

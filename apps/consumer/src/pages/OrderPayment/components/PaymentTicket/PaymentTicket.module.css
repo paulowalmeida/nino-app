@@ -1,0 +1,75 @@
+@reference "@nino/ds/globals.css";
+
+.ticket {
+  @apply relative mt-4 rounded-2xl border border-border bg-surface-raised px-5 pt-5 pb-6 sm:px-7 sm:pt-6;
+}
+
+.ticketHead {
+  @apply items-end justify-between gap-4;
+}
+
+.total {
+  @apply min-w-0 gap-1;
+}
+
+.totalLabel {
+  @apply font-semibold text-fg-muted;
+}
+
+.totalAmount {
+  @apply font-display text-4xl leading-none font-extrabold tracking-[-0.03em] text-fg-strong tabular-nums sm:text-5xl;
+}
+
+.totalPlaceholder {
+  @apply h-10 w-40;
+}
+
+.deadline {
+  @apply shrink-0 items-end gap-0.5 text-right transition-colors duration-300;
+}
+
+.deadlineClock {
+  @apply font-display text-xl leading-none font-extrabold text-fg-strong tabular-nums;
+}
+
+.deadlineLabel {
+  @apply text-fg-muted;
+}
+
+.deadlineUrgent .deadlineClock,
+.deadlineUrgent .deadlineLabel {
+  @apply text-danger;
+}
+
+.deadlineBar {
+  @apply mt-4;
+}
+
+/* WHY: o preenchimento do DS segue a marca; no fim do prazo ele vira
+ * alerta para o cliente notar sem ler o relógio. */
+.deadlineBarUrgent :global([data-part='range']) {
+  @apply bg-danger;
+}
+
+/* WHY: picote da comanda — a linha tracejada e dois recortes que mostram
+ * o fundo da página, metade dentro do ticket. */
+.perforation {
+  @apply relative -mx-5 my-6 border-t-2 border-dashed border-border sm:-mx-7;
+}
+
+.perforation::before,
+.perforation::after {
+  @apply absolute top-[-11px] size-5 rounded-full border border-border bg-surface-page content-[''];
+}
+
+.perforation::before {
+  @apply left-[-11px] [clip-path:inset(0_0_0_50%)];
+}
+
+.perforation::after {
+  @apply right-[-11px] [clip-path:inset(0_50%_0_0)];
+}
+
+.ticketBody {
+  @apply flex flex-col;
+}

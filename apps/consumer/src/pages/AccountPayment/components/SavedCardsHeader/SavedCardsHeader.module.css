@@ -1,0 +1,5 @@
+@reference "@nino/ds/globals.css";
+
+.savedCardsHeaderNote {
+  @apply mt-1 text-sm leading-snug text-fg-muted;
+}

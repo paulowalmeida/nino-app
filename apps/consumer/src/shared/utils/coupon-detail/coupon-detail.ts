@@ -44,7 +44,9 @@ const zonesCondition = (
           value: 'Toda a área de entrega',
         }
       : null
-  const covered = zones.filter(({ id }) => promotion.deliveryZoneIds.includes(id))
+  const covered = zones.filter(({ id }) =>
+    promotion.deliveryZoneIds.includes(id)
+  )
   if (!covered.length) return null
   // WHY: no frete grátis a taxa de cada zona é justamente o que o cliente economiza.
   const value = covered

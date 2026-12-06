@@ -5,6 +5,8 @@ import type { OrderCreatedResponse } from '@custom_types/order/order-created-res
 import type { GuestOrderStatus } from '@custom_types/order/guest-order-status'
 import type { MyOrder } from '@custom_types/order/my-order'
 import type { OrderPixCharge } from '@custom_types/order/order-pix-charge.type'
+import type { OrderCardCharge } from '@custom_types/payment/order-card-charge.type'
+import type { PayOrderWithCardRequest } from '@custom_types/payment/pay-order-with-card-request.type'
 import { guestOrderStatus } from '@shared/adapters/guestOrderStatus/guestOrderStatus.adapter'
 import { myOrderStatus } from '@shared/adapters/myOrderStatus/myOrderStatus.adapter'
 import { api } from '@shared/services/http/http.service'
@@ -53,6 +55,25 @@ export const orderService = {
     api.create<Record<string, never>, OrderPixCharge>(
       `my/orders/${orderId}/payment/pix`,
       {}
+    ),
+  // WHY: síncrono; recusa volta como 422 com a mensagem do emissor.
+  payGuestWithCard: (
+    orderId: string,
+    token: string,
+    data: PayOrderWithCardRequest
+  ): Promise<OrderCardCharge> =>
+    api.create<PayOrderWithCardRequest, OrderCardCharge>(
+      `orders/guest/${orderId}/payment/card`,
+      data,
+      { headers: { 'x-guest-order-token': token } }
+    ),
+  payMineWithCard: (
+    orderId: string,
+    data: PayOrderWithCardRequest
+  ): Promise<OrderCardCharge> =>
+    api.create<PayOrderWithCardRequest, OrderCardCharge>(
+      `my/orders/${orderId}/payment/card`,
+      data
     ),
   listMine: async (): Promise<MyOrder[]> => {
     const page = await api.get<{ data: MyOrder[] }>('my/orders')

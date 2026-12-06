@@ -3,7 +3,7 @@ import { useParams, useSearchParams } from 'react-router'
 
 import { useOrderTrackingStatus } from '@pages/order-tracking/hooks/useOrderTrackingStatus/useOrderTrackingStatus'
 import { useScrollProgress } from '@hooks/useScrollProgress/useScrollProgress'
-import { isAwaitingPixPayment } from '@utils/awaiting-pix-payment/awaiting-pix-payment'
+import { isAwaitingOnlinePayment } from '@utils/awaiting-online-payment/awaiting-online-payment'
 import { readGuestOrder, writeLastOrder } from '@utils/last-order'
 import { orderPath } from '@utils/order-path/order-path'
 import { resolveBackHref } from '@utils/resolve-back-href'
@@ -36,7 +36,7 @@ export const useOrderTrackingFacade = () => {
     backHref,
     progress,
     ...trackingStatus,
-    awaitingPix: isAwaitingPixPayment(trackingStatus.order),
+    awaitingPayment: isAwaitingOnlinePayment(trackingStatus.order),
     paymentHref: `${orderPath(pathSlug, orderId ?? '')}/pagamento`,
   }
 }

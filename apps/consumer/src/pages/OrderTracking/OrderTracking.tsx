@@ -28,7 +28,7 @@ export const OrderTracking = () => {
     isError,
     canAsk,
     done,
-    awaitingPix,
+    awaitingPayment,
     paymentHref,
   } = useOrderTrackingFacade()
   /* WHY: ver o pedido aqui é ver a novidade; a bolinha de Avisos apaga. */
@@ -57,7 +57,7 @@ export const OrderTracking = () => {
 
   /* WHY: Pix em aberto não é pedido na loja ainda; quem cobra é a tela de
    * pagamento, e ela devolve para cá quando a baixa chegar. */
-  if (awaitingPix) return <Navigate to={paymentHref} replace />
+  if (awaitingPayment) return <Navigate to={paymentHref} replace />
 
   return (
     <Box className={styles.orderTrackingPage}>

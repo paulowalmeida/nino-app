@@ -1,25 +1,131 @@
 @reference "@nino/ds/globals.css";
 
 .pixPayment {
-  @apply mt-6 flex flex-col items-center gap-4 border-y border-border py-6 text-center;
+  @apply flex flex-col items-center;
+}
+
+/* WHY: cantoneiras de mira em volta do QR — a marca indica onde focar a
+ * câmera, sem pintar a área inteira. */
+.qrPlate {
+  @apply relative p-4;
+  --corner: 1.375rem;
+  --stroke: 3px;
+  background:
+    linear-gradient(var(--color-brand) 0 0) top left / var(--corner)
+      var(--stroke),
+    linear-gradient(var(--color-brand) 0 0) top left / var(--stroke)
+      var(--corner),
+    linear-gradient(var(--color-brand) 0 0) top right / var(--corner)
+      var(--stroke),
+    linear-gradient(var(--color-brand) 0 0) top right / var(--stroke)
+      var(--corner),
+    linear-gradient(var(--color-brand) 0 0) bottom left / var(--corner)
+      var(--stroke),
+    linear-gradient(var(--color-brand) 0 0) bottom left / var(--stroke)
+      var(--corner),
+    linear-gradient(var(--color-brand) 0 0) bottom right / var(--corner)
+      var(--stroke),
+    linear-gradient(var(--color-brand) 0 0) bottom right / var(--stroke)
+      var(--corner);
+  background-repeat: no-repeat;
 }
 
 .qrPlaceholder {
-  @apply h-[200px] w-[200px];
+  @apply size-[200px] rounded-lg;
 }
 
-.qrCode {
-  @apply self-center;
+/* WHY: o QR sai do picote como papel da impressora; o feixe varre o
+ * código enquanto o pagamento não chega. */
+.qrPrint {
+  @apply relative overflow-hidden;
+  --d: 120ms;
+}
+
+.scanLine {
+  @apply pointer-events-none absolute inset-x-1 top-0 h-0.5 rounded-full bg-brand opacity-0;
+  box-shadow: 0 0 14px 2px var(--color-brand-soft);
+  animation: scan 2.6s var(--ease-out-soft) 0.9s infinite;
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.9;
+    transform: translateY(198px);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: translateY(198px);
+  }
+}
+
+.qrCaption {
+  @apply mt-3 text-fg-muted;
 }
 
 .copyPaste {
-  @apply flex w-full flex-col gap-2 text-left;
+  @apply mt-6 flex w-full flex-col gap-2 text-left;
+}
+
+.copyPasteLabel {
+  @apply font-semibold text-fg-strong;
+}
+
+.steps {
+  @apply mt-6 flex w-full flex-col gap-3 border-t border-border pt-5;
+}
+
+.step {
+  @apply flex items-center gap-3 text-left text-fg-default;
+}
+
+.stepNumber {
+  @apply grid size-7 shrink-0 place-items-center rounded-full border border-border font-display text-sm font-extrabold text-fg-strong tabular-nums;
 }
 
 .waiting {
-  @apply flex items-center gap-2 text-fg-muted;
+  @apply mt-6 w-full items-center gap-3 rounded-xl bg-surface-2 px-4 py-3 text-left;
+}
+
+.waitingNote {
+  @apply block text-fg-muted;
+}
+
+/* WHY: um ponto que pulsa como a luz de "aguardando" de uma maquininha. */
+.waitingPulse {
+  @apply relative size-2.5 shrink-0 rounded-full bg-brand;
+}
+
+.waitingPulse::after {
+  @apply absolute inset-0 rounded-full bg-brand content-[''];
+  animation: pulse-ring 1.6s var(--ease-out) infinite;
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
 }
 
 .retryAction {
   @apply mt-3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanLine,
+  .waitingPulse::after {
+    animation: none;
+  }
 }

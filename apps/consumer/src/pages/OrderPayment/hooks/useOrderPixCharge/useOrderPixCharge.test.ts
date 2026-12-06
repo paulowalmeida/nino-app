@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { awaitingPixOrderMock } from '@utils/awaiting-pix-payment/awaiting-pix-payment.mock'
+import { awaitingOnlinePaymentOrderMock } from '@utils/awaiting-online-payment/awaiting-online-payment.mock'
 
 import { useOrderPixCharge } from './useOrderPixCharge'
 import { useOrderPixChargeMock } from './useOrderPixCharge.mock'
@@ -47,7 +47,7 @@ describe('useOrderPixCharge', () => {
       useOrderPixCharge(
         useOrderPixChargeMock.orderId,
         useOrderPixChargeMock.token,
-        awaitingPixOrderMock
+        awaitingOnlinePaymentOrderMock
       )
     )
 
@@ -68,7 +68,7 @@ describe('useOrderPixCharge', () => {
       useOrderPixCharge(
         useOrderPixChargeMock.orderId,
         undefined,
-        awaitingPixOrderMock
+        awaitingOnlinePaymentOrderMock
       )
     )
 
@@ -85,7 +85,7 @@ describe('useOrderPixCharge', () => {
       useOrderPixCharge(
         useOrderPixChargeMock.orderId,
         undefined,
-        awaitingPixOrderMock
+        awaitingOnlinePaymentOrderMock
       )
     )
 
@@ -101,8 +101,11 @@ describe('useOrderPixCharge', () => {
         useOrderPixChargeMock.orderId,
         useOrderPixChargeMock.token,
         {
-          ...awaitingPixOrderMock,
-          details: { ...awaitingPixOrderMock.details, paymentStatus: 'PAID' },
+          ...awaitingOnlinePaymentOrderMock,
+          details: {
+            ...awaitingOnlinePaymentOrderMock.details,
+            paymentStatus: 'PAID',
+          },
         }
       )
     )

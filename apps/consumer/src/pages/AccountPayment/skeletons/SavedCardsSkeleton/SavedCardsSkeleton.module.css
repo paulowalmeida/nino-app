@@ -1,0 +1,11 @@
+@reference "@nino/ds/globals.css";
+
+.savedCardsSkeleton {
+  @apply mt-6 grid gap-5 sm:grid-cols-2;
+}
+
+/* WHY: mesma proporção do cartão de verdade (ISO 7810), para a lista não
+ * pular quando os cartões chegam. */
+.savedCardsSkeletonCard {
+  @apply aspect-[1.586] animate-pulse rounded-2xl bg-surface-3;
+}

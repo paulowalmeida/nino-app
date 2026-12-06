@@ -6,7 +6,7 @@ const pixDetails = {
   paymentStatus: 'PENDING',
 } as OrderDetails
 
-export const awaitingPixOrderMock = {
+export const awaitingOnlinePaymentOrderMock = {
   id: 'order-1',
   orderNumber: 42,
   status: 'PENDING',

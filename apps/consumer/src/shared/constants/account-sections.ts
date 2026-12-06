@@ -11,7 +11,7 @@ import type { AccountSection } from '@custom_types/account/account-section'
 export const ACCOUNT_SECTIONS: AccountSection[] = [
   { to: 'pedidos', label: 'Pedidos', icon: 'bag' },
   { to: 'enderecos', label: 'Endereços', icon: 'map-pin' },
-  { to: 'pagamento', label: 'Pagamento', icon: 'credit-card', soon: true },
+  { to: 'pagamento', label: 'Cartões', icon: 'credit-card' },
   { to: 'dados', label: 'Meus dados', icon: 'user' },
   { to: 'notas', label: 'Notas fiscais', icon: 'file-text', soon: true },
 ]

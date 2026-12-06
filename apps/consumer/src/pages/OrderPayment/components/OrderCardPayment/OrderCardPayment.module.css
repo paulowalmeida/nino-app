@@ -1,0 +1,87 @@
+@reference "@nino/ds/globals.css";
+
+.cardPayment {
+  @apply flex flex-col transition-opacity duration-200;
+}
+
+/* WHY: enquanto o banco decide, os campos esmaecem e travam — o cliente vê
+ * que a ação foi aceita e não altera nada no meio da cobrança. */
+.cardPaymentBusy {
+  @apply pointer-events-none;
+}
+
+.cardPaymentBusy > :not(.payBar) {
+  @apply opacity-50;
+}
+
+.title {
+  @apply text-fg-strong;
+}
+
+.choices {
+  @apply mt-4;
+}
+
+.saveCard {
+  @apply mt-5 flex cursor-pointer items-start gap-3;
+}
+
+.saveCardLabel {
+  @apply flex flex-col gap-0.5 font-semibold text-fg-strong;
+}
+
+.saveCardNote {
+  @apply font-normal text-fg-muted;
+}
+
+/* WHY: a recusa chega com um tranco curto, como a maquininha que apita —
+ * o olho vai para a mensagem sem precisar de rolagem. */
+.declined {
+  @apply mt-5;
+  animation: declined-in 0.48s var(--ease-out) both;
+}
+
+@keyframes declined-in {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.payBar {
+  @apply sticky bottom-0 -mx-5 mt-6 flex flex-col gap-2 bg-surface-raised px-5 pt-3 pb-4 sm:static sm:mx-0 sm:px-0 sm:pb-0;
+}
+
+.payAction {
+  @apply w-full;
+}
+
+.secureNote {
+  @apply flex items-center justify-center gap-1.5 text-center text-fg-muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .declined {
+    animation: declined-fade 0.2s linear both;
+  }
+}
+
+@keyframes declined-fade {
+  from {
+    opacity: 0;
+  }
+}
