@@ -35,6 +35,9 @@ vi.mock('./GuestContactFields/GuestContactFields', () => ({
 vi.mock('./PaymentMethodFields/PaymentMethodFields', () => ({
   PaymentMethodFields: () => <div>payment</div>,
 }))
+vi.mock('./CheckoutCoupon/CheckoutCoupon', () => ({
+  CheckoutCoupon: () => <div>coupon</div>,
+}))
 vi.mock('./CheckoutFooter/CheckoutFooter', () => ({
   CheckoutFooter: ({
     isLastStep,
@@ -52,7 +55,10 @@ vi.mock('./CheckoutFooter/CheckoutFooter', () => ({
 describe('CheckoutForm', () => {
   beforeEach(() => vi.stubGlobal('scrollTo', vi.fn()))
 
-  const setupFacade = (trigger = vi.fn().mockResolvedValue(true)) => {
+  const setupFacade = (
+    trigger = vi.fn().mockResolvedValue(true),
+    paymentMethod = 'CASH'
+  ) => {
     const clearErrors = vi.fn()
     const { result } = renderHook(() =>
       useForm({ defaultValues: checkoutContactMock })
@@ -63,12 +69,15 @@ describe('CheckoutForm', () => {
         trigger,
         clearErrors,
         control: result.current.control,
-        getValues: () => ({
-          channel: 'PICKUP',
-          guestName: 'Paulo',
-          guestPhone: '(91) 99999-9999',
-          paymentMethod: 'CASH',
-        }),
+        getValues: (name?: string) => {
+          const values: Record<string, string> = {
+            channel: 'PICKUP',
+            guestName: 'Paulo',
+            guestPhone: '(91) 99999-9999',
+            paymentMethod,
+          }
+          return name ? values[name] : values
+        },
       } as never,
       isDelivery: false,
       isAuthenticated: false,
@@ -120,5 +129,25 @@ describe('CheckoutForm', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
     await waitFor(() => expect(screen.getByText('channel')).toBeInTheDocument())
     expect(clearErrors).toHaveBeenCalledWith(['guestName', 'guestPhone'])
+  })
+
+  it('asks for the CPF before leaving the payment step with online Pix', async () => {
+    const { trigger } = setupFacade(
+      vi.fn().mockResolvedValue(true),
+      'PIX_ONLINE'
+    )
+
+    render(<CheckoutForm {...checkoutFormMock} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    await waitFor(() => expect(screen.getByText('channel')).toBeInTheDocument())
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    await waitFor(() => expect(screen.getByText('payment')).toBeInTheDocument())
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+
+    await waitFor(() =>
+      expect(trigger).toHaveBeenLastCalledWith(['guestCpf'], {
+        shouldFocus: true,
+      })
+    )
   })
 })

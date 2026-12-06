@@ -76,6 +76,12 @@ export const CheckoutForm = ({
       if (!facade.isAuthenticated) return ['guestName', 'guestPhone']
       return facade.needsContactPhone ? ['guestPhone'] : []
     }
+    if (step === 2) {
+      const needsPixCpf =
+        form.getValues('paymentMethod') === 'PIX_ONLINE' &&
+        !facade.consumer?.cpf
+      return needsPixCpf ? ['guestCpf'] : []
+    }
     if (step === 1 && isDelivery) {
       return facade.isAuthenticated
         ? ['deliveryZoneId', 'deliveryAddressId']
