@@ -138,6 +138,31 @@ describe(CommandPalette.name, () => {
     )
   })
 
+  it('finds actions inside the account screens', async () => {
+    navigate.mockClear()
+    vi.mocked(useUnitRole).mockReturnValue(null)
+    vi.mocked(useCurrentUnit).mockReturnValue(commandPaletteMock.currentUnit)
+    vi.mocked(useSidemenu).mockReturnValue({ groups: [] })
+
+    render(
+      <MemoryRouter>
+        <CommandPalette open onOpenChange={vi.fn()} />
+      </MemoryRouter>
+    )
+
+    await userEvent.type(screen.getByRole('searchbox'), 'Marcar notificações')
+    await userEvent.click(
+      screen.getByRole('option', {
+        name: 'Conta · Notificações · Marcar notificações como lidas',
+        hidden: true,
+      })
+    )
+
+    expect(navigate).toHaveBeenCalledWith(
+      `/${commandPaletteMock.currentUnit.unitId}/notificacoes`
+    )
+  })
+
   it('indexes the overview functionality and keeps its deep link', async () => {
     vi.mocked(useCurrentUnit).mockReturnValue(commandPaletteMock.currentUnit)
     vi.mocked(useSidemenu).mockReturnValue({

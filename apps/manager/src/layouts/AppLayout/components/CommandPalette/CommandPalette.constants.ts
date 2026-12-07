@@ -663,4 +663,177 @@ export const FUNCTIONALITY_SEARCH_ITEMS: FunctionalitySearchItem[] = [
     label: 'Período da promoção',
     group: 'Unidade · Promoções',
   },
+  {
+    section: 'promocoes',
+    label: 'Nova promoção',
+    group: 'Unidade · Promoções',
+    target: 'promocoes/nova',
+  },
+  {
+    section: 'promocoes',
+    label: 'Frete grátis',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Produto de brinde',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Combo com preço fechado',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Desconto em categorias do cardápio',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Desconto por forma de pagamento',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Teto do desconto',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Usos por cliente',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Promoção só no primeiro pedido',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Limite total de pedidos da promoção',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Mostrar promoção no carrossel do cardápio',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'promocoes',
+    label: 'Finalizar promoção',
+    group: 'Unidade · Promoções',
+  },
+  {
+    section: 'unidade/entrega',
+    label: 'Frete grátis acima de um valor',
+    group: 'Unidade · Entrega',
+  },
+  {
+    section: 'unidade/salao-comandas',
+    label: 'Cobrar taxa de serviço',
+    group: 'Unidade · Salão e comandas',
+  },
+  {
+    section: 'unidade/informacoes',
+    label: 'Alterar endereço da loja',
+    group: 'Unidade · Informações',
+  },
+  {
+    section: 'comandas',
+    label: 'Dividir a conta',
+    group: 'Operação · Comandas',
+  },
+  {
+    section: 'comandas',
+    label: 'Cancelar item da comanda',
+    group: 'Operação · Comandas',
+  },
+  {
+    section: 'comandas',
+    label: 'Fechar comanda',
+    group: 'Operação · Comandas',
+  },
+  {
+    section: 'comandas',
+    label: 'Cancelar comanda',
+    group: 'Operação · Comandas',
+  },
+  {
+    section: 'comandas',
+    label: 'Receber pagamento em dinheiro',
+    group: 'Operação · Comandas',
+  },
+  {
+    section: 'pedidos',
+    label: 'Cancelar pedido',
+    group: 'Operação · Pedidos',
+  },
+  {
+    section: 'produtos',
+    label: 'Adicionais e escolhas do cliente',
+    group: 'Cardápio · Produtos',
+  },
+  {
+    section: 'produtos',
+    label: 'Preço de adicional',
+    group: 'Cardápio · Produtos',
+  },
+  {
+    section: 'produtos',
+    label: 'Excluir item do cardápio',
+    group: 'Cardápio · Produtos',
+  },
+  {
+    section: 'produtos',
+    label: 'Enviar item para a cozinha',
+    group: 'Cardápio · Produtos',
+  },
+  {
+    section: 'visao-geral',
+    label: 'Primeiros passos da loja',
+    group: 'Visão geral · Controle da loja',
+  },
+  {
+    section: 'visao-geral',
+    label: 'Publicar loja',
+    group: 'Visão geral · Controle da loja',
+  },
+  {
+    section: 'perfil',
+    label: 'Editar meus dados',
+    group: 'Conta · Meu perfil',
+  },
+  {
+    section: 'notificacoes',
+    label: 'Marcar notificações como lidas',
+    group: 'Conta · Notificações',
+  },
+  {
+    section: 'notificacoes',
+    label: 'Limpar notificações',
+    group: 'Conta · Notificações',
+  },
+  {
+    section: 'notificacoes',
+    label: 'Filtrar notificações',
+    group: 'Conta · Notificações',
+  },
+  {
+    section: 'assinatura',
+    label: 'Planos disponíveis',
+    group: 'Conta · Assinatura e plano',
+    target: 'assinatura/planos',
+  },
+  {
+    section: 'assinatura',
+    label: 'Plano Rede',
+    group: 'Conta · Assinatura e plano',
+    target: 'assinatura/rede',
+  },
+  {
+    section: 'assinatura',
+    label: 'Cancelar assinatura',
+    group: 'Conta · Assinatura e plano',
+  },
 ]

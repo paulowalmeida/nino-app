@@ -47,11 +47,17 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps) => {
   const [activeIndex, setActiveIndex] = useState(0)
 
   const options = useMemo(() => {
-    const iconBySection = new Map<string, IconName>(
-      groups.flatMap(({ items }) =>
-        items.map(({ section, icon }) => [section, icon] as const)
-      )
+    const visibleAccountItems = ACCOUNT_NAVIGATION_ITEMS.filter(
+      ({ ownerOnly }) => !ownerOnly || isOwner
     )
+    const iconBySection = new Map<string, IconName>([
+      ...groups.flatMap(({ items }) =>
+        items.map(({ section, icon }) => [section, icon] as const)
+      ),
+      ...visibleAccountItems.map(
+        ({ section, icon }) => [section, icon] as const
+      ),
+    ])
 
     const navigationOptions = groups.flatMap(({ title, items }) =>
       items.map(({ section, label, icon }) => ({
@@ -64,16 +70,16 @@ export const CommandPalette = ({ open, onOpenChange }: CommandPaletteProps) => {
       }))
     )
 
-    const accountNavigationOptions = ACCOUNT_NAVIGATION_ITEMS.filter(
-      ({ ownerOnly }) => !ownerOnly || isOwner
-    ).map(({ section, label, icon }) => ({
-      value: section,
-      label: `Conta · ${label}`,
-      inputLabel: label,
-      path: 'Conta',
-      icon,
-      kind: 'screen' as const,
-    }))
+    const accountNavigationOptions = visibleAccountItems.map(
+      ({ section, label, icon }) => ({
+        value: section,
+        label: `Conta · ${label}`,
+        inputLabel: label,
+        path: 'Conta',
+        icon,
+        kind: 'screen' as const,
+      })
+    )
 
     const functionalityOptions = FUNCTIONALITY_SEARCH_ITEMS.filter((item) =>
       iconBySection.has(item.section)
