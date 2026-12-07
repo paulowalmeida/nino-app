@@ -108,8 +108,21 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
                   className={styles.unitPicker}
                   aria-label="Trocar unidade"
                 >
-                  <Text as="span" className={styles.unitPickerLabel}>
-                    {unitLocationLabel(storeUnits, store)}
+                  <Text as="span" className={styles.unitPickerLabels}>
+                    {storeUnits.map((unit) => (
+                      <Text
+                        key={unit.unitKey}
+                        as="span"
+                        aria-hidden={unit.unitKey !== store.unitKey}
+                        className={
+                          unit.unitKey === store.unitKey
+                            ? styles.unitPickerLabel
+                            : `${styles.unitPickerLabel} ${styles.unitPickerSizer}`
+                        }
+                      >
+                        {unitLocationLabel(storeUnits, unit)}
+                      </Text>
+                    ))}
                   </Text>
                   <Icon name="chevron-down" />
                 </Button>
