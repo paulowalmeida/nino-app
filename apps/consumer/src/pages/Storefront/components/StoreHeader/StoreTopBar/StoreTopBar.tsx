@@ -102,25 +102,6 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
         </a>
 
         <Box direction="row" className={styles.tools}>
-          <Box direction="row" className={styles.storeMeta}>
-            <Text
-              as="span"
-              className={
-                isStoreOpen
-                  ? `${styles.metaStatus} ${styles.metaStatusOn}`
-                  : styles.metaStatus
-              }
-            >
-              <span
-                className={
-                  isStoreOpen ? `${styles.dot} ${styles.dotOn}` : styles.dot
-                }
-                aria-hidden="true"
-              />
-              {isStoreOpen ? 'Aberto' : 'Fechado'}
-            </Text>
-          </Box>
-
           {storeUnits.length > 1 && (
             <Menu
               placement="bottom"
@@ -145,6 +126,25 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
               }))}
             />
           )}
+
+          <Box direction="row" className={styles.storeMeta}>
+            <Text
+              as="span"
+              className={
+                isStoreOpen
+                  ? `${styles.metaStatus} ${styles.metaStatusOn}`
+                  : styles.metaStatus
+              }
+            >
+              <span
+                className={
+                  isStoreOpen ? `${styles.dot} ${styles.dotOn}` : styles.dot
+                }
+                aria-hidden="true"
+              />
+              {isStoreOpen ? 'Aberto' : 'Fechado'}
+            </Text>
+          </Box>
 
           {sections.length > 0 && (
             <Button
