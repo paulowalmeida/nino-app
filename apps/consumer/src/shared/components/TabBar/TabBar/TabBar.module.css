@@ -11,6 +11,19 @@
   @apply min-h-12 text-fg-subtle transition-colors;
 }
 
+/* O Button do DS é uma pílula e seu foco contornava a aba inteira. Na barra
+ * inferior, o alvo de foco é o ícone — mantém teclado acessível sem desenhar
+ * um anel enorme depois de abrir o menu Mais. */
+.tabBarTab:focus-visible {
+  outline: none;
+}
+
+.tabBarTab:focus-visible > :first-child {
+  @apply rounded-full;
+  outline: 2px solid var(--store-tint, var(--color-brand));
+  outline-offset: 2px;
+}
+
 /* o ícone de toda aba ocupa a caixa do anel do Início: rótulos na mesma linha */
 .tabBarTab > :first-child {
   @apply flex h-9 items-center justify-center;
@@ -23,6 +36,15 @@
 .home {
   @apply flex h-full flex-1 flex-col items-center justify-center gap-0.5;
   @apply min-h-12 text-fg-subtle transition-colors;
+}
+
+.home:focus-visible {
+  outline: none;
+}
+
+.home:focus-visible .homeRing {
+  outline: 2px solid var(--store-tint, var(--color-brand));
+  outline-offset: 2px;
 }
 
 .homeRing {
