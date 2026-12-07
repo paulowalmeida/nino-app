@@ -24,6 +24,7 @@ vi.mock('@pages/checkout/hooks/useCheckoutWorkflow/useCheckoutWorkflow')
 vi.mock('@pages/checkout/states/checkout/checkout.state')
 vi.mock('@shared/hooks/useConsumerSession/useConsumerSession')
 vi.mock('@shared/hooks/useMyAddresses/useMyAddresses')
+vi.mock('@shared/hooks/useSaveCardAfterSignIn/useSaveCardAfterSignIn')
 vi.mock('@pages/checkout/hooks/useCheckoutResume/useCheckoutResume')
 vi.mock('@utils/store-info', () => ({ isOpen: vi.fn(() => true) }))
 

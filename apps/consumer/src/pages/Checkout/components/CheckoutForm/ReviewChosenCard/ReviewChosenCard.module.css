@@ -1,0 +1,9 @@
+@reference "@nino/ds/globals.css";
+
+.reviewChosenCard {
+  @apply mt-1 items-center justify-end gap-2;
+}
+
+.last4 {
+  @apply tracking-[0.06em] text-fg-muted tabular-nums;
+}

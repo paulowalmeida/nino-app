@@ -46,7 +46,11 @@ export const StoreFormDetailsFields = ({
       <Text as="p" className={`${motion.rise} ${styles.groupTitle}`}>A loja</Text>
 
       <Box className={motion.rise} style={riseDelay(180)}>
-        <FormField label="Nome da loja" error={errors.customName?.message}>
+        <FormField
+          label="Nome da loja"
+          helperText="Se houver outra unidade no mesmo bairro, use um nome que a diferencie para o cliente."
+          error={errors.customName?.message}
+        >
           <Input
             placeholder="Lanchonete do Zé"
             {...register('customName', {

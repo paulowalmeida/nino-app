@@ -1,0 +1,63 @@
+@reference "@nino/ds/globals.css";
+
+.cardPickerList {
+  @apply flex flex-col gap-3;
+}
+
+.choices {
+  @apply flex flex-col gap-2.5;
+}
+
+.choice {
+  @apply relative flex cursor-pointer items-center gap-3.5 rounded-xl border border-border bg-surface-raised px-4 py-3.5 transition-[border-color,box-shadow,background-color] duration-150;
+}
+
+.choice:hover {
+  @apply border-warm-300;
+}
+
+/* WHY: o cartão escolhido ganha a cor da loja na borda e no ponto, como o
+ * pino que marca a opção na maquininha. */
+.choiceSelected {
+  @apply border-brand bg-brand-ghost shadow-[0_0_0_1px_var(--color-brand)];
+}
+
+.radioInput {
+  @apply sr-only;
+}
+
+.choice:has(.radioInput:focus-visible) {
+  @apply outline-2 outline-offset-2 outline-brand;
+}
+
+.choiceText {
+  @apply flex min-w-0 flex-1 flex-col gap-0.5;
+}
+
+.choiceNumber {
+  @apply font-semibold tracking-[0.08em] text-fg-strong tabular-nums;
+}
+
+.choiceMeta {
+  @apply text-fg-muted;
+}
+
+.radioDot {
+  @apply size-5 shrink-0 rounded-full border-2 border-warm-300 transition-[border-width,border-color] duration-150;
+}
+
+.choiceSelected .radioDot {
+  @apply border-[6px] border-brand;
+}
+
+.addCard {
+  @apply self-start;
+}
+
+.confirmBar {
+  @apply sticky bottom-0 -mx-5 mt-3 bg-surface-raised px-5 pt-3 pb-4 sm:static sm:mx-0 sm:px-0 sm:pb-0;
+}
+
+.confirmAction {
+  @apply w-full;
+}

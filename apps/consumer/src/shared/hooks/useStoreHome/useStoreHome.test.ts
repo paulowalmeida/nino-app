@@ -42,6 +42,7 @@ describe('useStoreHome', () => {
 
     expect(result.current).toEqual({
       showBanner: true,
+      showLogo: true,
       showSearch: true,
       showCategoryBar: true,
       showStoreInfo: true,

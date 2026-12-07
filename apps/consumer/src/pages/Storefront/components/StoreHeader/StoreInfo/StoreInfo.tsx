@@ -8,6 +8,7 @@ import { storeWeekSchedule } from '@pages/Storefront/adapters/storeWeekSchedule.
 import { displayName } from '@utils/store-info'
 
 import styles from './StoreInfo.module.css'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 export const StoreInfo = () => {
   const {
@@ -19,6 +20,7 @@ export const StoreInfo = () => {
     setInfoOpen: onOpenChange,
     isDesktop,
   } = useStorefrontFacade()
+  const isOpen = useBornClosed(open)
   if (!store) return null
   const week = storeWeekSchedule(hours, new Date().getDay())
 
@@ -27,7 +29,7 @@ export const StoreInfo = () => {
 
   return (
     <Drawer
-      open={open}
+      open={isOpen}
       onOpenChange={onOpenChange}
       placement={isDesktop ? 'right' : 'bottom'}
       title={displayName(store)}

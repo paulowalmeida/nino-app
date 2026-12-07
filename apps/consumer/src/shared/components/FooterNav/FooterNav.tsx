@@ -7,6 +7,7 @@ type FooterNavProps = {
   onOpenCart?: () => void
   onOpenSearch?: () => void
   onOpenCoupons?: () => void
+  onOpenStoreInfo?: () => void
   isCartOpen?: boolean
   isSearchOpen?: boolean
   isCouponsOpen?: boolean
@@ -19,6 +20,7 @@ export const FooterNav = ({
   onOpenCart,
   onOpenSearch,
   onOpenCoupons,
+  onOpenStoreInfo,
   isCartOpen,
   isSearchOpen,
   isCouponsOpen,
@@ -32,6 +34,7 @@ export const FooterNav = ({
       onOpenCart={onOpenCart}
       onOpenSearch={onOpenSearch}
       onOpenCoupons={onOpenCoupons}
+      onOpenStoreInfo={onOpenStoreInfo}
       isCartOpen={isCartOpen}
       isSearchOpen={isSearchOpen}
       isCouponsOpen={isCouponsOpen}

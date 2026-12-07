@@ -1,5 +1,5 @@
-import type { CatalogDraft } from '@pages/Units/types/CatalogDraft.type'
 import type { BannerVariants } from '@pages/Units/types/BannerCrop.type'
+import type { CatalogDraft } from '@pages/Units/types/CatalogDraft.type'
 import type { HomeDraft } from '@pages/Units/types/HomeDraft.type'
 import type { ThemeConfig } from '@pages/Units/types/ThemeConfig.type'
 import type { TrackingDraft } from '@pages/Units/types/TrackingDraft.type'

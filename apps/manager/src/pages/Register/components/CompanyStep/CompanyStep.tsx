@@ -46,7 +46,10 @@ export const CompanyStep = () => {
         className={styles.companyStepForm}
       >
         <RiseIn delay={120} className={styles.primaryField}>
-          <FormField label="Nome" error={errors.company?.name?.message}>
+          <FormField
+            label="Nome fantasia"
+            error={errors.company?.name?.message}
+          >
             <Input
               placeholder="Lanchonete do Zé"
               autoComplete="organization"

@@ -4,6 +4,7 @@ import { OverviewHeader } from '@pages/Overview/components/OverviewHeader/Overvi
 import { PauseSwitch } from '@pages/Overview/components/PauseSwitch/PauseSwitch'
 import { QueueBoard } from '@pages/Overview/components/QueueBoard/QueueBoard'
 import { SalesTrend } from '@pages/Overview/components/SalesTrend/SalesTrend'
+import { SetupChecklist } from '@pages/Overview/components/SetupChecklist/SetupChecklist'
 import { TopConsumers } from '@pages/Overview/components/TopConsumers/TopConsumers'
 import { TopProducts } from '@pages/Overview/components/TopProducts/TopProducts'
 
@@ -12,6 +13,7 @@ import styles from './Overview.module.css'
 export const Overview = () => (
   <Box className={styles.overviewPage}>
     <OverviewHeader />
+    <SetupChecklist />
     <Box className={styles.pause}>
       <PauseSwitch />
     </Box>

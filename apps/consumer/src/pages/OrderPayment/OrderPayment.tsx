@@ -18,6 +18,10 @@ export const OrderPayment = () => {
     leaveForTracking,
     paid,
     paymentMethod,
+    orderId,
+    token,
+    unitId,
+    totalAmount,
   } = useOrderPaymentFacade()
 
   if (leaveForTracking) {
@@ -36,7 +40,12 @@ export const OrderPayment = () => {
         <OrderPaymentHeader backHref={backHref} orderNumber={orderNumber} />
         <PaymentTicket>
           {paymentMethod === 'CREDIT_CARD_ONLINE' ? (
-            <OrderCardPayment />
+            <OrderCardPayment
+              orderId={orderId}
+              token={token}
+              unitId={unitId}
+              totalAmount={totalAmount}
+            />
           ) : (
             <OrderPixPayment />
           )}

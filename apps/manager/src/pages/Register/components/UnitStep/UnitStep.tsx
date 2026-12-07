@@ -50,7 +50,11 @@ export const UnitStep = () => {
         className={styles.unitStepForm}
       >
         <RiseIn delay={120} className={styles.identityField}>
-          <FormField label="Nome da unidade" error={errors.customName?.message}>
+          <FormField
+            label="Nome da unidade"
+            helperText="Se houver outra unidade no mesmo bairro, use um nome que a diferencie para o cliente."
+            error={errors.customName?.message}
+          >
             <Input
               placeholder="Lanchonete do Zé"
               autoComplete="off"

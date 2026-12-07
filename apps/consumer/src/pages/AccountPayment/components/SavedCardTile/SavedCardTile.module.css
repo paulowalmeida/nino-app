@@ -38,7 +38,7 @@
 }
 
 .brand {
-  @apply font-display text-lg font-extrabold tracking-[-0.01em];
+  @apply shadow-sm;
 }
 
 .number {

@@ -1,0 +1,25 @@
+@reference "@nino/ds/globals.css";
+
+.saveCardPrompt {
+  @apply flex flex-col items-center gap-3 pt-6 text-center;
+}
+
+.badge {
+  @apply mb-1 flex size-14 items-center justify-center rounded-2xl bg-brand-ghost text-brand;
+}
+
+.title {
+  @apply text-fg-strong;
+}
+
+.body {
+  @apply max-w-xs text-fg-muted;
+}
+
+.actions {
+  @apply mt-4 flex w-full flex-col gap-2;
+}
+
+.action {
+  @apply w-full;
+}

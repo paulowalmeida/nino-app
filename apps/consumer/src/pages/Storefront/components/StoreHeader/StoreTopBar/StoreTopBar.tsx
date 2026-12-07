@@ -7,6 +7,7 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Image } from '@nino/ds/components/Image'
 import { Button } from '@nino/ds/components/Button'
 import { useStorefrontFacade } from '@pages/Storefront/facades/useStorefrontFacade/useStorefrontFacade'
+import { useStoreHome } from '@hooks/useStoreHome/useStoreHome'
 import { useHasActiveOrder } from '@shared/hooks/useHasActiveOrder/useHasActiveOrder'
 import { displayName, isOpen, storeInitials } from '@utils/store-info'
 import { firstName } from '@shared/utils/consumer-name/consumer-name'
@@ -14,6 +15,7 @@ import { formatPhone } from '@utils/phone'
 import { storeThemeLogoUrl } from '@utils/store-theme/store-theme'
 import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 import { ACCOUNT_SECTIONS } from '@shared/constants/account-sections'
+import { unitLocationLabel } from '@shared/utils/unit-location/unit-location'
 
 import styles from './StoreTopBar.module.css'
 
@@ -53,6 +55,16 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
 
   const isStoreOpen = isHoursPending || isOpen(store, hours)
   const logoUrl = storeThemeLogoUrl(store)
+  const { showLogo } = useStoreHome()
+  const storeUnits = store.units ?? []
+
+  const goToUnit = (unit: (typeof storeUnits)[number]) => () => {
+    const companySlug = store.companySlug ?? store.slug
+    const target = unit.isMain
+      ? `/${companySlug}`
+      : `/${companySlug}?unidade=${encodeURIComponent(unit.slug)}`
+    void navigate(target)
+  }
 
   return (
     <Box
@@ -61,25 +73,30 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
     >
       <Box direction="row" className={styles.storeTopBarInner}>
         <a href={base || '/'} className={styles.storeTopBarBrand}>
-          <Box className={styles.storeTopBarLogo} aria-hidden="true">
-            <Image
-              src={logoUrl}
-              alt=""
-              className={styles.logoImg}
-              wrapperClassName={styles.logoStack}
-              placeholder={
-                logoUrl ? (
-                  <Box className={styles.logoPlaceholder} aria-hidden="true" />
-                ) : (
-                  <Box className={styles.logoFallback} aria-hidden="true">
-                    {storeInitials(store)}
-                  </Box>
-                )
-              }
-            />
-          </Box>
+          {showLogo && (
+            <Box className={styles.storeTopBarLogo} aria-hidden="true">
+              <Image
+                src={logoUrl}
+                alt=""
+                className={styles.logoImg}
+                wrapperClassName={styles.logoStack}
+                placeholder={
+                  logoUrl ? (
+                    <Box
+                      className={styles.logoPlaceholder}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Box className={styles.logoFallback} aria-hidden="true">
+                      {storeInitials(store)}
+                    </Box>
+                  )
+                }
+              />
+            </Box>
+          )}
           <Text as="span" className={styles.storeName}>
-            {displayName(store)}
+            {store.company.name || displayName(store)}
           </Text>
         </a>
 
@@ -99,9 +116,34 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
                 }
                 aria-hidden="true"
               />
-              {isStoreOpen ? 'Aberto agora' : 'Fechado'}
+              {isStoreOpen ? 'Aberto' : 'Fechado'}
             </Text>
           </Box>
+
+          {storeUnits.length > 1 && (
+            <Menu
+              placement="bottom"
+              contentClassName={styles.unitMenuPanel}
+              trigger={
+                <Button
+                  variant="ghost"
+                  className={styles.unitPicker}
+                  aria-label="Trocar unidade"
+                >
+                  <Text as="span" className={styles.unitPickerLabel}>
+                    {unitLocationLabel(storeUnits, store)}
+                  </Text>
+                  <Icon name="chevron-down" />
+                </Button>
+              }
+              header={<Text as="span">Escolha uma unidade</Text>}
+              items={storeUnits.map((unit) => ({
+                value: unit.slug,
+                label: unitLocationLabel(storeUnits, unit),
+                onSelect: goToUnit(unit),
+              }))}
+            />
+          )}
 
           {sections.length > 0 && (
             <Button
@@ -132,7 +174,7 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
           <Button
             variant="ghost"
             size="icon"
-            className={styles.iconBtn}
+            className={`${styles.iconBtn} ${styles.storeInfoEntry}`}
             onClick={() => setInfoOpen(true)}
             aria-label="Informações da loja"
           >

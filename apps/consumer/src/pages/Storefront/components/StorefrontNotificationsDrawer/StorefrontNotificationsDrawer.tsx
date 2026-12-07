@@ -5,6 +5,7 @@ import { NotificationsFeed } from '@shared/components/NotificationsFeed/Notifica
 import { StoreTintScope } from '@shared/components/StoreTintScope/StoreTintScope'
 
 import styles from './StorefrontNotificationsDrawer.module.css'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 const NOTIFICATIONS_PATH = '/conta/conversas'
 
@@ -17,10 +18,11 @@ export const StorefrontNotificationsDrawer = () => {
   const navigate = useNavigate()
   const base = slug ? `/${slug}` : ''
   const open = pathname.replace(/\/$/, '').endsWith(NOTIFICATIONS_PATH)
+  const isOpen = useBornClosed(open)
 
   return (
     <Drawer
-      open={open}
+      open={isOpen}
       onOpenChange={(next) => {
         if (!next) void navigate(base || '/')
       }}

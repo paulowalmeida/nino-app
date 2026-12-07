@@ -1,0 +1,13 @@
+@reference "@nino/ds/globals.css";
+
+.emptyChoice {
+  @apply flex flex-col gap-1.5;
+}
+
+.chooseAction {
+  @apply w-full;
+}
+
+.error {
+  @apply text-danger;
+}

@@ -7,3 +7,30 @@ export const PAUSE_DURATION_OPTIONS = [
   { minutes: 180, label: '3 horas' },
   { minutes: undefined, label: 'Até eu reabrir' },
 ]
+
+export const SETUP_STEPS = [
+  {
+    key: 'product',
+    title: 'Cadastre o primeiro produto',
+    hint: 'Com um produto ativo, sua loja já tem o que vender.',
+    to: '../produtos/novo',
+  },
+  {
+    key: 'hours',
+    title: 'Defina os horários de funcionamento',
+    hint: 'O cliente só consegue pedir com a loja aberta.',
+    to: '../unidade/horarios',
+  },
+  {
+    key: 'fulfillment',
+    title: 'Configure entrega ou retirada',
+    hint: 'Diga até onde entrega e quanto cobra, ou libere a retirada.',
+    to: '../unidade/entrega',
+  },
+  {
+    key: 'payment',
+    title: 'Escolha as formas de pagamento',
+    hint: 'Marque o que você aceita na entrega ou na retirada.',
+    to: '../unidade/pagamento',
+  },
+] as const

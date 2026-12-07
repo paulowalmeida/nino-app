@@ -47,6 +47,14 @@
   @apply bg-brand-soft text-brand-strong transition-colors duration-fast;
 }
 
+.optionMedia {
+  @apply flex size-10 shrink-0 items-center justify-center;
+}
+
+.optionAction {
+  @apply shrink-0;
+}
+
 .optionListRow[data-state='checked'] .optionIcon {
   @apply bg-brand text-fg-on-brand;
 }

@@ -21,6 +21,7 @@ import { riseDelay } from '@utils/rise-delay'
 
 import styles from './AccountDrawer.module.css'
 import motion from '@styles/motion.module.css'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 type AccountDrawerProps = {
   open: boolean
@@ -53,6 +54,7 @@ export const AccountDrawer = ({
   base,
 }: AccountDrawerProps) => {
   const navigate = useNavigate()
+  const isOpen = useBornClosed(open)
   const { pathname } = useLocation()
   const { consumer } = useConsumerSession()
   const tint = useStoreTint()
@@ -139,7 +141,7 @@ export const AccountDrawer = ({
 
   return (
     <Drawer
-      open={open}
+      open={isOpen}
       onOpenChange={onOpenChange}
       placement="left"
       size="26rem"

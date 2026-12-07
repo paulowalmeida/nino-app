@@ -1,4 +1,4 @@
-import { FocusEventHandler, Ref } from 'react'
+import { FocusEventHandler, ReactNode, Ref } from 'react'
 
 import { RadioGroup as ArkRadioGroup } from '@ark-ui/react/radio-group'
 import { Icon } from '@ds/components/Icon/Icon'
@@ -16,6 +16,10 @@ type RadioOption = {
   trailing?: string
   /** Leading glyph — only the `list` variant draws it. */
   icon?: IconName
+  /** List variant: custom art in place of `icon` — a card brand, a logo. */
+  media?: ReactNode
+  /** List variant: an inline action before the radio, e.g. "Trocar". */
+  action?: ReactNode
   disabled?: boolean
 }
 
@@ -126,7 +130,13 @@ export function RadioGroup({
           >
             {!isList && radioControl}
 
-            {isList && option.icon && (
+            {isList && option.media && (
+              <span className={styles.optionMedia} aria-hidden>
+                {option.media}
+              </span>
+            )}
+
+            {isList && !option.media && option.icon && (
               <span className={styles.optionIcon} aria-hidden>
                 <Icon name={option.icon} size="md" />
               </span>
@@ -151,6 +161,10 @@ export function RadioGroup({
 
             {option.trailing && (
               <span className={styles.trailing}>{option.trailing}</span>
+            )}
+
+            {isList && option.action && (
+              <span className={styles.optionAction}>{option.action}</span>
             )}
 
             {isList && radioControl}

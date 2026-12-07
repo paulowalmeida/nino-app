@@ -1,0 +1,48 @@
+@reference "@nino/ds/globals.css";
+
+.cardPicker {
+  @apply flex flex-col gap-5;
+}
+
+.loadingRow {
+  @apply h-16 w-full rounded-xl;
+}
+
+/* WHY: a recusa chega com um tranco curto, como a maquininha que apita —
+ * o olho vai para a mensagem sem precisar de rolagem. */
+.declined {
+  animation: declined-in 0.48s var(--ease-out) both;
+}
+
+@keyframes declined-in {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .declined {
+    animation: declined-fade 0.2s linear both;
+  }
+}
+
+@keyframes declined-fade {
+  from {
+    opacity: 0;
+  }
+}

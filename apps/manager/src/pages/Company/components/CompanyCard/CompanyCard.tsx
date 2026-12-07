@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
+import { FieldHint } from '@nino/ds/components/FieldHint'
 import { FormField } from '@nino/ds/components/FormField'
 import { Input } from '@nino/ds/components/Input'
 import { Text } from '@nino/ds/components/Text'
@@ -12,6 +13,7 @@ import { AddressFields } from '@shared/components/AddressFields/AddressFields'
 import type { Company } from '@shared/types/company/company'
 import type { CompanyDraft } from '@shared/types/company/company-draft'
 import type { UpdateCompanyRequest } from '@shared/types/company/update-company-request'
+import { storeDisplayUrlFor } from '@shared/utils/store-url/store-url'
 
 import motion from '@styles/motion.module.css'
 import local from './CompanyCard.module.css'
@@ -59,6 +61,13 @@ export const CompanyCard = ({
 
   if (isPending) return <CompanyCardSkeleton />
 
+  const storeAddress = company?.storeSlug
+    ? storeDisplayUrlFor(company.storeSlug, window.location.hostname).replace(
+        /^https?:\/\//,
+        '',
+      )
+    : 'Definido quando a primeira unidade é aberta.'
+
   return (
     <Box as="section" className={local.companyCardPanel}>
       <Box className={local.identity}>
@@ -72,7 +81,19 @@ export const CompanyCard = ({
       </Box>
 
       <Box className={local.companyCardFields}>
-        <FormField label="Nome" className={local.wide}>
+        <FormField
+          label={
+            <FieldHint
+              label="Link da loja"
+              hint="É único para a empresa. As unidades são escolhidas dentro da loja."
+            />
+          }
+          className={local.wide}
+        >
+          <Input value={storeAddress} readOnly />
+        </FormField>
+
+        <FormField label="Nome fantasia" className={local.wide}>
           <Input
             value={draft.name}
             onChange={(event) => change({ name: event.target.value })}

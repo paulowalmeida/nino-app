@@ -32,6 +32,25 @@ vi.mock('./BrandAssetSlot/BrandAssetSlot', () => ({
   ),
 }))
 
+vi.mock('./ResponsiveBannerAsset', () => ({
+  ResponsiveBannerAsset: ({
+    hasAsset,
+    onChange,
+    onRemove,
+  }: {
+    hasAsset: boolean
+    onChange: (change: { bannerFile: File }) => void
+    onRemove: () => void
+  }) => (
+    <>
+      <button onClick={() => onChange({ bannerFile: croppedFile })}>
+        Banner: {hasAsset ? 'Trocar arte-fonte' : 'Escolher arte-fonte'}
+      </button>
+      {hasAsset && <button onClick={onRemove}>Remover banner</button>}
+    </>
+  ),
+}))
+
 describe(BrandAssets.name, () => {
   beforeEach(() => vi.clearAllMocks())
 
@@ -42,7 +61,7 @@ describe(BrandAssets.name, () => {
       screen.getByRole('button', { name: 'Logo: Escolher logo' })
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Banner: Escolher banner' })
+      screen.getByRole('button', { name: 'Banner: Escolher arte-fonte' })
     ).toBeInTheDocument()
   })
 
@@ -53,7 +72,7 @@ describe(BrandAssets.name, () => {
       screen.getByRole('button', { name: 'Logo: Trocar logo' })
     ).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Banner: Trocar banner' })
+      screen.getByRole('button', { name: 'Banner: Trocar arte-fonte' })
     ).toBeInTheDocument()
   })
 
@@ -73,7 +92,7 @@ describe(BrandAssets.name, () => {
     render(<BrandAssets {...emptyBrandAssetsMock} onChange={onChange} />)
 
     await userEvent.click(
-      screen.getByRole('button', { name: 'Banner: Escolher banner' })
+      screen.getByRole('button', { name: 'Banner: Escolher arte-fonte' })
     )
 
     expect(onChange).toHaveBeenCalledWith({ bannerFile: croppedFile })
@@ -88,6 +107,22 @@ describe(BrandAssets.name, () => {
     expect(onChange).toHaveBeenCalledWith({
       logoFile: undefined,
       logoUrl: null,
+    })
+  })
+  it('clears every banner piece when the banner is removed', async () => {
+    const onChange = vi.fn()
+    render(<BrandAssets {...brandAssetsMock} onChange={onChange} />)
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Remover banner' })
+    )
+
+    expect(onChange).toHaveBeenCalledWith({
+      bannerFile: undefined,
+      bannerUrl: null,
+      bannerCrops: undefined,
+      bannerVariants: undefined,
+      bannerVariantFiles: undefined,
     })
   })
 })

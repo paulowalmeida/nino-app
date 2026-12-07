@@ -22,6 +22,7 @@ export const useUnitAddressSearch = (
     normalizedStreet && normalizedNumber
       ? `${normalizedStreet}, ${normalizedNumber}`
       : ''
+  const isRegistration = unitId === null
   const [debouncedStreet, setDebouncedStreet] = useState('')
   const [sessionToken, setSessionToken] = useState(() => crypto.randomUUID())
 
@@ -54,8 +55,8 @@ export const useUnitAddressSearch = (
     enabled:
       searchRequested &&
       debouncedStreet.length >= 3 &&
-      normalizedState.length === 2 &&
-      normalizedCity.length > 0,
+      (isRegistration ||
+        (normalizedState.length === 2 && normalizedCity.length > 0)),
     staleTime: 60_000,
     retry: false,
   })
@@ -69,8 +70,8 @@ export const useUnitAddressSearch = (
   const isWaitingForDebounce =
     normalizedSearch.length >= 3 &&
     searchRequested &&
-    normalizedState.length === 2 &&
-    normalizedCity.length > 0 &&
+    (isRegistration ||
+      (normalizedState.length === 2 && normalizedCity.length > 0)) &&
     normalizedSearch !== debouncedStreet
 
   return {

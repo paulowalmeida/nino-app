@@ -25,4 +25,15 @@ export type Store = {
   state: string
   status: { name: string }
   company: { name: string }
+  /** URL pública estável da empresa (ancorada hoje na unidade matriz). */
+  companySlug?: string
+  units?: Array<{
+    id: string
+    slug: string
+    customName: string | null
+    neighborhood: string
+    city: string
+    state: string
+    isMain: boolean | null
+  }>
 }

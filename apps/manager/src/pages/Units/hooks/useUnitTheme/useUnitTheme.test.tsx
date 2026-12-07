@@ -29,7 +29,7 @@ vi.mock('@pages/Units/services/unit-theme.service/unit-theme.service', () => ({
   },
 }))
 vi.mock('@shared/services/unit/unit.service', () => ({
-  UnitService: { saveUnit: vi.fn() },
+  UnitService: { saveUnit: vi.fn(), uploadBannerVariants: vi.fn() },
 }))
 
 const createHarness = () => {
@@ -58,6 +58,7 @@ describe(useUnitTheme.name, () => {
       themeEditorStateMock.published!
     )
     vi.mocked(UnitService.saveUnit).mockResolvedValue(uploadedUnitDetailMock)
+    vi.mocked(UnitService.uploadBannerVariants).mockResolvedValue({})
   })
 
   it('reads the editor state of the current unit', async () => {

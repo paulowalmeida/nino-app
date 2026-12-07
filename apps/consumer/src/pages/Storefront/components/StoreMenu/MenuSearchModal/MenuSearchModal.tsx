@@ -18,6 +18,7 @@ import { SearchIllustration } from '@shared/components/Illustrations/SearchIllus
 import { useStorefrontFacade } from '@pages/Storefront/facades/useStorefrontFacade/useStorefrontFacade'
 
 import styles from './MenuSearchModal.module.css'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 const RESULT_SELECTOR = '[data-search-result]'
 
@@ -39,6 +40,7 @@ export const MenuSearchModal = () => {
     quantityByProduct,
     openProduct,
   } = useStorefrontFacade()
+  const isSearchModalOpen = useBornClosed(isSearchOpen)
   const inputRef = useRef<HTMLInputElement>(null)
 
   /* WHY: `autoFocus` dispara com a gaveta ainda fora da tela; o navegador rola
@@ -222,7 +224,7 @@ export const MenuSearchModal = () => {
 
   return (
     <Drawer
-      open={isSearchOpen}
+      open={isSearchModalOpen}
       onOpenChange={setSearchOpen}
       placement="right"
       size="26rem"

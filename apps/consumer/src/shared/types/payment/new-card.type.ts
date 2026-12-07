@@ -5,6 +5,4 @@ export type NewCard = {
   expiryYear: string
   ccv: string
   holderCpf: string
-  postalCode: string
-  addressNumber: string
 }

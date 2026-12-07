@@ -1,0 +1,21 @@
+@reference "@nino/ds/globals.css";
+
+.setupChecklist {
+  @apply mb-4 lg:mb-8;
+}
+
+.progress {
+  @apply mt-4 mb-2;
+}
+
+.stepText {
+  @apply min-w-0 flex-1;
+}
+
+.stepDone {
+  @apply text-brand;
+}
+
+.stepPending {
+  @apply text-fg-faint;
+}

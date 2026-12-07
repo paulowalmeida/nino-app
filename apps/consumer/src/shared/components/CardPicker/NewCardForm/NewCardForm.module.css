@@ -1,0 +1,55 @@
+@reference "@nino/ds/globals.css";
+
+.newCardForm {
+  @apply flex flex-col gap-4;
+}
+
+.formHeader {
+  @apply items-center gap-2;
+}
+
+.backAction {
+  @apply -ml-2;
+}
+
+.title {
+  @apply text-fg-strong;
+}
+
+.numberField {
+  @apply relative;
+}
+
+.numberInput {
+  @apply pr-14 tracking-[0.08em] tabular-nums;
+}
+
+/* WHY: a bandeira aparece dentro do campo no instante em que os primeiros
+ * dígitos a revelam — a confirmação de que o número está sendo lido. */
+.brandMark {
+  @apply pointer-events-none absolute inset-y-0 right-3 my-auto;
+}
+
+.pair {
+  @apply gap-3 *:min-w-0 *:flex-1;
+}
+
+.holderName {
+  @apply uppercase;
+}
+
+.saveError {
+  @apply text-danger;
+}
+
+.submitBar {
+  @apply sticky bottom-0 -mx-5 mt-2 flex flex-col gap-2 bg-surface-raised px-5 pt-3 pb-4 sm:static sm:mx-0 sm:px-0 sm:pb-0;
+}
+
+.submitAction {
+  @apply w-full;
+}
+
+.secureNote {
+  @apply flex items-center justify-center gap-1.5 text-center text-fg-muted;
+}

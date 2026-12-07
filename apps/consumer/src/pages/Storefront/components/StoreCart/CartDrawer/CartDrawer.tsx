@@ -25,6 +25,7 @@ import styles from './CartDrawer.module.css'
 import motionStyles from '@styles/motion.module.css'
 import { StoreTintScope } from '@shared/components/StoreTintScope/StoreTintScope'
 import { CartEmptyIllustration } from '@shared/components/Illustrations/CartEmptyIllustration/CartEmptyIllustration'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 export const CartDrawer = () => {
   const navigate = useNavigate()
@@ -40,6 +41,7 @@ export const CartDrawer = () => {
     decrementCartLine: onDecrement,
     clearCart: onClear,
   } = home
+  const isOpen = useBornClosed(open)
   const onCheckout = () => {
     onOpenChange(false)
     void navigate(slug ? `/${slug}/checkout` : '/checkout')
@@ -73,7 +75,7 @@ export const CartDrawer = () => {
   return (
     <>
       <Drawer
-        open={open}
+        open={isOpen}
         onOpenChange={onOpenChange}
         placement="right"
         fullOnMobile

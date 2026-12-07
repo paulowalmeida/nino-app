@@ -7,6 +7,7 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
 import { toast } from '@nino/ds/components/Toast'
 import { mergeClasses } from '@nino/ds/mergeClasses'
+import { CardBrandMark } from '@shared/components/CardBrandMark/CardBrandMark'
 import { useAccountPaymentFacade } from '@pages/AccountPayment/facades/useAccountPaymentFacade/useAccountPaymentFacade'
 import {
   cardBrandName,
@@ -52,9 +53,7 @@ export const SavedCardTile = ({ card, entranceOrder }: SavedCardTileProps) => {
       >
         <Box direction="row" className={styles.cardTop}>
           <Icon name="card-chip" className={styles.chip} />
-          <Text as="span" className={styles.brand}>
-            {cardBrandName(card.brand)}
-          </Text>
+          <CardBrandMark brand={card.brand} className={styles.brand} />
         </Box>
         <Text as="span" className={styles.number}>
           •••• •••• •••• {card.last4}

@@ -16,6 +16,9 @@ vi.mock('@pages/Overview/components/PauseSwitch/PauseSwitch', () => ({
 vi.mock('@pages/Overview/components/QueueBoard/QueueBoard', () => ({
   QueueBoard: () => <div>queue</div>,
 }))
+vi.mock('@pages/Overview/components/SetupChecklist/SetupChecklist', () => ({
+  SetupChecklist: () => <div>setup checklist</div>,
+}))
 vi.mock('@pages/Overview/components/SalesTrend/SalesTrend', () => ({
   SalesTrend: () => <div>sales trend</div>,
 }))
@@ -36,5 +39,6 @@ describe('Overview', () => {
     expect(screen.getByText('day tally')).toBeInTheDocument()
     expect(screen.getByText('pause')).toBeInTheDocument()
     expect(screen.getByText('queue')).toBeInTheDocument()
+    expect(screen.getByText('setup checklist')).toBeInTheDocument()
   })
 })

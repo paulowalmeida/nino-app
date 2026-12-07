@@ -10,6 +10,15 @@ vi.mock('@pages/NewUnit/facades/useNewUnitFacade/useNewUnitFacade', () => ({
   }),
 }))
 
+vi.mock('@shared/hooks/unit/useUnitAddressSearch/useUnitAddressSearch', () => ({
+  useUnitAddressSearch: () => ({
+    suggestions: [],
+    isSearching: false,
+    resolveSelectedAddress: vi.fn(),
+    isResolvingSelectedAddress: false,
+  }),
+}))
+
 describe('NewUnitContent', () => {
   it('renders the creation form and consumer preview', () => {
     render(<NewUnitContent />)

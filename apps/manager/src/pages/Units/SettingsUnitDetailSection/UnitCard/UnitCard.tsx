@@ -4,7 +4,6 @@ import { Badge } from '@nino/ds/components/Badge'
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
 import { Combobox } from '@nino/ds/components/Combobox'
-import { FieldHint } from '@nino/ds/components/FieldHint'
 import { FormField } from '@nino/ds/components/FormField'
 import { Header } from '@nino/ds/components/Header'
 import { Icon } from '@nino/ds/components/Icon'
@@ -22,7 +21,6 @@ import { BRAZIL_STATES } from '@shared/constants/address.constants'
 import { useUnitAddressSearch } from '@shared/hooks/unit/useUnitAddressSearch/useUnitAddressSearch'
 import type { UnitDetail } from '@shared/types/store/unit-detail'
 import type { UnitDraft } from '@shared/types/store/unit-draft'
-import { storeDisplayUrlFor } from '@shared/utils/store-url/store-url'
 
 import motion from '@styles/motion.module.css'
 import local from './UnitCard.module.css'
@@ -75,11 +73,6 @@ export const UnitCard = ({
   )
   const addressLocation = useDeliveryLocation(draft.state)
   const addressDisabled = !draft.state
-  const storeUrl = unit?.slug
-    ? storeDisplayUrlFor(unit.slug, window.location.hostname)
-    : ''
-  const storeSlug = unit?.slug ?? ''
-  const storeAddress = storeUrl.replace(/^https?:\/\//, '')
 
   const stateField = (
     <Select
@@ -236,30 +229,20 @@ export const UnitCard = ({
 
       <Box className={local.tabContent}>
         <Box className={local.unitCardFields}>
-          <FormField label="Nome da unidade">
+          <FormField
+            label="Nome da unidade"
+            helperText={
+              unit?.requiresCustomName
+                ? 'Há outra unidade neste mesmo bairro. Use um nome para diferenciá-las.'
+                : 'O endereço já identifica esta unidade.'
+            }
+          >
             <Input
               placeholder="Matriz, Centro, Unidade 2…"
               value={draft.customName}
+              disabled={!unit?.requiresCustomName}
               onChange={(event) => change({ customName: event.target.value })}
             />
-          </FormField>
-
-          <FormField
-            label={
-              <FieldHint
-                label="Link da loja"
-                hint={
-                  'Muda só pelo suporte — ' + 'links já divulgados quebrariam'
-                }
-              />
-            }
-          >
-            <Box gap={1}>
-              <Input value={storeSlug} readOnly />
-              <Text size="sm" color="subtle" className={local.storeUrl}>
-                {storeAddress}
-              </Text>
-            </Box>
           </FormField>
         </Box>
 

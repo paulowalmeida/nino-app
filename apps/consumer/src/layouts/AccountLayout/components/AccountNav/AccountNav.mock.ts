@@ -1,3 +1,3 @@
 export const accountNavMock = {
-  soonSections: 2,
+  soonSections: 1,
 }

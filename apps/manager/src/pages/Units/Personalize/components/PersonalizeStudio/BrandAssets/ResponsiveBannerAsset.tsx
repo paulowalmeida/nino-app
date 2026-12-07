@@ -7,15 +7,15 @@ import { FormField } from '@nino/ds/components/FormField'
 import { Heading } from '@nino/ds/components/Heading'
 import { Modal } from '@nino/ds/components/Modal'
 import { Text } from '@nino/ds/components/Text'
-import { PhotoCropper } from '@shared/components/PhotoCropper/PhotoCropper'
-import type { CropArea } from '@shared/types/ui/crop-area'
 import type {
   BannerCrops,
   BannerVariantFiles,
   BannerVariants,
 } from '@pages/Units/types/BannerCrop.type'
 import { BANNER_CROP_PRESETS } from '@pages/Units/types/BannerCrop.type'
+import { PhotoCropper } from '@shared/components/PhotoCropper/PhotoCropper'
 import type { UnitDraft } from '@shared/types/store/unit-draft'
+import type { CropArea } from '@shared/types/ui/crop-area'
 
 type ResponsiveBannerAssetProps = {
   hasAsset: boolean

@@ -11,12 +11,12 @@ import { Input } from '@nino/ds/components/Input'
 import { Text } from '@nino/ds/components/Text'
 import { DEFAULT_CATALOG_DRAFT } from '@pages/Units/constants/catalog.constants'
 import { DEFAULT_HOME_DRAFT } from '@pages/Units/constants/home.constants'
-import type { BrandColors } from '@pages/Units/types/BrandColors.type'
 import type {
   BannerCrops,
   BannerVariantFiles,
   BannerVariants,
 } from '@pages/Units/types/BannerCrop.type'
+import type { BrandColors } from '@pages/Units/types/BrandColors.type'
 import type { CatalogDraft } from '@pages/Units/types/CatalogDraft.type'
 import type { HomeDraft } from '@pages/Units/types/HomeDraft.type'
 import type { PreviewDevice } from '@pages/Units/types/PreviewDevice.type'

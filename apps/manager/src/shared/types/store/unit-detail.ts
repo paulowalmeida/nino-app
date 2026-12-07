@@ -23,5 +23,6 @@ export type UnitDetail = {
   state: string
   deliveryCities: DeliveryCity[]
   isMain: boolean
+  requiresCustomName?: boolean
 }
 import type { DeliveryCity } from './delivery-city'

@@ -140,4 +140,29 @@ describe(RadioGroup.name, () => {
       'vertical'
     )
   })
+
+  it('shows custom media and an inline action in the list variant', async () => {
+    const onAction = vi.fn()
+    render(
+      <RadioGroup
+        variant="list"
+        options={[
+          {
+            value: 'card',
+            label: 'Crédito •••• 1354',
+            media: <span>logo</span>,
+            action: (
+              <button type="button" onClick={onAction}>
+                Trocar
+              </button>
+            ),
+          },
+        ]}
+      />
+    )
+
+    expect(screen.getByText('logo')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Trocar' }))
+    expect(onAction).toHaveBeenCalled()
+  })
 })

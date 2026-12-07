@@ -39,12 +39,16 @@ vi.mock(
   () => ({ useOrderPixCharge: () => ({ awaitingPix: true }) })
 )
 vi.mock(
-  '@pages/order-payment/hooks/useCardPaymentForm/useCardPaymentForm',
-  () => ({ useCardPaymentForm: () => ({ isNewCard: false }) })
+  '@pages/order-payment/hooks/useCardCheckoutCharge/useCardCheckoutCharge',
+  () => ({
+    useCardCheckoutCharge: () => ({
+      isValidatingCard: false,
+      cardDeclineMessage: undefined,
+      isPayingWithCard: false,
+      payWithCard: vi.fn(),
+    }),
+  })
 )
-vi.mock('@shared/hooks/useMySavedCards/useMySavedCards', () => ({
-  useMySavedCards: () => ({ data: undefined }),
-}))
 vi.mock('@shared/hooks/useStore/useStore', () => ({
   useStore: () => ({ store: { id: 'unit-1' } }),
 }))

@@ -125,10 +125,16 @@
   @apply inline-block text-fg-faint;
 }
 
-.more {
-  @apply inline-flex w-auto shrink-0 justify-start px-0 text-[0.8125rem];
+.unitPicker {
+  @apply inline-flex h-auto max-w-full min-w-0 gap-1 px-0 text-[0.8125rem];
   @apply font-semibold text-fg-faint underline underline-offset-4;
   @apply hover:text-fg-default;
-  height: auto;
-  flex: 0 0 auto;
+}
+
+.unitPicker span {
+  @apply truncate;
+}
+
+.unitMenuPanel {
+  @apply min-w-72;
 }

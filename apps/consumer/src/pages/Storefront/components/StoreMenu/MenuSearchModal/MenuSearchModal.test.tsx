@@ -40,22 +40,24 @@ const mockFacade = (overrides = {}) =>
 describe('MenuSearchModal', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('suggests categories before anything is typed', () => {
+  it('suggests categories before anything is typed', async () => {
     mockFacade()
     render(<MenuSearchModal />)
-    fireEvent.click(screen.getByRole('button', { name: 'Lanches' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Lanches' }))
     expect(setSearch).toHaveBeenCalledWith('Lanches')
   })
 
-  it('offers to clear when nothing matches', () => {
+  it('offers to clear when nothing matches', async () => {
     mockFacade({ search: 'xyz', hasSearchQuery: true })
     render(<MenuSearchModal />)
-    expect(screen.getByText('Nenhum item encontrado')).toBeInTheDocument()
+    expect(
+      await screen.findByText('Nenhum item encontrado')
+    ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Limpar busca' }))
     expect(setSearch).toHaveBeenCalledWith('')
   })
 
-  it('opens the first result on Enter and closes the search', () => {
+  it('opens the first result on Enter and closes the search', async () => {
     mockFacade({
       search: 'pao',
       hasSearchQuery: true,
@@ -64,7 +66,7 @@ describe('MenuSearchModal', () => {
       ],
     })
     render(<MenuSearchModal />)
-    fireEvent.keyDown(screen.getByRole('searchbox'), { key: 'Enter' })
+    fireEvent.keyDown(await screen.findByRole('searchbox'), { key: 'Enter' })
     expect(setSearchOpen).toHaveBeenCalledWith(false)
     expect(openProduct).toHaveBeenCalledWith(menuSearchModalMock.item)
   })

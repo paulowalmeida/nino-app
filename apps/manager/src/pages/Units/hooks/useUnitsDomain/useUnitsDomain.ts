@@ -34,8 +34,21 @@ export const useUnitsDomain = () => {
     },
     mutationFn: (data: UnitDraft) =>
       UnitService.saveUnit(unitId as string, data),
-    onSuccess: (saved) =>
-      queryClient.setQueryData(detailKey(unitId ?? ''), saved),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(detailKey(unitId ?? ''), saved)
+      // A lista de unidades e o seletor do topo vêm da sessão, não desta
+      // query de detalhe. Atualiza o espelho local na mesma confirmação.
+      useSessionStore.setState(({ memberships }) => ({
+        memberships: memberships.map((membership) =>
+          membership.unitId === saved.id
+            ? {
+                ...membership,
+                unitName: saved.customName?.trim() || membership.unitName,
+              }
+            : membership,
+        ),
+      }))
+    },
   })
   const setMain = useMutation({
     meta: {

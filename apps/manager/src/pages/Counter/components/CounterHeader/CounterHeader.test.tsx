@@ -1,31 +1,23 @@
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { useCounterFacade } from '@pages/Counter/facades/useCounterFacade/useCounterFacade'
+
 import { CounterHeader } from './CounterHeader'
 import { counterHeaderMock } from './CounterHeader.mock'
 
-const menuState = vi.hoisted(() => ({
-  sections: [],
-  isPending: false,
-  isError: false,
-  isSuccess: true,
-}))
+vi.mock('@pages/Counter/facades/useCounterFacade/useCounterFacade')
 
-vi.mock('@shared/hooks/product/useMenu/useMenu', () => ({
-  useMenu: () => menuState,
-}))
-
-vi.mock('@shared/hooks/session/useCurrentUnit/useCurrentUnit', () => ({
-  useCurrentUnit: () => ({ unitId: 'unit-1' }),
-}))
+const mockMenu = (isMenuSuccess: boolean) =>
+  vi.mocked(useCounterFacade).mockReturnValue({
+    sections: [],
+    isMenuPending: false,
+    isMenuError: false,
+    isMenuSuccess,
+  } as unknown as ReturnType<typeof useCounterFacade>)
 
 describe('CounterHeader', () => {
-  beforeEach(() => {
-    menuState.sections = []
-    menuState.isPending = false
-    menuState.isError = false
-    menuState.isSuccess = true
-  })
+  beforeEach(() => mockMenu(true))
 
   it('renders the counter heading and description', () => {
     render(<CounterHeader />)
@@ -36,7 +28,7 @@ describe('CounterHeader', () => {
   })
 
   it('keeps the header skeleton until the menu query settles', () => {
-    menuState.isSuccess = false
+    mockMenu(false)
 
     const { container } = render(<CounterHeader />)
 

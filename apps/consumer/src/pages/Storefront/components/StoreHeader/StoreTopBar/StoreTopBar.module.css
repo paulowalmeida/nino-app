@@ -74,6 +74,22 @@
   @apply text-fg-strong lg:text-2xl lg:tracking-tight;
 }
 
+.unitPicker {
+  @apply flex h-9 min-w-0 flex-1 items-center gap-1 rounded-full px-2;
+  @apply text-fg-muted hover:bg-surface-2 min-[426px]:px-2.5;
+  @apply max-lg:absolute max-lg:left-1/2 max-lg:top-1/2 max-lg:max-w-[calc(100vw-10rem)];
+  @apply max-lg:order-1 max-lg:w-auto max-lg:flex-none max-lg:-translate-x-1/2 max-lg:-translate-y-1/2;
+  @apply lg:w-72 lg:max-w-none lg:flex-none xl:w-80;
+}
+
+.unitPickerLabel {
+  @apply truncate text-sm font-semibold;
+}
+
+.unitMenuPanel {
+  @apply min-w-72;
+}
+
 /* WHY: até 425px a barra é marca + status + info (o nome da loja já está na
  * identidade logo acima); de 426px até 1023px o nome volta. Em 1024px o
  * "Aberto agora" disputava espaço com a busca — a base do campo já encolhe
@@ -83,10 +99,15 @@
  * entre a marca e o (!).
  */
 .storeMeta {
-  @apply absolute left-1/2 flex -translate-x-1/2 items-center gap-3;
+  @apply static flex shrink-0 translate-x-0 items-center gap-3;
   @apply text-[0.8125rem] text-fg-subtle;
-  @apply min-[426px]:static min-[426px]:shrink-0 min-[426px]:translate-x-0;
+  @apply max-lg:order-2 max-lg:ml-auto;
   @apply lg:hidden xl:mr-2 xl:flex;
+}
+
+.storeInfoEntry {
+  @apply !hidden min-[768px]:!flex;
+  @apply max-lg:order-1;
 }
 
 .metaStatus {

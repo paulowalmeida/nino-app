@@ -20,7 +20,7 @@ const renderDrawer = () =>
   )
 
 describe('AccountDrawer', () => {
-  it('lists the same account destinations as the desktop menu, in order', () => {
+  it('lists the same account destinations as the desktop menu, in order', async () => {
     vi.mocked(useConsumerSession).mockReturnValue({
       consumer: accountDrawerMock.consumer,
     } as never)
@@ -30,7 +30,7 @@ describe('AccountDrawer', () => {
     renderDrawer()
 
     const labels = within(
-      screen.getByRole('navigation', { name: 'Seções da conta' })
+      await screen.findByRole('navigation', { name: 'Seções da conta' })
     )
       .getAllByRole('button')
       .map((button) => button.textContent)
@@ -38,7 +38,7 @@ describe('AccountDrawer', () => {
     expect(labels).toEqual([
       'Pedidos',
       'Endereços',
-      'Pagamentoem breve',
+      'Cartões',
       'Meus dados',
       'Notas fiscaisem breve',
     ])

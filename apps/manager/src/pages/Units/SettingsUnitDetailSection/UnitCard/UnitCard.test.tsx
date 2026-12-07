@@ -112,23 +112,11 @@ describe('UnitCard', () => {
     renderCard(unitCardDetailMock)
 
     expect(screen.getByDisplayValue('Loja principal')).toBeInTheDocument()
-    expect(screen.getByDisplayValue('loja-principal')).toBeInTheDocument()
-    expect(
-      screen.getByText('loja-principal.localhost:3002')
-    ).toBeInTheDocument()
-    expect(screen.queryByText('http://')).not.toBeInTheDocument()
-  })
-
-  it('shows the store slug as read-only', () => {
-    renderCard(unitCardDetailMock)
-
-    const storeSlug = screen.getByDisplayValue('loja-principal')
-    expect(storeSlug).toHaveAttribute('readonly')
-    expect(storeSlug).not.toBeDisabled()
+    expect(screen.queryByText('Link da loja')).not.toBeInTheDocument()
   })
 
   it('saves the renamed unit', async () => {
-    renderCard(unitCardDetailMock)
+    renderCard({ ...unitCardDetailMock, requiresCustomName: true })
 
     const name = screen.getByDisplayValue('Loja principal')
     await userEvent.clear(name)
@@ -138,6 +126,12 @@ describe('UnitCard', () => {
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({ customName: 'Centro' })
     )
+  })
+
+  it('keeps the unit name read-only when its address already identifies it', () => {
+    renderCard({ ...unitCardDetailMock, requiresCustomName: false })
+
+    expect(screen.getByDisplayValue('Loja principal')).toBeDisabled()
   })
 
   it('keeps the save closed while nothing changed', () => {

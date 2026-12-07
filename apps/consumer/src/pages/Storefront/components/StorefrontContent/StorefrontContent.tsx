@@ -64,8 +64,8 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
   const blocks = useStoreHome()
   useStorefrontPanelFromUrl()
   const tint = storeThemePrimaryColor(home.store)
-  const bannerUrl = blocks.showBanner ? storeThemeBannerUrl(home.store) : null
   const logoUrl = storeThemeLogoUrl(home.store)
+  const bannerUrl = blocks.showBanner ? storeThemeBannerUrl(home.store) : null
   const isBannerPending = useImagePreload(bannerUrl)
   const isLogoPending = useImagePreload(logoUrl)
   const menuImageUrls = home.sections.flatMap((section) =>
@@ -123,10 +123,7 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
         home.visibleSections.length > 0 && (
           <>
             <Box ref={setCategorySentinel} aria-hidden="true" />
-            <CategoryBar
-              className={motion.deal}
-              style={riseDelay(140)}
-            >
+            <CategoryBar className={motion.deal} style={riseDelay(140)}>
               <CategoryNav compact={isCategoryDocked} />
             </CategoryBar>
           </>
@@ -202,6 +199,7 @@ export const StorefrontContent = ({ pathSlug }: StorefrontContentProps) => {
             ? () => home.togglePanel('coupons')
             : undefined
         }
+        onOpenStoreInfo={() => home.setInfoOpen(true)}
       />
 
       {blocks.showStoreInfo && <StoreInfo />}

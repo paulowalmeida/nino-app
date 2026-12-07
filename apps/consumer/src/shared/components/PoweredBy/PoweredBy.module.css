@@ -2,6 +2,7 @@
 
 .footer {
   @apply mt-6 border-t border-border py-6 text-center;
+  @apply max-[768px]:mt-0 max-[768px]:py-4;
 }
 
 .compact {

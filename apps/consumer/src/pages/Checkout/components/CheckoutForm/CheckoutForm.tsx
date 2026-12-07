@@ -22,6 +22,7 @@ import { CheckoutReceipt } from './CheckoutReceipt/CheckoutReceipt'
 import { DeliveryAddressFields } from './DeliveryAddressFields/DeliveryAddressFields'
 import { GuestContactFields } from './GuestContactFields/GuestContactFields'
 import { PaymentMethodFields } from './PaymentMethodFields/PaymentMethodFields'
+import { ReviewChosenCard } from './ReviewChosenCard/ReviewChosenCard'
 
 import motion from '@styles/motion.module.css'
 
@@ -248,6 +249,10 @@ export const CheckoutForm = ({
                           <Text weight="semibold">
                             {PAYMENT_METHOD_LABEL[values.paymentMethod]}
                           </Text>
+                          {values.paymentMethod === 'CREDIT_CARD_ONLINE' &&
+                            facade.store && (
+                              <ReviewChosenCard unitId={facade.store.id} />
+                            )}
                         </dd>
                       </Box>
                     </dl>

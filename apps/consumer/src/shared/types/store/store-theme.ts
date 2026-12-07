@@ -56,6 +56,7 @@ export type StoreTheme = {
     }
     home?: {
       showBanner: boolean
+      showLogo: boolean
       showSearch: boolean
       showCategoryBar: boolean
       showStoreInfo: boolean

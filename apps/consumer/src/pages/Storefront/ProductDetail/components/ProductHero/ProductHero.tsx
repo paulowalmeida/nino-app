@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router'
 
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
-import { Carousel } from '@nino/ds/components/Carousel'
 import { Icon } from '@nino/ds/components/Icon'
 import { Image } from '@nino/ds/components/Image'
 import { Skeleton } from '@nino/ds/components/Skeleton'
@@ -25,30 +24,27 @@ export const ProductHero = () => {
   const fallback = <Skeleton className={styles.fallback} />
 
   const images = product?.images ?? []
+  const image = images.find((candidate) => candidate.isPrimary) ?? images[0]
+  const imageUrl = resolveApiAssetUrl(image?.url)
   const fallbackUrl = resolveApiAssetUrl(product?.fallbackUrl)
 
   return (
     <Box className={styles.hero}>
-      {images.length > 0 ? (
-        <Carousel
-          slides={images.map((image) => (
-            <button
-              key={image.id}
-              type="button"
-              className={styles.zoom}
-              aria-label="Ampliar imagem"
-              onClick={() => setZoomedUrl(image.url)}
-            >
-              <Image
-                src={image.url}
-                alt=""
-                className={styles.photo}
-                wrapperClassName={styles.photoWrap}
-                placeholder={fallback}
-              />
-            </button>
-          ))}
-        />
+      {imageUrl ? (
+        <button
+          type="button"
+          className={styles.zoom}
+          aria-label="Ampliar imagem"
+          onClick={() => setZoomedUrl(imageUrl)}
+        >
+          <Image
+            src={imageUrl}
+            alt=""
+            className={styles.photo}
+            wrapperClassName={styles.photoWrap}
+            placeholder={fallback}
+          />
+        </button>
       ) : fallbackUrl ? (
         <button
           type="button"

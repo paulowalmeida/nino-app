@@ -12,21 +12,31 @@ export const UnitAddressSearchService = {
     sessionToken: string,
     city?: string
   ): Promise<AddressPrediction[]> =>
-    api.getAll<AddressPrediction[]>('addresses/unit/search', {
-      ...(unitId ? { unitId } : {}),
-      street,
-      state,
-      sessionToken,
-      ...(city ? { city } : {}),
-    }),
+    api.getAll<AddressPrediction[]>(
+      unitId ? 'addresses/unit/search' : 'addresses/register/search',
+      unitId
+        ? {
+            unitId,
+            street,
+            state,
+            sessionToken,
+            ...(city ? { city } : {}),
+          }
+        : { street, sessionToken }
+    ),
 
   details: (
     unitId: string | null,
     placeId: string,
     sessionToken: string
   ): Promise<AddressSearchResult> =>
-    api.getAll<AddressSearchResult>(`addresses/unit/${placeId}/details`, {
-      ...(unitId ? { unitId } : {}),
-      sessionToken,
-    }),
+    api.getAll<AddressSearchResult>(
+      unitId
+        ? `addresses/unit/${placeId}/details`
+        : `addresses/register/${placeId}/details`,
+      {
+        ...(unitId ? { unitId } : {}),
+        sessionToken,
+      }
+    ),
 }

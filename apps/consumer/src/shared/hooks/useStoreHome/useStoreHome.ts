@@ -5,6 +5,7 @@ import { resolveSlug } from '@utils/resolve-slug'
 
 type StoreHome = {
   showBanner: boolean
+  showLogo: boolean
   showSearch: boolean
   showCategoryBar: boolean
   showStoreInfo: boolean
@@ -12,6 +13,7 @@ type StoreHome = {
 
 const NINO_DEFAULT: StoreHome = {
   showBanner: true,
+  showLogo: true,
   showSearch: true,
   showCategoryBar: true,
   showStoreInfo: true,

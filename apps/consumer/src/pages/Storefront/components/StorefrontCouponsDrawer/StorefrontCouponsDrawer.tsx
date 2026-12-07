@@ -1,6 +1,7 @@
 import { useStorefrontFacade } from '@pages/Storefront/facades/useStorefrontFacade/useStorefrontFacade'
 
 import { CouponsDrawer } from '@shared/components/CouponsDrawer/CouponsDrawer'
+import { useBornClosed } from '@shared/hooks/useBornClosed/useBornClosed'
 
 /* WHY: a vitrine só mostra a oferta; quem aplica o cupom é o checkout.
  * Tocar num cartão da faixa abre o painel na aba onde ele está. */
@@ -13,6 +14,7 @@ export const StorefrontCouponsDrawer = () => {
     isCouponsOpen,
     setCouponsOpen,
   } = useStorefrontFacade()
+  const isOpen = useBornClosed(isCouponsOpen || !!focusedPromotionId)
 
   const close = () => {
     setFocusedPromotionId(null)
@@ -21,7 +23,7 @@ export const StorefrontCouponsDrawer = () => {
 
   return (
     <CouponsDrawer
-      open={isCouponsOpen || !!focusedPromotionId}
+      open={isOpen}
       onOpenChange={(open) => {
         if (!open) close()
       }}

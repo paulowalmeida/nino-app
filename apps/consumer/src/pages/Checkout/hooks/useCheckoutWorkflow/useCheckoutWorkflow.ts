@@ -21,6 +21,8 @@ import { usePlaceOrder } from '@pages/checkout/hooks/usePlaceOrder/usePlaceOrder
 import { writeLastOrder } from '@utils/last-order'
 import { ApiError } from '@nino/lib/utils/api-error'
 import { formatPhone } from '@utils/phone'
+import { isMissingOnlineCard } from '@pages/checkout/utils/missing-online-card/missing-online-card'
+import { useCardChoiceStore } from '@shared/states/card-choice/card-choice.state'
 
 type UseCheckoutWorkflowParams = {
   store: Store | undefined
@@ -200,6 +202,11 @@ export const useCheckoutWorkflow = ({
 
   const onSubmit = (values: CheckoutFormValues) => {
     if (!store || isBelowMinimum) return
+    const { cardChoice } = useCardChoiceStore.getState()
+    if (isMissingOnlineCard(values.paymentMethod, store.id, cardChoice)) {
+      form.setError('paymentMethod', { message: 'Escolha o cartão' })
+      return
+    }
 
     createOrder(
       {

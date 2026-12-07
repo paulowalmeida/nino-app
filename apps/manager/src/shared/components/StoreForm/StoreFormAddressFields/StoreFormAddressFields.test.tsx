@@ -41,16 +41,16 @@ describe(StoreFormAddressFields.name, () => {
     })
   })
 
-  it('asks city and UF first, with no CEP lookup', () => {
+  it('asks only street and number before searching', () => {
     const { result } = renderHook(() => useForm<FirstStoreFormValues>())
     renderFields(result.current)
 
-    expect(screen.getByPlaceholderText('Belém')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('PA')).toBeInTheDocument()
-    expect(screen.queryByText('CEP não encontrado')).toBeNull()
+    expect(screen.getByPlaceholderText('Rua das Flores')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('123')).toBeInTheDocument()
+    expect(screen.queryByPlaceholderText('Belém')).toBeNull()
   })
 
-  it('fills the form with the place picked on Google', async () => {
+  it('fills the form only after the place is confirmed', async () => {
     const { result } = renderHook(() =>
       useForm<FirstStoreFormValues>({ defaultValues: typedStoreAddressMock })
     )
@@ -58,6 +58,14 @@ describe(StoreFormAddressFields.name, () => {
 
     fireEvent.blur(screen.getByPlaceholderText('123'))
     fireEvent.click(screen.getByText(storeAddressSuggestionMock.mainText))
+
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Confirmar endereço' })
+      ).toBeInTheDocument()
+    )
+    expect(result.current.getValues('zipCode')).toBeUndefined()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar endereço' }))
 
     await waitFor(() =>
       expect(result.current.getValues('zipCode')).toBe(

@@ -5,7 +5,8 @@
 export const queryKeys = {
   store: {
     all: ['store'] as const,
-    bySlug: (slug: string) => [...queryKeys.store.all, slug] as const,
+    bySlug: (slug: string, unitSlug?: string) =>
+      [...queryKeys.store.all, slug, unitSlug ?? 'matriz'] as const,
   },
   menu: {
     all: ['menu'] as const,

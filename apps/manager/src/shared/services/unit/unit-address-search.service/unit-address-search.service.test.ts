@@ -54,15 +54,13 @@ describe('UnitAddressSearchService without a store yet', () => {
     )
     await UnitAddressSearchService.details(null, 'place-1', 'session-1')
 
-    expect(api.getAll).toHaveBeenNthCalledWith(1, 'addresses/unit/search', {
+    expect(api.getAll).toHaveBeenNthCalledWith(1, 'addresses/register/search', {
       street: 'Rua das Flores',
-      state: 'PA',
       sessionToken: 'session-1',
-      city: 'Belém',
     })
     expect(api.getAll).toHaveBeenNthCalledWith(
       2,
-      'addresses/unit/place-1/details',
+      'addresses/register/place-1/details',
       { sessionToken: 'session-1' }
     )
   })

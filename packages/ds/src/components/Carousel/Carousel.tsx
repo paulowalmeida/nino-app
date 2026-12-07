@@ -49,31 +49,35 @@ export function Carousel({
         ))}
       </ArkCarousel.ItemGroup>
 
-      <ArkCarousel.Control>
-        <ArkCarousel.PrevTrigger
-          className={mergeClasses(styles.arrowButton, styles.arrowLeft)}
-          aria-label="Slide anterior"
-        >
-          <Icon name="chevron-left" />
-        </ArkCarousel.PrevTrigger>
-        <ArkCarousel.NextTrigger
-          className={mergeClasses(styles.arrowButton, styles.arrowRight)}
-          aria-label="Próximo slide"
-        >
-          <Icon name="chevron-right" />
-        </ArkCarousel.NextTrigger>
-      </ArkCarousel.Control>
+      {slides.length > 1 && (
+        <>
+          <ArkCarousel.Control>
+            <ArkCarousel.PrevTrigger
+              className={mergeClasses(styles.arrowButton, styles.arrowLeft)}
+              aria-label="Slide anterior"
+            >
+              <Icon name="chevron-left" />
+            </ArkCarousel.PrevTrigger>
+            <ArkCarousel.NextTrigger
+              className={mergeClasses(styles.arrowButton, styles.arrowRight)}
+              aria-label="Próximo slide"
+            >
+              <Icon name="chevron-right" />
+            </ArkCarousel.NextTrigger>
+          </ArkCarousel.Control>
 
-      <ArkCarousel.IndicatorGroup className={styles.dotRow}>
-        {slides.map((_, index) => (
-          <ArkCarousel.Indicator
-            key={index}
-            index={index}
-            className={styles.dot}
-            aria-label={`Ir para o slide ${index + 1}`}
-          />
-        ))}
-      </ArkCarousel.IndicatorGroup>
+          <ArkCarousel.IndicatorGroup className={styles.dotRow}>
+            {slides.map((_, index) => (
+              <ArkCarousel.Indicator
+                key={index}
+                index={index}
+                className={styles.dot}
+                aria-label={`Ir para o slide ${index + 1}`}
+              />
+            ))}
+          </ArkCarousel.IndicatorGroup>
+        </>
+      )}
     </ArkCarousel.Root>
   )
 }

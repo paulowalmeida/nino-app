@@ -19,9 +19,11 @@ import { maskZipCode } from '@nino/ds/masks'
 import { AddressSuggestionList } from '@shared/components/AddressSuggestionList/AddressSuggestionList'
 import { useUnitAddressSearch } from '@shared/hooks/unit/useUnitAddressSearch/useUnitAddressSearch'
 import type { FirstStoreFormValues } from '@shared/types/store/first-store-form-values'
+import type { AddressSearchResult } from '@nino/lib/types/address/address-lookup'
 import { riseDelay } from '@shared/utils/rise-delay/rise-delay'
 
 import motion from '@styles/rise.module.css'
+import { AddressConfirmMap } from './AddressConfirmMap'
 import styles from './StoreFormAddressFields.module.css'
 
 type StoreFormAddressFieldsProps = {
@@ -40,21 +42,22 @@ export const StoreFormAddressFields = ({
   const [isLookupRequested, setIsLookupRequested] = useState(false)
   const [selectionError, setSelectionError] = useState<string | null>(null)
   const [searchedAddress, setSearchedAddress] = useState('')
+  const [selectedAddress, setSelectedAddress] =
+    useState<AddressSearchResult | null>(null)
+  const [isAddressConfirmed, setIsAddressConfirmed] = useState(false)
   const street = useWatch({ control, name: 'street' }) ?? ''
   const number = useWatch({ control, name: 'number' }) ?? ''
-  const city = useWatch({ control, name: 'city' }) ?? ''
-  const state = useWatch({ control, name: 'state' }) ?? ''
   const addressSearch = useUnitAddressSearch(
     null,
     street,
     number,
-    state,
-    city,
+    '',
+    '',
     isLookupRequested
   )
 
   const startAddressLookup = () => {
-    if (!street.trim() || !number.trim() || !city.trim() || !state.trim()) {
+    if (!street.trim() || !number.trim()) {
       return
     }
     const typedAddress = `${street.trim()}, ${number.trim()}`
@@ -69,20 +72,38 @@ export const StoreFormAddressFields = ({
     setIsLookupRequested(false)
     try {
       const address = await addressSearch.resolveSelectedAddress(placeId)
-      const options = { shouldDirty: true, shouldValidate: true }
-      setValue('zipCode', address.zipCode, options)
-      setValue('street', address.street, options)
-      setValue('number', address.number || number, options)
-      setValue('neighborhood', address.neighborhood, options)
-      setValue('city', address.city, options)
-      setValue('state', address.state, options)
-      setSearchedAddress(`${address.street}, ${address.number || number}`)
+      setSelectedAddress(address)
     } catch {
       setSelectionError(
         'Não foi possível preencher esse endereço. Escolha outra sugestão.'
       )
     }
   }
+
+  const confirmAddress = () => {
+    if (!selectedAddress) return
+    const options = { shouldDirty: true, shouldValidate: true }
+    setValue('zipCode', selectedAddress.zipCode, options)
+    setValue('street', selectedAddress.street, options)
+    setValue('number', selectedAddress.number || number, options)
+    setValue('neighborhood', selectedAddress.neighborhood, options)
+    setValue('city', selectedAddress.city, options)
+    setValue('state', selectedAddress.state, options)
+    setSearchedAddress(
+      `${selectedAddress.street}, ${selectedAddress.number || number}`
+    )
+    setSelectedAddress(null)
+    setIsAddressConfirmed(true)
+  }
+
+  const clearAddressConfirmation = () => {
+    setSelectedAddress(null)
+    setIsAddressConfirmed(false)
+    setIsLookupRequested(false)
+  }
+
+  const streetField = register('street', { required: 'Informe o logradouro' })
+  const numberField = register('number', { required: 'Informe o número' })
 
   const isConfirmingAddress =
     isLookupRequested || addressSearch.isResolvingSelectedAddress
@@ -99,30 +120,8 @@ export const StoreFormAddressFields = ({
       </Text>
 
       <Box
-        className={`${motion.rise} ${styles.rowCity}`}
-        style={riseDelay(300)}
-      >
-        <FormField label="Cidade" error={errors.city?.message}>
-          <Input
-            placeholder="Belém"
-            autoComplete="address-level2"
-            {...register('city', { required: 'Informe a cidade' })}
-          />
-        </FormField>
-
-        <FormField label="UF" error={errors.state?.message}>
-          <Input
-            placeholder="PA"
-            maxLength={2}
-            autoComplete="address-level1"
-            {...register('state', { required: 'Informe o estado' })}
-          />
-        </FormField>
-      </Box>
-
-      <Box
         className={`${motion.rise} ${styles.rowLocator}`}
-        style={riseDelay(340)}
+        style={riseDelay(300)}
       >
         <FormField
           label="Logradouro"
@@ -132,10 +131,12 @@ export const StoreFormAddressFields = ({
           <Input
             placeholder="Rua das Flores"
             autoComplete="address-line1"
-            {...register('street', {
-              required: 'Informe o logradouro',
-              onBlur: startAddressLookup,
-            })}
+            {...streetField}
+            onChange={(event) => {
+              streetField.onChange(event)
+              clearAddressConfirmation()
+            }}
+            onBlur={startAddressLookup}
           />
         </FormField>
 
@@ -147,10 +148,12 @@ export const StoreFormAddressFields = ({
           <Input
             placeholder="123"
             autoComplete="off"
-            {...register('number', {
-              required: 'Informe o número',
-              onBlur: startAddressLookup,
-            })}
+            {...numberField}
+            onChange={(event) => {
+              numberField.onChange(event)
+              clearAddressConfirmation()
+            }}
+            onBlur={startAddressLookup}
           />
         </FormField>
       </Box>
@@ -161,7 +164,18 @@ export const StoreFormAddressFields = ({
         </Text>
       )}
 
-      {isConfirmingAddress && (
+      {selectedAddress && (
+        <AddressConfirmMap
+          address={selectedAddress}
+          onConfirm={confirmAddress}
+          onPickAnother={() => {
+            setSelectedAddress(null)
+            setIsLookupRequested(true)
+          }}
+        />
+      )}
+
+      {isConfirmingAddress && !selectedAddress && (
         <Box direction="column" gap={2}>
           <Button
             type="button"
@@ -185,36 +199,62 @@ export const StoreFormAddressFields = ({
         </Box>
       )}
 
-      <Box
-        className={`${motion.rise} ${styles.rowPlace}`}
-        style={riseDelay(380)}
-      >
-        <FormField label="Complemento (opcional)">
-          <Input
-            placeholder="Loja 2"
-            autoComplete="address-line2"
-            {...register('complement')}
-          />
-        </FormField>
+      {isAddressConfirmed && (
+        <>
+          <Box
+            className={`${motion.rise} ${styles.rowCity}`}
+            style={riseDelay(340)}
+          >
+            <FormField label="Cidade" error={errors.city?.message}>
+              <Input
+                placeholder="Belém"
+                autoComplete="address-level2"
+                {...register('city', { required: 'Informe a cidade' })}
+              />
+            </FormField>
 
-        <FormField label="Bairro" error={errors.neighborhood?.message}>
-          <Input
-            placeholder="Centro"
-            autoComplete="address-level3"
-            {...register('neighborhood', { required: 'Informe o bairro' })}
-          />
-        </FormField>
+            <FormField label="UF" error={errors.state?.message}>
+              <Input
+                placeholder="PA"
+                maxLength={2}
+                autoComplete="address-level1"
+                {...register('state', { required: 'Informe o estado' })}
+              />
+            </FormField>
+          </Box>
 
-        <FormField label="CEP" error={errors.zipCode?.message}>
-          <MaskedInput
-            mask={maskZipCode}
-            placeholder="00000-000"
-            autoComplete="postal-code"
-            error={!!errors.zipCode}
-            {...register('zipCode', { required: 'Informe o CEP' })}
-          />
-        </FormField>
-      </Box>
+          <Box
+            className={`${motion.rise} ${styles.rowPlace}`}
+            style={riseDelay(380)}
+          >
+            <FormField label="Complemento (opcional)">
+              <Input
+                placeholder="Loja 2"
+                autoComplete="address-line2"
+                {...register('complement')}
+              />
+            </FormField>
+
+            <FormField label="Bairro" error={errors.neighborhood?.message}>
+              <Input
+                placeholder="Centro"
+                autoComplete="address-level3"
+                {...register('neighborhood', { required: 'Informe o bairro' })}
+              />
+            </FormField>
+
+            <FormField label="CEP" error={errors.zipCode?.message}>
+              <MaskedInput
+                mask={maskZipCode}
+                placeholder="00000-000"
+                autoComplete="postal-code"
+                error={!!errors.zipCode}
+                {...register('zipCode', { required: 'Informe o CEP' })}
+              />
+            </FormField>
+          </Box>
+        </>
+      )}
     </Box>
   )
 }

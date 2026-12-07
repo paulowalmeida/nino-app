@@ -1,12 +1,10 @@
 import { useParams } from 'react-router'
 
 import { useGuestOrderStatus } from '@hooks/useGuestOrderStatus/useGuestOrderStatus'
-import { useCardPaymentForm } from '@pages/order-payment/hooks/useCardPaymentForm/useCardPaymentForm'
 import { useOrderPixCharge } from '@pages/order-payment/hooks/useOrderPixCharge/useOrderPixCharge'
 import { usePaymentCountdown } from '@pages/order-payment/hooks/usePaymentCountdown/usePaymentCountdown'
 import { usePaymentOrderToken } from '@pages/order-payment/hooks/usePaymentOrderToken/usePaymentOrderToken'
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
-import { useMySavedCards } from '@shared/hooks/useMySavedCards/useMySavedCards'
 import { useStore } from '@shared/hooks/useStore/useStore'
 import { isAwaitingOnlinePayment } from '@utils/awaiting-online-payment/awaiting-online-payment'
 import { orderPath } from '@utils/order-path/order-path'
@@ -26,9 +24,7 @@ export const useOrderPaymentFacade = () => {
     token,
     !!consumer
   )
-  const savedCards = useMySavedCards(store?.id, !!consumer)
   const pixPayment = useOrderPixCharge(orderId, token, order)
-  const cardPayment = useCardPaymentForm(orderId, token, order, savedCards.data)
   const countdown = usePaymentCountdown(order?.createdAt)
   const isResolving = isSessionPending || (canAsk && isOrderPending)
 
@@ -40,9 +36,10 @@ export const useOrderPaymentFacade = () => {
     paymentMethod: order?.details?.paymentMethod,
     leaveForTracking: !isResolving && !isAwaitingOnlinePayment(order),
     paid: order?.details?.paymentStatus === 'PAID',
-    savedCards: savedCards.data ?? [],
+    orderId,
+    token,
+    unitId: store?.id,
     countdown,
     ...pixPayment,
-    ...cardPayment,
   }
 }

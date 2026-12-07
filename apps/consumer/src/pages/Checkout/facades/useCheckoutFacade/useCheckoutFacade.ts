@@ -10,6 +10,7 @@ import { useCheckoutResume } from '@pages/checkout/hooks/useCheckoutResume/useCh
 import { useCheckoutStore } from '@pages/checkout/states/checkout/checkout.state'
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { useMyAddresses } from '@shared/hooks/useMyAddresses/useMyAddresses'
+import { useSaveCardAfterSignIn } from '@shared/hooks/useSaveCardAfterSignIn/useSaveCardAfterSignIn'
 import { isOpen } from '@utils/store-info'
 import { resolveSlug } from '@utils/resolve-slug'
 
@@ -30,6 +31,7 @@ export const useCheckoutFacadeValue = (pathSlug?: string | null) => {
   const offers = usePromotionOffers(storeQuery.store?.id)
   const couponState = useCheckoutCoupon(storeQuery.store?.id)
   const { cartLines } = cart
+  useSaveCardAfterSignIn()
 
   const checkout = useCheckoutWorkflow({
     store: storeQuery.store,

@@ -31,6 +31,18 @@
   @apply h-auto self-start gap-2 px-0 font-semibold text-fg-default;
 }
 
+.addressConfirmation {
+  @apply rounded-xl border border-border bg-surface-1 p-4;
+}
+
+.mapFrame {
+  @apply h-64 overflow-hidden rounded-lg;
+}
+
+.map {
+  @apply h-full w-full;
+}
+
 .rowPlace {
   @apply grid gap-4;
   grid-template-columns: 1fr;

@@ -20,7 +20,9 @@ const resume = vi.fn()
 const end = vi.fn()
 const changeSort = vi.fn()
 
-const renderTable = (promotions = [usedActiveCampaignMock, unusedPausedCampaignMock]) =>
+const renderTable = (
+  promotions = [usedActiveCampaignMock, unusedPausedCampaignMock]
+) =>
   render(
     <MemoryRouter initialEntries={['/promocoes']}>
       <Routes>
@@ -63,7 +65,9 @@ describe(CampaignTable.name, () => {
   it('reads each campaign as a sentence with its conditions and usage', () => {
     renderTable()
 
-    const row = screen.getByText('Ganhe um brinde acima de R$ 60,00').closest('tr')!
+    const row = screen
+      .getByText('Ganhe um brinde acima de R$ 60,00')
+      .closest('tr')!
     expect(
       within(row).getByText('ter, 18h–23h · código FRETE · fora do cardápio')
     ).toBeInTheDocument()
@@ -89,18 +93,24 @@ describe(CampaignTable.name, () => {
 
     await openActions('Ganhe um brinde acima de R$ 60,00')
 
-    expect(screen.queryByRole('menuitem', { name: 'Editar' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('menuitem', { name: 'Editar' })
+    ).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('menuitem', { name: 'Pausar' }))
     expect(pause).toHaveBeenCalledWith(usedActiveCampaignMock.id)
   })
 
-  it('resumes a paused campaign', async () => {
+  it('only duplicates a paused campaign, straight from the row', async () => {
     renderTable()
 
-    await openActions('Ganhe um brinde acima de R$ 80,00')
-    await userEvent.click(screen.getByRole('menuitem', { name: 'Retomar' }))
+    await userEvent.click(
+      screen.getByRole('button', {
+        name: 'Duplicar Ganhe um brinde acima de R$\u00a080,00',
+      })
+    )
 
-    expect(resume).toHaveBeenCalledWith(unusedPausedCampaignMock.id)
+    expect(resume).not.toHaveBeenCalled()
+    expect(screen.getByText('nova campanha')).toBeInTheDocument()
   })
 
   it('asks before ending a campaign for good', async () => {
@@ -110,8 +120,13 @@ describe(CampaignTable.name, () => {
     await userEvent.click(screen.getByRole('menuitem', { name: 'Finalizar' }))
     expect(end).not.toHaveBeenCalled()
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Finalizar' }))
-    expect(end).toHaveBeenCalledWith(usedActiveCampaignMock.id, expect.anything())
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Finalizar' })
+    )
+    expect(end).toHaveBeenCalledWith(
+      usedActiveCampaignMock.id,
+      expect.anything()
+    )
   })
 
   it('duplicates into a new campaign form', async () => {

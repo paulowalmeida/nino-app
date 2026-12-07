@@ -1,3 +1,5 @@
+import { MemoryRouter } from 'react-router'
+
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -19,14 +21,14 @@ describe(CashSessionTabs.name, () => {
   })
 
   it('opens on the summary with the drawer actions', () => {
-    render(<CashSessionTabs {...cashSessionTabsMock} />)
+    render(<CashSessionTabs {...cashSessionTabsMock} />, { wrapper: MemoryRouter })
 
     expect(screen.getByText('Caixa aberto')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Sangria' })).toBeInTheDocument()
   })
 
   it('counts the movements on their tab', () => {
-    render(<CashSessionTabs {...cashSessionTabsMock} />)
+    render(<CashSessionTabs {...cashSessionTabsMock} />, { wrapper: MemoryRouter })
 
     expect(
       screen.getByRole('tab', { name: 'Movimentações · 2' })
@@ -34,7 +36,7 @@ describe(CashSessionTabs.name, () => {
   })
 
   it('moves to the movements without leaving the page', async () => {
-    render(<CashSessionTabs {...cashSessionTabsMock} />)
+    render(<CashSessionTabs {...cashSessionTabsMock} />, { wrapper: MemoryRouter })
 
     await userEvent.click(screen.getByRole('tab', { name: /Movimentações/ }))
 
@@ -42,7 +44,7 @@ describe(CashSessionTabs.name, () => {
   })
 
   it('keeps the actions out of a past day', () => {
-    render(<CashSessionTabs {...cashSessionTabsMock} isToday={false} />)
+    render(<CashSessionTabs {...cashSessionTabsMock} isToday={false} />, { wrapper: MemoryRouter })
 
     expect(
       screen.queryByRole('button', { name: 'Sangria' })

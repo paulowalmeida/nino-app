@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 
 import { useStorefrontFacade } from '@pages/Storefront/facades/useStorefrontFacade/useStorefrontFacade'
@@ -14,27 +15,34 @@ vi.mock(
     useStorefrontFacade: vi.fn(),
   })
 )
+vi.mock('@hooks/useStoreHome/useStoreHome', () => ({
+  useStoreHome: () => ({ showLogo: true }),
+}))
 
 describe('StoreIdentity', () => {
-  it('hides the delivery estimate and opens details when ordering is unavailable', () => {
-    const setInfoOpen = vi.fn()
+  it('hides the delivery estimate when ordering is unavailable', () => {
     vi.mocked(useStorefrontFacade).mockReturnValue({
       store: { ...homeStoreMock, isPaused: true },
       isHoursPending: false,
       hours: [],
       estimatedMinutes: storeIdentityMock.estimatedMinutes,
-      setInfoOpen,
+      setInfoOpen: vi.fn(),
     } as never)
 
-    render(<StoreIdentity />)
+    render(
+      <MemoryRouter>
+        <StoreIdentity />
+      </MemoryRouter>
+    )
 
     expect(screen.getByText('Fechado')).toBeInTheDocument()
     expect(
       screen.queryByText(`~${storeIdentityMock.estimatedMinutes} min`)
     ).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Detalhes da loja' }))
-    expect(setInfoOpen).toHaveBeenCalledWith(true)
+    expect(
+      screen.queryByRole('button', { name: 'Detalhes da loja' })
+    ).not.toBeInTheDocument()
   })
 
   it('keeps the identity below a custom banner', () => {
@@ -49,7 +57,11 @@ describe('StoreIdentity', () => {
       setInfoOpen: vi.fn(),
     } as never)
 
-    const { container } = render(<StoreIdentity />)
+    const { container } = render(
+      <MemoryRouter>
+        <StoreIdentity />
+      </MemoryRouter>
+    )
 
     expect(container.querySelector(`.${styles.identityRow}`)).toHaveClass(
       styles.afterCustomBanner

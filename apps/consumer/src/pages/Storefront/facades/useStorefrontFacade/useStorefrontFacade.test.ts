@@ -1,3 +1,6 @@
+import { createElement, type ReactNode } from 'react'
+import { MemoryRouter } from 'react-router'
+
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -90,11 +93,18 @@ describe('useStorefrontFacade', () => {
       isPending: false,
     } as unknown as ReturnType<typeof useLogout>)
 
-    const { result } = renderHook(() =>
-      useStorefrontFacade(storefrontFacadeMock.slug)
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(
+        MemoryRouter,
+        { initialEntries: ['/?unidade=centro'] },
+        children
+      )
+    const { result } = renderHook(
+      () => useStorefrontFacade(storefrontFacadeMock.slug),
+      { wrapper }
     )
 
-    expect(useStore).toHaveBeenCalledWith(storefrontFacadeMock.slug)
+    expect(useStore).toHaveBeenCalledWith(storefrontFacadeMock.slug, 'centro')
     expect(useMenu).toHaveBeenCalledWith(storefrontFacadeMock.storeId)
     expect(result.current.estimatedMinutes).toBe(
       storefrontFacadeMock.estimatedMinutes

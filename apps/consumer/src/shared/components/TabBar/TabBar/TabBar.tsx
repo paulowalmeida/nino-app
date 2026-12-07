@@ -22,6 +22,7 @@ type TabBarProps = {
   onOpenSearch?: () => void
   /** Abre os cupons da loja. Só existe quando a vitrine tem oferta. */
   onOpenCoupons?: () => void
+  onOpenStoreInfo?: () => void
   /** Painéis da vitrine abertos agora: a aba deles acende no lugar do Início. */
   isCartOpen?: boolean
   isSearchOpen?: boolean
@@ -36,6 +37,7 @@ export const TabBar = ({
   onOpenCart,
   onOpenSearch,
   onOpenCoupons,
+  onOpenStoreInfo,
   isCartOpen = false,
   isSearchOpen = false,
   isCouponsOpen = false,
@@ -250,6 +252,16 @@ export const TabBar = ({
                     label: 'Cupons',
                     icon: <Icon name="tag" />,
                     onSelect: handleCoupons,
+                  },
+                ]
+              : []),
+            ...(onOpenStoreInfo
+              ? [
+                  {
+                    value: 'store-info',
+                    label: 'Detalhes da loja',
+                    icon: <Icon name="info" />,
+                    onSelect: onOpenStoreInfo,
                   },
                 ]
               : []),
