@@ -22,24 +22,27 @@ const slugFromHost = (host: string): string | null => {
   return null
 }
 
-/**
- * A loja da requisição: o subdomínio manda (produção e domínio próprio via
- * `*.localhost`); sem ele, cai no `:slug` do caminho — o modo de dev em
- * `localhost/slug`, sem precisar de subdomínio.
- */
+// WHY: em dev o subdomínio vira o 1º segmento e o router o usa como basename, então o resto da URL é igual ao de produção
+const slugFromLocalPath = (location: Location): string | null => {
+  if (location.hostname !== 'localhost') return null
+  const [first] = location.pathname.split('/').filter(Boolean)
+  return first ? decodeURIComponent(first) : null
+}
+
+const companySlug = (): string | null =>
+  slugFromHost(window.location.hostname) ?? slugFromLocalPath(window.location)
+
+export const localStoreBasename = (): string | undefined => {
+  const slug = slugFromLocalPath(window.location)
+  return slug ? `/${encodeURIComponent(slug)}` : undefined
+}
+
 export const resolveSlug = (pathSlug: string | undefined): string | null =>
-  slugFromHost(window.location.hostname) ?? pathSlug ?? null
+  companySlug() ?? pathSlug ?? null
 
-/** No subdomínio da empresa a rota pública começa na raiz, sem `/:slug`. */
-export const isStoreSubdomain = (): boolean =>
-  slugFromHost(window.location.hostname) !== null
+// WHY: com a empresa fora das rotas (subdomínio ou basename local), o 1º segmento é a unidade
+export const isStoreSubdomain = (): boolean => companySlug() !== null
 
-/**
- * A unidade pedida pela URL. No subdomínio a empresa vem do host e o primeiro
- * segmento (`/centro`) é a unidade; em `localhost/empresa/centro` ela é o
- * segundo. Sem segmento, a vitrine abre a matriz.
- */
 export const resolveUnitKey = (params: {
   slug?: string
-  unitKey?: string
-}): string | undefined => (isStoreSubdomain() ? params.slug : params.unitKey)
+}): string | undefined => (isStoreSubdomain() ? params.slug : undefined)

@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 
+import { localStoreBasename } from '@shared/lib/resolve-slug/resolve-slug'
 import { RouteErrorBoundary } from '@shared/components/RouteErrorBoundary/RouteErrorBoundary'
 
 const storefrontLazy = () =>
@@ -98,8 +99,6 @@ const storeChildren: RouteObject[] = [
     lazy: storefrontLazy,
     children: [
       { index: true },
-      // CONSTRAINT: fora do subdomínio a unidade é o 2º segmento (`/empresa/centro`)
-      { path: ':unitKey' },
       { path: 'produto/:productId', lazy: productDetailLazy },
       { path: 'promocao/:promotionId', lazy: packageDetailLazy },
       { path: 'conta/conversas' },
@@ -118,4 +117,6 @@ const storeRoute = (path?: string): RouteObject => ({
   children: storeChildren,
 })
 
-export const router = createBrowserRouter([storeRoute(), storeRoute(':slug')])
+export const router = createBrowserRouter([storeRoute(), storeRoute(':slug')], {
+  basename: localStoreBasename(),
+})

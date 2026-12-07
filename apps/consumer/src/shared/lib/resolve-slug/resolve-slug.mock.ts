@@ -1,1 +1,4 @@
-export const resolveSlugMock = { pathSlug: 'loja' }
+export const resolveSlugMock = {
+  pathSlug: 'loja',
+  localUnitPath: '/burgao/centro/checkout',
+}

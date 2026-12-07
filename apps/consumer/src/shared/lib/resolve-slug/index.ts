@@ -1,1 +1,6 @@
-export { isStoreSubdomain, resolveSlug, resolveUnitKey } from './resolve-slug'
+export {
+  isStoreSubdomain,
+  localStoreBasename,
+  resolveSlug,
+  resolveUnitKey,
+} from './resolve-slug'
