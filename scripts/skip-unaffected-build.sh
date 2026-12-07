@@ -11,10 +11,17 @@
 # Vercel in favour of this command.
 #
 # Usage (from the repo root): sh scripts/skip-unaffected-build.sh nino-manager
+#
+# Optional second argument: the workspace folder. When given, only changes
+# inside that folder trigger a build; changes to shared packages (@nino/ds,
+# @nino/lib, ...) are left for the next deploy of the app itself. Used by
+# landing and backoffice, which rarely change and do not need every DS edit.
+#   sh scripts/skip-unaffected-build.sh nino-landing apps/landing
 
 set -u
 
 package="${1:-}"
+own_dir="${2:-}"
 
 if [ -z "$package" ]; then
   echo "usage: skip-unaffected-build.sh <workspace-name>" >&2
@@ -51,6 +58,15 @@ fi
 
 if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
   echo "Base commit $base is not in this clone — building $package."
+  exit 1
+fi
+
+if [ -n "$own_dir" ]; then
+  if git diff --quiet "$base" HEAD -- "$own_dir"; then
+    echo "$own_dir is unchanged since $base — skipping $package."
+    exit 0
+  fi
+  echo "$own_dir changed since $base — building $package."
   exit 1
 fi
 

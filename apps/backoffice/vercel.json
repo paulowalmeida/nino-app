@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "ignoreCommand": "cd ../.. && sh scripts/skip-unaffected-build.sh nino-backoffice",
+  "ignoreCommand": "cd ../.. && sh scripts/skip-unaffected-build.sh nino-backoffice apps/backoffice",
   "installCommand": "cd ../.. && npm install",
   "buildCommand": "cd ../.. && npx turbo run build --filter=nino-backoffice",
   "outputDirectory": "dist",
