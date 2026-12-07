@@ -24,7 +24,7 @@ describe('OverviewHeader', () => {
     render(<OverviewHeader />)
 
     expect(
-      screen.getByRole('heading', { name: 'Minha loja' })
+      screen.getByRole('heading', { name: 'Unidade Minha loja' })
     ).toBeInTheDocument()
     expect(screen.getByText('store sign')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Ver a loja/ })).toHaveAttribute(

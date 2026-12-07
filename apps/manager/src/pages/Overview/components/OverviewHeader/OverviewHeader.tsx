@@ -39,7 +39,7 @@ export const OverviewHeader = () => {
           className={styles.identity}
           level={1}
           size="2xl"
-          title={unit?.unitName ?? 'Sua loja'}
+          title={unit ? `Unidade ${unit.unitName}` : 'Sua loja'}
           actions={<StoreSign />}
         />
 
