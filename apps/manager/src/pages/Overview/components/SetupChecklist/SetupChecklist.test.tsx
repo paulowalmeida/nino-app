@@ -1,17 +1,28 @@
 import { MemoryRouter } from 'react-router'
 
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { useOverviewFacade } from '@pages/Overview/facades/useOverviewFacade/useOverviewFacade'
 
 import { SetupChecklist } from './SetupChecklist'
-import { setupChecklistMock } from './SetupChecklist.mock'
+import {
+  setupChecklistMock,
+  setupChecklistUnitMock,
+} from './SetupChecklist.mock'
 
 vi.mock('@pages/Overview/facades/useOverviewFacade/useOverviewFacade')
 
-const renderChecklist = (setupChecklist: typeof setupChecklistMock) => {
-  vi.mocked(useOverviewFacade).mockReturnValue({ setupChecklist } as never)
+const dismiss = vi.fn()
+
+const renderChecklist = (
+  overrides: Partial<typeof setupChecklistMock> = {}
+) => {
+  vi.mocked(useOverviewFacade).mockReturnValue({
+    setupChecklist: { ...setupChecklistMock, dismiss, ...overrides },
+    unit: setupChecklistUnitMock,
+  } as unknown as ReturnType<typeof useOverviewFacade>)
 
   return render(
     <MemoryRouter>
@@ -21,30 +32,37 @@ const renderChecklist = (setupChecklist: typeof setupChecklistMock) => {
 }
 
 describe('SetupChecklist', () => {
-  it('shows progress and a link only for the pending steps', () => {
-    renderChecklist(setupChecklistMock)
+  it('shows the required steps and their progress first', () => {
+    renderChecklist()
 
     expect(
       screen.getByRole('heading', { name: 'Deixe sua loja pronta para vender' })
     ).toBeInTheDocument()
     expect(screen.getByText('1 de 2 concluídos')).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Configurar' })).toHaveLength(1)
+    expect(screen.queryByText('Convide sua equipe')).not.toBeInTheDocument()
   })
 
-  it('disappears once every step is done', () => {
-    const { container } = renderChecklist({
-      ...setupChecklistMock,
-      isComplete: true,
-    })
+  it('hands over the store link and the optional steps once it can sell', async () => {
+    renderChecklist({ isReady: true, doneCount: 2 })
+
+    expect(
+      screen.getByRole('heading', { name: 'Sua loja está no ar' })
+    ).toBeInTheDocument()
+    expect(screen.getByDisplayValue(/burgao/)).toBeInTheDocument()
+    expect(screen.getByText('Convide sua equipe')).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Ocultar' }))
+    expect(dismiss).toHaveBeenCalled()
+  })
+
+  it('disappears once hidden', () => {
+    const { container } = renderChecklist({ isHidden: true })
 
     expect(container).toBeEmptyDOMElement()
   })
 
   it('waits for the data before showing anything', () => {
-    const { container } = renderChecklist({
-      ...setupChecklistMock,
-      isPending: true,
-    })
+    const { container } = renderChecklist({ isPending: true })
 
     expect(container).toBeEmptyDOMElement()
   })

@@ -8,7 +8,7 @@ import { useSaveServiceFee } from '@pages/Settings/hooks/useSaveServiceFee/useSa
 import { useSaveSettings } from '@pages/Settings/hooks/useSaveSettings/useSaveSettings'
 import { useSaveUnit } from '@pages/Settings/hooks/useSaveUnit/useSaveUnit'
 import { useSetMainUnit } from '@pages/Settings/hooks/useSetMainUnit/useSetMainUnit'
-import { useUnitDetail } from '@pages/Settings/hooks/useUnitDetail/useUnitDetail'
+import { useUnitDetail } from '@shared/hooks/unit/useUnitDetail/useUnitDetail'
 import { useUnitLimit } from '@pages/Settings/hooks/useUnitLimit/useUnitLimit'
 import { useZoneMutations } from '@pages/Settings/hooks/useZoneMutations/useZoneMutations'
 import { useDeliveryZones } from '@shared/hooks/delivery-zone/useDeliveryZones/useDeliveryZones'

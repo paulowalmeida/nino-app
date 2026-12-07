@@ -8,14 +8,10 @@
   @apply mt-4 mb-2;
 }
 
-.stepText {
-  @apply min-w-0 flex-1;
+.share {
+  @apply mt-4;
 }
 
-.stepDone {
-  @apply text-brand;
-}
-
-.stepPending {
-  @apply text-fg-faint;
+.extras {
+  @apply mt-6;
 }

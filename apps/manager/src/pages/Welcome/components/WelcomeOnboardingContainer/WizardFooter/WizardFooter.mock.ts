@@ -1,4 +1,4 @@
 export const wizardFooterMock = {
   advanceLabel: 'Continuar',
-  finalLabel: 'Ir para minha loja',
+  finalLabel: 'Montar minha loja',
 }

@@ -15,9 +15,12 @@ vi.mock('@shared/hooks/session/useCompanyGroups/useCompanyGroups', () => ({
 vi.mock('@shared/hooks/session/useCurrentUnit/useCurrentUnit', () => ({
   useCurrentUnit: () => ({ unitId: 'unit-1' }),
 }))
-vi.mock('@shared/hooks/delivery-zone/useDeliveryZones/useDeliveryZones', () => ({
-  useDeliveryZones: hook,
-}))
+vi.mock(
+  '@shared/hooks/delivery-zone/useDeliveryZones/useDeliveryZones',
+  () => ({
+    useDeliveryZones: hook,
+  })
+)
 vi.mock('@shared/hooks/dining-table/useDiningTables/useDiningTables', () => ({
   useDiningTables: hook,
 }))
@@ -63,7 +66,7 @@ vi.mock('@pages/Settings/hooks/useSaveUnit/useSaveUnit', () => ({
 vi.mock('@pages/Settings/hooks/useSetMainUnit/useSetMainUnit', () => ({
   useSetMainUnit: hook,
 }))
-vi.mock('@pages/Settings/hooks/useUnitDetail/useUnitDetail', () => ({
+vi.mock('@shared/hooks/unit/useUnitDetail/useUnitDetail', () => ({
   useUnitDetail: hook,
 }))
 vi.mock('@pages/Settings/hooks/useUnitLimit/useUnitLimit', () => ({

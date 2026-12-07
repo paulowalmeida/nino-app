@@ -55,7 +55,7 @@ export const WelcomeOnboardingContainer = () => {
         showBack={index > 0}
         onBack={back}
         onAdvance={advance}
-        advanceLabel={isLast ? 'Ir para minha loja' : 'Continuar'}
+        advanceLabel={isLast ? 'Montar minha loja' : 'Continuar'}
       />
     </>
   )

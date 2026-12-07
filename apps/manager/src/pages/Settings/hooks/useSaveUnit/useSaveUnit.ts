@@ -1,9 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { detailKey } from '@shared/hooks/unit/useUnitDetail/useUnitDetail'
 import { UnitService } from '@shared/services/unit/unit.service'
 import type { UnitDraft } from '@shared/types/store/unit-draft'
-
-import { detailKey } from '../useUnitDetail/useUnitDetail'
 
 export const useSaveUnit = (unitId: string | null) => {
   const queryClient = useQueryClient()

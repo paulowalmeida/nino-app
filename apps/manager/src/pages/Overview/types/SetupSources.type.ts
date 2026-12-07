@@ -5,4 +5,6 @@ export type SetupSources = {
   hoursCount: number
   zonesCount: number
   settings: UnitSettings | undefined
+  hasLogo: boolean
+  staffCount: number
 }

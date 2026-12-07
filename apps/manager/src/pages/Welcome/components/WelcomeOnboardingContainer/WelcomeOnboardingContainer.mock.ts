@@ -4,5 +4,5 @@ export const welcomeOnboardingContainerMock = {
   secondPanelTitle: 'A cozinha já sabe',
   thirdPanelTitle: 'Sai para entrega',
   advanceLabel: 'Continuar',
-  finalLabel: 'Ir para minha loja',
+  finalLabel: 'Montar minha loja',
 }

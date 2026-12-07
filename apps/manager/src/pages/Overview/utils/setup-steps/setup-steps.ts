@@ -12,6 +12,8 @@ export const buildSetupSteps = (sources: SetupSources): SetupStep[] => {
     hours: sources.hoursCount > 0,
     fulfillment: isFulfillmentReady(sources),
     payment: (sources.settings?.acceptedPaymentMethods.length ?? 0) > 0,
+    brand: sources.hasLogo,
+    team: sources.staffCount > 1,
   }
 
   return SETUP_STEPS.map((step) => ({ ...step, isDone: doneByKey[step.key] }))

@@ -3,5 +3,6 @@ export type SetupStep = {
   title: string
   hint: string
   to: string
+  isOptional: boolean
   isDone: boolean
 }

@@ -1,24 +1,24 @@
-import { Link } from 'react-router'
-
 import { Box } from '@nino/ds/components/Box'
 import { Button } from '@nino/ds/components/Button'
 import { Card } from '@nino/ds/components/Card'
+import { Clipboard } from '@nino/ds/components/Clipboard'
 import { Eyebrow } from '@nino/ds/components/Eyebrow'
 import { Heading } from '@nino/ds/components/Heading'
-import { Icon } from '@nino/ds/components/Icon'
-import { ListRow } from '@nino/ds/components/ListRow'
 import { ProgressLine } from '@nino/ds/components/ProgressLine'
 import { Text } from '@nino/ds/components/Text'
 import { useOverviewFacade } from '@pages/Overview/facades/useOverviewFacade/useOverviewFacade'
+import { storeUrlFor } from '@shared/utils/store-url/store-url'
 
 import motion from '@styles/motion.module.css'
+import { SetupStepList } from './SetupStepList/SetupStepList'
 import styles from './SetupChecklist.module.css'
 
 export const SetupChecklist = () => {
-  const { setupChecklist } = useOverviewFacade()
-  const { steps, doneCount, isComplete, isPending } = setupChecklist
+  const { setupChecklist, unit } = useOverviewFacade()
+  const { steps, extras, doneCount, isReady, isHidden, isPending, dismiss } =
+    setupChecklist
 
-  if (isPending || isComplete) return null
+  if (isPending || isHidden) return null
 
   return (
     <Box
@@ -31,54 +31,52 @@ export const SetupChecklist = () => {
           <Box direction="column" gap={1}>
             <Eyebrow>Primeiros passos</Eyebrow>
             <Heading level={2} size="md" id="setup-checklist-title">
-              Deixe sua loja pronta para vender
+              {isReady
+                ? 'Sua loja está no ar'
+                : 'Deixe sua loja pronta para vender'}
             </Heading>
           </Box>
-          <Text size="sm" color="muted">
-            {doneCount} de {steps.length} concluídos
-          </Text>
+          {isReady ? (
+            <Button variant="ghost" size="sm" onClick={dismiss}>
+              Ocultar
+            </Button>
+          ) : (
+            <Text size="sm" color="muted">
+              {doneCount} de {steps.length} concluídos
+            </Text>
+          )}
         </Box>
 
-        <ProgressLine
-          value={doneCount}
-          max={steps.length}
-          size="sm"
-          label="Primeiros passos concluídos"
-          className={styles.progress}
-        />
-
-        <Box as="ul">
-          {steps.map((step) => (
-            <ListRow key={step.key}>
-              <Icon
-                name={step.isDone ? 'check-circle' : 'circle'}
-                size="md"
-                className={step.isDone ? styles.stepDone : styles.stepPending}
+        {isReady ? (
+          <Box direction="column" gap={2} className={styles.share}>
+            <Text size="sm" color="muted">
+              Mande o link para seus clientes e divulgue nas redes.
+            </Text>
+            {unit && (
+              <Clipboard
+                value={storeUrlFor(unit.unitSlug, window.location.hostname)}
               />
-              <Box direction="column" gap={0.5} className={styles.stepText}>
-                <Text
-                  size="sm"
-                  weight="semibold"
-                  color={step.isDone ? 'muted' : 'strong'}
-                >
-                  {step.title}
-                </Text>
-                {!step.isDone && (
-                  <Text size="sm" color="muted">
-                    {step.hint}
-                  </Text>
-                )}
-              </Box>
-              {!step.isDone && (
-                <Button asChild variant="secondary" size="sm">
-                  <Link to={step.to} relative="path">
-                    Configurar
-                  </Link>
-                </Button>
-              )}
-            </ListRow>
-          ))}
-        </Box>
+            )}
+          </Box>
+        ) : (
+          <>
+            <ProgressLine
+              value={doneCount}
+              max={steps.length}
+              size="sm"
+              label="Primeiros passos concluídos"
+              className={styles.progress}
+            />
+            <SetupStepList steps={steps} />
+          </>
+        )}
+
+        {isReady && extras.length > 0 && (
+          <Box direction="column" gap={1} className={styles.extras}>
+            <Eyebrow>Para ir além</Eyebrow>
+            <SetupStepList steps={extras} />
+          </Box>
+        )}
       </Card>
     </Box>
   )
