@@ -16,6 +16,7 @@ import { storeThemeLogoUrl } from '@utils/store-theme/store-theme'
 import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 import { ACCOUNT_SECTIONS } from '@shared/constants/account-sections'
 import { unitLocationLabel } from '@shared/utils/unit-location/unit-location'
+import { isStoreSubdomain } from '@utils/resolve-slug'
 
 import styles from './StoreTopBar.module.css'
 
@@ -59,10 +60,10 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
   const storeUnits = store.units ?? []
 
   const goToUnit = (unit: (typeof storeUnits)[number]) => () => {
-    const companySlug = store.companySlug ?? store.slug
-    const target = unit.isMain
-      ? `/${companySlug}`
-      : `/${companySlug}?unidade=${encodeURIComponent(unit.slug)}`
+    const query = `?unidade=${encodeURIComponent(unit.unitKey)}`
+    const target = isStoreSubdomain()
+      ? `/${query}`
+      : `/${store.companySlug}${query}`
     void navigate(target)
   }
 
@@ -138,7 +139,7 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
               }
               header={<Text as="span">Escolha uma unidade</Text>}
               items={storeUnits.map((unit) => ({
-                value: unit.slug,
+                value: unit.unitKey,
                 label: unitLocationLabel(storeUnits, unit),
                 onSelect: goToUnit(unit),
               }))}

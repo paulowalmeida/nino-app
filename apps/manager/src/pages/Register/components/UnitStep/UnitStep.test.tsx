@@ -57,7 +57,6 @@ describe('UnitStep', () => {
       screen.getByRole('heading', { name: unitStepMock.heading })
     ).toBeInTheDocument()
     expect(screen.getByLabelText(unitStepMock.nameLabel)).toBeInTheDocument()
-    expect(screen.getByText('.dev.nino.delivery')).toBeInTheDocument()
     expect(screen.getByText('endereço da loja')).toBeInTheDocument()
   })
 

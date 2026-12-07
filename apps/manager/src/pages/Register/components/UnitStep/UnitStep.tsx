@@ -4,9 +4,7 @@ import { Button } from '@nino/ds/components/Button'
 import { FormField } from '@nino/ds/components/FormField'
 import { Header } from '@nino/ds/components/Header'
 import { Input } from '@nino/ds/components/Input'
-import { Text } from '@nino/ds/components/Text'
 import { useRegisterFacade } from '@pages/Register/facades/useRegisterFacade/useRegisterFacade'
-import { toStoreSlug } from '@shared/adapters/store-slug.adapter/store-slug.adapter'
 import { RiseIn } from '@shared/components/RiseIn/RiseIn'
 import { StoreFormAddressFields } from '@shared/components/StoreForm/StoreFormAddressFields/StoreFormAddressFields'
 
@@ -22,7 +20,6 @@ export const UnitStep = () => {
       control,
       submit,
       setValue,
-      fillSlugFromName,
       formState: { errors, isSubmitting },
     },
   } = useRegisterFacade()
@@ -60,27 +57,8 @@ export const UnitStep = () => {
               autoComplete="off"
               {...register('customName', {
                 required: 'Informe o nome da unidade',
-                onBlur: fillSlugFromName,
               })}
             />
-          </FormField>
-        </RiseIn>
-
-        <RiseIn delay={180} className={styles.identityField}>
-          <FormField label="Endereço público" error={errors.slug?.message}>
-            <Box gap={1.5} align="center" direction="row">
-              <Input
-                placeholder="lanchonete-do-ze"
-                autoComplete="off"
-                {...register('slug', {
-                  required: 'Informe o endereço público',
-                  setValueAs: toStoreSlug,
-                })}
-              />
-              <Text as="span" className={styles.slugPrefix}>
-                .dev.nino.delivery
-              </Text>
-            </Box>
           </FormField>
         </RiseIn>
 

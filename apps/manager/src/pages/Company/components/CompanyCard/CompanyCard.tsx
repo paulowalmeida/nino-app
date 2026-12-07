@@ -61,10 +61,11 @@ export const CompanyCard = ({
 
   if (isPending) return <CompanyCardSkeleton />
 
-  const storeAddress = company?.storeSlug
-    ? storeDisplayUrlFor(company.storeSlug, window.location.hostname).replace(
+  const publicSlug = company?.slug ?? company?.storeSlug
+  const storeAddress = publicSlug
+    ? storeDisplayUrlFor(publicSlug, window.location.hostname).replace(
         /^https?:\/\//,
-        '',
+        ''
       )
     : 'Definido quando a primeira unidade é aberta.'
 

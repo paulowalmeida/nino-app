@@ -1,5 +1,5 @@
 type UnitLocation = {
-  slug: string
+  unitKey: string
   neighborhood: string
   city: string
   state: string
@@ -7,7 +7,8 @@ type UnitLocation = {
 }
 
 const same = (left: string, right: string) =>
-  left.trim().localeCompare(right.trim(), 'pt-BR', { sensitivity: 'base' }) === 0
+  left.trim().localeCompare(right.trim(), 'pt-BR', { sensitivity: 'base' }) ===
+  0
 
 /**
  * Exibe só o necessário para distinguir filiais da mesma empresa.
@@ -15,18 +16,19 @@ const same = (left: string, right: string) =>
  */
 export const unitLocationLabel = (
   units: readonly UnitLocation[],
-  unit: UnitLocation,
+  unit: UnitLocation
 ) => {
-  const sameState = units.every((candidate) => same(candidate.state, unit.state))
+  const sameState = units.every((candidate) =>
+    same(candidate.state, unit.state)
+  )
   const sameCity =
-    sameState &&
-    units.every((candidate) => same(candidate.city, unit.city))
+    sameState && units.every((candidate) => same(candidate.city, unit.city))
   const repeatsNeighborhood = units.some(
     (candidate) =>
-      candidate.slug !== unit.slug &&
+      candidate.unitKey !== unit.unitKey &&
       same(candidate.neighborhood, unit.neighborhood) &&
       same(candidate.city, unit.city) &&
-      same(candidate.state, unit.state),
+      same(candidate.state, unit.state)
   )
 
   if (sameCity) {

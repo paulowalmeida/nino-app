@@ -24,8 +24,6 @@ import { StoreFormDetailsFields } from './StoreFormDetailsFields/StoreFormDetail
 import motion from '@styles/rise.module.css'
 import styles from './StoreForm.module.css'
 
-const SLUG_TAKEN_MESSAGE = 'Este endereço já está em uso'
-
 type FirstStoreFormProps = {
   typeOptions: { value: string; label: string }[]
   onSubmitStore: (data: FirstStoreFormValues) => Promise<StoreSubmitResult>
@@ -48,7 +46,6 @@ export const StoreForm = ({
     handleSubmit,
     control,
     setValue,
-    getValues,
     setError,
     subscribe,
     formState: { errors, isSubmitting },
@@ -77,11 +74,6 @@ export const StoreForm = ({
 
     if (result.status === 'success') {
       clearDraft(STORE_DRAFT_KEY)
-      return
-    }
-
-    if (result.status === 'slug-taken') {
-      setError('slug', { message: SLUG_TAKEN_MESSAGE })
       return
     }
 
@@ -119,8 +111,6 @@ export const StoreForm = ({
         register={register}
         errors={errors}
         control={control}
-        getValues={getValues}
-        setValue={setValue}
         typeOptions={typeOptions}
       />
 

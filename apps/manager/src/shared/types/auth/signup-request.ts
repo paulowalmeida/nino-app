@@ -13,7 +13,7 @@ export type SignupRequest = {
   }
   unit: {
     customName?: string
-    slug: string
+    slug?: string
     zipCode: string
     street: string
     number: string

@@ -1,1 +1,1 @@
-export { resolveSlug } from './resolve-slug'
+export { isStoreSubdomain, resolveSlug } from './resolve-slug'

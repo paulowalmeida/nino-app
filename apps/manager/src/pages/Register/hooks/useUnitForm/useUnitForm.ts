@@ -41,7 +41,6 @@ export const useUnitForm = ({ account, company }: UseUnitFormParams) => {
         company,
         unit: {
           customName: data.customName,
-          slug: toStoreSlug(data.slug),
           zipCode: data.zipCode.replace(/\D/g, ''),
           street: data.street,
           number: data.number,

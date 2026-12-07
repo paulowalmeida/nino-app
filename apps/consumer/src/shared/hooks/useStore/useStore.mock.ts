@@ -3,7 +3,8 @@ import type { Store } from '@custom_types/store/store'
 export const useStoreMock: { store: Store } = {
   store: {
     id: 'store-1',
-    slug: 'pizzaria',
+    unitKey: 'centro',
+    companySlug: 'pizzaria',
     customName: 'Pizzaria',
     logoUrl: null,
     primaryColor: null,

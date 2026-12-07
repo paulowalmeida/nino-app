@@ -1,6 +1,7 @@
 export type FirstStoreFormValues = {
   customName: string
-  slug: string
+  /** Compatibilidade de rascunhos antigos; não é enviado à API. */
+  slug?: string
   typeId: string
   zipCode: string
   street: string

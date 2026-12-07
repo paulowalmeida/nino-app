@@ -22,7 +22,6 @@ describe(StoreFormDetailsFields.name, () => {
       />
     )
     expect(screen.getByPlaceholderText('Lanchonete do Zé')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('lanchonete-do-ze')).toBeInTheDocument()
     expect(screen.getByText('Selecione')).toBeInTheDocument()
   })
 })

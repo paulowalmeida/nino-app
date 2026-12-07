@@ -74,7 +74,6 @@ describe('useUnitForm', () => {
       account: unitAccountMock,
       company: unitCompanyMock,
       unit: expect.objectContaining({
-        slug: 'padoca-centro',
         zipCode: '66000000',
         complement: undefined,
       }),

@@ -1,5 +1,4 @@
 export type CreateStoreRequest = {
-  slug: string
   typeId: string
   zipCode: string
   street: string

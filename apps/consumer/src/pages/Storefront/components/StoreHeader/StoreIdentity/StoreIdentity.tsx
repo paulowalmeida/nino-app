@@ -16,6 +16,7 @@ import {
   storeThemeLogoUrl,
 } from '@utils/store-theme/store-theme'
 import { unitLocationLabel } from '@shared/utils/unit-location/unit-location'
+import { isStoreSubdomain } from '@utils/resolve-slug'
 
 import styles from './StoreIdentity.module.css'
 import motion from '@styles/motion.module.css'
@@ -31,11 +32,9 @@ export const StoreIdentity = () => {
   const { showLogo } = useStoreHome()
   const storeUnits = store.units ?? []
   const goToUnit = (unit: (typeof storeUnits)[number]) => () => {
-    const companySlug = store.companySlug ?? store.slug
+    const query = `?unidade=${encodeURIComponent(unit.unitKey)}`
     void navigate(
-      unit.isMain
-        ? `/${companySlug}`
-        : `/${companySlug}?unidade=${encodeURIComponent(unit.slug)}`
+      isStoreSubdomain() ? `/${query}` : `/${store.companySlug}${query}`
     )
   }
 
@@ -113,7 +112,7 @@ export const StoreIdentity = () => {
               }
               header={<Text as="span">Escolha uma unidade</Text>}
               items={storeUnits.map((unit) => ({
-                value: unit.slug,
+                value: unit.unitKey,
                 label: unitLocationLabel(storeUnits, unit),
                 onSelect: goToUnit(unit),
               }))}

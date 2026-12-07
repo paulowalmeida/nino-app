@@ -2,6 +2,7 @@ export type Company = {
   id: string
   cnpj: string
   name: string
+  slug?: string
   legalName?: string
   stateRegistration?: string
   zipCode?: string
@@ -11,6 +12,6 @@ export type Company = {
   neighborhood?: string
   city?: string
   state?: string
-  /** Link público único, ancorado na unidade matriz. */
+  /** Link público único da empresa. */
   storeSlug?: string | null
 }

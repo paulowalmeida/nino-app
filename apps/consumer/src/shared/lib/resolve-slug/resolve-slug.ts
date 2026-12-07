@@ -29,3 +29,7 @@ const slugFromHost = (host: string): string | null => {
  */
 export const resolveSlug = (pathSlug: string | undefined): string | null =>
   slugFromHost(window.location.hostname) ?? pathSlug ?? null
+
+/** No subdomínio da empresa a rota pública começa na raiz, sem `/:slug`. */
+export const isStoreSubdomain = (): boolean =>
+  slugFromHost(window.location.hostname) !== null

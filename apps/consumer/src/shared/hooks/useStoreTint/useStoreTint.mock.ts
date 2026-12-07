@@ -2,7 +2,8 @@ import type { Store } from '@custom_types/store/store'
 
 const store: Store = {
   id: 'store-1',
-  slug: 'padaria-boa',
+  unitKey: 'centro',
+  companySlug: 'padaria-boa',
   customName: 'Padaria Boa',
   logoUrl: null,
   primaryColor: '#ff7a45',

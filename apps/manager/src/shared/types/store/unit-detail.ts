@@ -1,6 +1,9 @@
 export type UnitDetail = {
   id: string
-  slug: string
+  unitKey?: string
+  /** Compatibilidade de respostas antigas; não é usado como URL pública. */
+  slug?: string
+  company?: { slug: string }
   customName?: string
   timezone: string
   primaryColor?: string

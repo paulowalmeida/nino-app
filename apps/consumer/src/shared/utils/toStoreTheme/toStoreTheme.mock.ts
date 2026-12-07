@@ -2,7 +2,8 @@ import type { Store } from '@shared/types/store/store'
 
 export const storeThemeMock: Store = {
   id: 'store-1',
-  slug: 'pizzaria',
+  unitKey: 'centro',
+  companySlug: 'pizzaria',
   customName: 'Pizzaria',
   logoUrl: null,
   primaryColor: '#111111',

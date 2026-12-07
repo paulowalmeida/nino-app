@@ -56,8 +56,8 @@ export const PersonalizeStudio = () => {
   const [isDirty, setDirty] = useState(false)
 
   const storedConfig = editor?.draft?.config ?? editor?.published?.config
-  const storeUrl = unit?.slug
-    ? storeUrlFor(unit.slug, window.location.hostname)
+  const storeUrl = unit?.company?.slug
+    ? storeUrlFor(unit.company.slug, window.location.hostname)
     : undefined
 
   const seedDraft = (detail: UnitDetail) =>
