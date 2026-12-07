@@ -1,6 +1,6 @@
 import type { StoreTheme } from '@shared/types/store/store-theme'
 
-/** A vitrine abre pelo slug da empresa; a unidade vem por `?unidade=`. */
+/** A vitrine abre pelo slug da empresa; a unidade vem no caminho (`/centro`). */
 export type Store = {
   id: string
   unitKey: string

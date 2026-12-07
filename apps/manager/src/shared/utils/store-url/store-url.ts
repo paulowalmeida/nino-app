@@ -21,7 +21,32 @@ export const storeDisplayUrlFor = (slug: string, hostname: string): string =>
  * nunca fecha. As portas de dev são fixas por causa do CORS da API: gestor
  * 3001, consumer 3002.
  */
-export const storeUrlFor = (slug: string, hostname: string): string =>
-  isLocal(hostname)
+export const storeUrlFor = (
+  slug: string,
+  hostname: string,
+  unitKey?: string
+): string => {
+  const root = isLocal(hostname)
     ? `${LOCAL_STORE_ORIGIN}/${slug}`
     : publishedStoreUrlFor(slug)
+  return unitKey ? `${root}/${unitKey}` : root
+}
+
+type UnitAddress = {
+  company?: { slug: string }
+  unitKey?: string
+  isMain: boolean
+}
+
+// WHY: a matriz mora na raiz do domínio; as filiais, no caminho.
+export const unitStoreUrlFor = (
+  unit: UnitAddress,
+  hostname: string
+): string | undefined =>
+  unit.company?.slug
+    ? storeUrlFor(
+        unit.company.slug,
+        hostname,
+        unit.isMain ? undefined : unit.unitKey
+      )
+    : undefined

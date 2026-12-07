@@ -22,7 +22,7 @@ import type { TrackingDraft } from '@pages/Units/types/TrackingDraft.type'
 import type { UnitTheme } from '@pages/Units/types/UnitTheme.type'
 import type { UnitDetail } from '@shared/types/store/unit-detail'
 import type { UnitDraft } from '@shared/types/store/unit-draft'
-import { storeUrlFor } from '@shared/utils/store-url/store-url'
+import { unitStoreUrlFor } from '@shared/utils/store-url/store-url'
 
 import { PersonalizeHeader } from '../PersonalizeHeader/PersonalizeHeader'
 import { BrandAssets } from './BrandAssets/BrandAssets'
@@ -56,8 +56,8 @@ export const PersonalizeStudio = () => {
   const [isDirty, setDirty] = useState(false)
 
   const storedConfig = editor?.draft?.config ?? editor?.published?.config
-  const storeUrl = unit?.company?.slug
-    ? storeUrlFor(unit.company.slug, window.location.hostname)
+  const storeUrl = unit
+    ? unitStoreUrlFor(unit, window.location.hostname)
     : undefined
 
   const seedDraft = (detail: UnitDetail) =>

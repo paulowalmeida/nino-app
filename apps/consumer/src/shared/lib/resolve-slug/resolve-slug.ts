@@ -33,3 +33,13 @@ export const resolveSlug = (pathSlug: string | undefined): string | null =>
 /** No subdomínio da empresa a rota pública começa na raiz, sem `/:slug`. */
 export const isStoreSubdomain = (): boolean =>
   slugFromHost(window.location.hostname) !== null
+
+/**
+ * A unidade pedida pela URL. No subdomínio a empresa vem do host e o primeiro
+ * segmento (`/centro`) é a unidade; em `localhost/empresa/centro` ela é o
+ * segundo. Sem segmento, a vitrine abre a matriz.
+ */
+export const resolveUnitKey = (params: {
+  slug?: string
+  unitKey?: string
+}): string | undefined => (isStoreSubdomain() ? params.slug : params.unitKey)

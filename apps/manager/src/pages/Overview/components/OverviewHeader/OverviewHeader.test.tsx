@@ -18,7 +18,8 @@ describe('OverviewHeader', () => {
       timezone: overviewHeaderMock.timezone,
       unit: { unitName: 'Minha loja', unitSlug: 'minha-loja' },
       storeOpen: { isOpen: true },
-    } as never)
+      setupChecklist: { storeUrl: 'http://localhost:3002/minha-loja' },
+    } as unknown as ReturnType<typeof useOverviewFacade>)
 
     render(<OverviewHeader />)
 
@@ -38,7 +39,8 @@ describe('OverviewHeader', () => {
       timezone: null,
       unit: null,
       storeOpen: { isOpen: false },
-    } as never)
+      setupChecklist: { storeUrl: undefined },
+    } as unknown as ReturnType<typeof useOverviewFacade>)
 
     render(<OverviewHeader />)
 

@@ -1,0 +1,25 @@
+@reference "@nino/ds/globals.css";
+
+.unitLinkField {
+  @apply min-w-0;
+}
+
+.url {
+  @apply break-all font-mono text-fg-strong;
+}
+
+.meta {
+  @apply flex-wrap items-center;
+}
+
+.editor {
+  @apply min-w-0 items-center;
+}
+
+.prefix {
+  @apply shrink-0 font-mono;
+}
+
+.change {
+  @apply h-auto px-0 text-brand-strong hover:text-brand-strong hover:underline;
+}

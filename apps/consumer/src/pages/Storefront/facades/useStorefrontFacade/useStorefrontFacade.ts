@@ -16,15 +16,11 @@ import type { PublicPromotion } from '@custom_types/promotion/public-promotion.t
 import { usePromotionOffers } from '@hooks/usePromotionOffers/usePromotionOffers'
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
 import { useLogout } from '@shared/hooks/useLogout/useLogout'
-import { useLocation } from 'react-router'
 
 export const useStorefrontFacade = (requestedSlug?: string) => {
   const routeSlug = useStorefrontSlug()
   const slug = requestedSlug ?? routeSlug
-  const { search: locationSearch } = useLocation()
-  const requestedUnitSlug =
-    new URLSearchParams(locationSearch).get('unidade') ?? undefined
-  const storeQuery = useStore(slug, requestedUnitSlug)
+  const storeQuery = useStore(slug)
   const unitId = storeQuery.store?.id
   const menuQuery = useMenu(unitId)
   const hoursQuery = useOpeningHours(unitId)

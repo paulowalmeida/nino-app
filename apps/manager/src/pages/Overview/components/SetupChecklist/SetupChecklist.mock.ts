@@ -30,6 +30,7 @@ export const setupChecklistMock = {
   doneCount: 1,
   isReady: false,
   isPublished: false,
+  storeUrl: 'http://localhost:3002/burgao' as string | undefined,
   isHidden: false,
   isPending: false,
 }

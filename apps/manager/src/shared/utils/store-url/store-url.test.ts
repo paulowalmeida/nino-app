@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { storeUrlFor } from './store-url'
+import { storeUrlFor, unitStoreUrlFor } from './store-url'
 import { storeUrlMock } from './store-url.mock'
 
 describe('storeUrlFor', () => {
@@ -35,5 +35,39 @@ describe('storeUrlFor', () => {
 
     // Assert
     expect(url).toBe(localUrl)
+  })
+})
+
+describe('unitStoreUrlFor', () => {
+  it('keeps the main unit at the root of the store', () => {
+    // Arrange
+    const { slug, publishedHostname, publishedUrl } = storeUrlMock
+
+    // Act
+    const url = unitStoreUrlFor(
+      { company: { slug }, unitKey: 'centro', isMain: true },
+      publishedHostname
+    )
+
+    // Assert
+    expect(url).toBe(publishedUrl)
+  })
+
+  it('puts a branch in the path', () => {
+    // Arrange
+    const { slug, publishedHostname, publishedUrl } = storeUrlMock
+
+    // Act
+    const url = unitStoreUrlFor(
+      { company: { slug }, unitKey: 'centro', isMain: false },
+      publishedHostname
+    )
+
+    // Assert
+    expect(url).toBe(`${publishedUrl}/centro`)
+  })
+
+  it('has no address before the company slug loads', () => {
+    expect(unitStoreUrlFor({ isMain: true }, 'localhost')).toBeUndefined()
   })
 })

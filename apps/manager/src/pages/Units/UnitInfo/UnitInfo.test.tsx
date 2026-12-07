@@ -14,6 +14,7 @@ vi.mock('@pages/Units/facades/useUnitsFacade/useUnitsFacade', () => ({
       detail: { data: unit, isPending: false },
       save: { mutate: vi.fn(), isPending: false },
       setMain: { mutate: setMain, isPending: false },
+      changeUnitKey: { mutate: vi.fn(), isPending: false },
     },
   }),
 }))

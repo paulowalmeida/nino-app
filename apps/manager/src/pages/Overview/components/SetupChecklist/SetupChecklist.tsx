@@ -6,11 +6,11 @@ import { Heading } from '@nino/ds/components/Heading'
 import { ProgressLine } from '@nino/ds/components/ProgressLine'
 import { Text } from '@nino/ds/components/Text'
 import { useOverviewFacade } from '@pages/Overview/facades/useOverviewFacade/useOverviewFacade'
-import { storeUrlFor } from '@shared/utils/store-url/store-url'
 
-import motion from '@styles/motion.module.css'
 import { PublishPrompt } from './PublishPrompt/PublishPrompt'
 import { SetupStepList } from './SetupStepList/SetupStepList'
+
+import motion from '@styles/motion.module.css'
 import styles from './SetupChecklist.module.css'
 
 const headingFor = (isReady: boolean, isPublished: boolean) => {
@@ -20,7 +20,7 @@ const headingFor = (isReady: boolean, isPublished: boolean) => {
 }
 
 export const SetupChecklist = () => {
-  const { setupChecklist, unit } = useOverviewFacade()
+  const { setupChecklist } = useOverviewFacade()
   const {
     steps,
     extras,
@@ -30,6 +30,7 @@ export const SetupChecklist = () => {
     isHidden,
     isPending,
     dismiss,
+    storeUrl,
   } = setupChecklist
 
   if (isPending || isHidden) return null
@@ -79,11 +80,7 @@ export const SetupChecklist = () => {
             <Text size="sm" color="muted">
               Mande o link para seus clientes e divulgue nas redes.
             </Text>
-            {unit && (
-              <Clipboard
-                value={storeUrlFor(unit.unitSlug, window.location.hostname)}
-              />
-            )}
+            {storeUrl && <Clipboard value={storeUrl} />}
           </Box>
         )}
 

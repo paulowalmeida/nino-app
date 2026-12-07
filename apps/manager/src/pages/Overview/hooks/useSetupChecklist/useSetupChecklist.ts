@@ -6,6 +6,7 @@ import { useOpeningHours } from '@shared/hooks/settings/useOpeningHours/useOpeni
 import { useSettings } from '@shared/hooks/settings/useSettings/useSettings'
 import { useStaff } from '@shared/hooks/team/useStaff/useStaff'
 import { useUnitDetail } from '@shared/hooks/unit/useUnitDetail/useUnitDetail'
+import { unitStoreUrlFor } from '@shared/utils/store-url/store-url'
 
 export const useSetupChecklist = (unitId: string | null) => {
   const menu = useMenu(unitId)
@@ -40,6 +41,9 @@ export const useSetupChecklist = (unitId: string | null) => {
     doneCount,
     isReady,
     isPublished,
+    storeUrl: unitDetail.data
+      ? unitStoreUrlFor(unitDetail.data, window.location.hostname)
+      : undefined,
     isHidden: isPublished && (isDismissed || !hasPendingExtras),
     isPending:
       menu.isPending ||

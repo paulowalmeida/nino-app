@@ -16,6 +16,8 @@ let queryOptions:
   | undefined
 let queryData: unknown
 
+vi.mock('react-router', () => ({ useParams: () => ({}) }))
+
 vi.mock('@tanstack/react-query', () => ({
   useQuery: (options: typeof queryOptions) => {
     queryOptions = options

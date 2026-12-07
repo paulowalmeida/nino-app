@@ -98,6 +98,8 @@ const storeChildren: RouteObject[] = [
     lazy: storefrontLazy,
     children: [
       { index: true },
+      // CONSTRAINT: fora do subdomínio a unidade é o 2º segmento (`/empresa/centro`)
+      { path: ':unitKey' },
       { path: 'produto/:productId', lazy: productDetailLazy },
       { path: 'promocao/:promotionId', lazy: packageDetailLazy },
       { path: 'conta/conversas' },

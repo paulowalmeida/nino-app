@@ -1,3 +1,7 @@
+import type {
+  BannerVariantFiles,
+  BannerVariants,
+} from '@pages/Units/types/BannerCrop.type'
 import { api } from '@shared/services/http/http.service'
 import type { CreateStoreRequest } from '@shared/types/store/create-store-request'
 import type { CreatedStore } from '@shared/types/store/created-store'
@@ -8,10 +12,6 @@ import type { UnitDraft } from '@shared/types/store/unit-draft'
 import type { UnitMapLocation } from '@shared/types/store/unit-map-location'
 import type { UnitPause } from '@shared/types/store/unit-pause'
 import type { UpdateUnitRequest } from '@shared/types/store/update-unit-request'
-import type {
-  BannerVariantFiles,
-  BannerVariants,
-} from '@pages/Units/types/BannerCrop.type'
 
 export const UnitService = {
   uploadBrandAsset: async (
@@ -99,6 +99,11 @@ export const UnitService = {
 
   publishStore: (unitId: string): Promise<UnitDetail> =>
     api.patch<Record<string, never>, UnitDetail>(`units/${unitId}/publish`, {}),
+
+  changeUnitKey: (unitId: string, unitKey: string): Promise<UnitDetail> =>
+    api.patch<{ unitKey: string }, UnitDetail>(`units/${unitId}/unit-key`, {
+      unitKey,
+    }),
 
   removeUnit: (unitId: string): Promise<{ message: string }> =>
     api.remove<{ message: string }>(`units/${unitId}`),

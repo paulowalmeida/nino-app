@@ -96,7 +96,7 @@ describe('useStorefrontFacade', () => {
     const wrapper = ({ children }: { children: ReactNode }) =>
       createElement(
         MemoryRouter,
-        { initialEntries: ['/?unidade=centro'] },
+        { initialEntries: ['/'] },
         children
       )
     const { result } = renderHook(
@@ -104,7 +104,7 @@ describe('useStorefrontFacade', () => {
       { wrapper }
     )
 
-    expect(useStore).toHaveBeenCalledWith(storefrontFacadeMock.slug, 'centro')
+    expect(useStore).toHaveBeenCalledWith(storefrontFacadeMock.slug)
     expect(useMenu).toHaveBeenCalledWith(storefrontFacadeMock.storeId)
     expect(result.current.estimatedMinutes).toBe(
       storefrontFacadeMock.estimatedMinutes

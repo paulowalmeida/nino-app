@@ -62,6 +62,17 @@ export const useUnitsDomain = () => {
       })
     },
   })
+  const changeUnitKey = useMutation({
+    meta: {
+      success: 'Endereço da unidade alterado',
+      errorTitle: 'O endereço não foi alterado',
+    },
+    mutationFn: (unitKey: string) =>
+      UnitService.changeUnitKey(unitId as string, unitKey),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(detailKey(unitId ?? ''), saved)
+    },
+  })
   const remove = useMutation({
     meta: { success: 'Loja fechada', errorTitle: 'Não deu pra fechar a loja' },
     mutationFn: (id: string) => UnitService.removeUnit(id),
@@ -77,6 +88,7 @@ export const useUnitsDomain = () => {
     detail,
     save,
     setMain,
+    changeUnitKey,
     remove,
     limit: {
       limit,

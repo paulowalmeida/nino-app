@@ -6,6 +6,7 @@ export const UnitInfo = () => {
   const { data: unit, isPending } = units.detail
   const { mutate: save, isPending: isSaving } = units.save
   const { mutate: setMain, isPending: isPromoting } = units.setMain
+  const { mutate: changeKey, isPending: isChangingKey } = units.changeUnitKey
 
   return (
     <UnitCard
@@ -14,6 +15,8 @@ export const UnitInfo = () => {
       isSaving={isSaving}
       isMain={unit?.isMain ?? false}
       isPromoting={isPromoting}
+      isChangingKey={isChangingKey}
+      onChangeKey={changeKey}
       onSetMain={() => unit && setMain(unit.id)}
       onSave={save}
     />

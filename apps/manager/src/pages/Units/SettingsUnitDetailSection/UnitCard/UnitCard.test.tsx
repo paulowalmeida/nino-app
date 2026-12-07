@@ -68,6 +68,8 @@ describe('UnitCard', () => {
         isSaving={false}
         isMain={isMain}
         isPromoting={false}
+        isChangingKey={false}
+        onChangeKey={() => undefined}
         onSetMain={onSetMain}
         onSave={onSave}
       />,
@@ -82,6 +84,8 @@ describe('UnitCard', () => {
         isSaving={false}
         isMain={false}
         isPromoting={false}
+        isChangingKey={false}
+        onChangeKey={() => undefined}
         onSetMain={() => undefined}
         onSave={() => undefined}
       />,
@@ -98,6 +102,8 @@ describe('UnitCard', () => {
         isSaving={false}
         isMain={false}
         isPromoting={false}
+        isChangingKey={false}
+        onChangeKey={() => undefined}
         onSetMain={() => undefined}
         onSave={() => undefined}
       />,
@@ -128,10 +134,10 @@ describe('UnitCard', () => {
     )
   })
 
-  it('keeps the unit name read-only when its address already identifies it', () => {
+  it('keeps the unit name editable even when its address identifies it', () => {
     renderCard({ ...unitCardDetailMock, requiresCustomName: false })
 
-    expect(screen.getByDisplayValue('Loja principal')).toBeDisabled()
+    expect(screen.getByDisplayValue('Loja principal')).toBeEnabled()
   })
 
   it('keeps the save closed while nothing changed', () => {

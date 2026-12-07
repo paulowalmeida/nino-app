@@ -16,7 +16,7 @@ import {
   storeThemeLogoUrl,
 } from '@utils/store-theme/store-theme'
 import { unitLocationLabel } from '@shared/utils/unit-location/unit-location'
-import { isStoreSubdomain } from '@utils/resolve-slug'
+import { unitPath } from '@utils/unit-path/unit-path'
 
 import styles from './StoreIdentity.module.css'
 import motion from '@styles/motion.module.css'
@@ -32,10 +32,7 @@ export const StoreIdentity = () => {
   const { showLogo } = useStoreHome()
   const storeUnits = store.units ?? []
   const goToUnit = (unit: (typeof storeUnits)[number]) => () => {
-    const query = `?unidade=${encodeURIComponent(unit.unitKey)}`
-    void navigate(
-      isStoreSubdomain() ? `/${query}` : `/${store.companySlug}${query}`
-    )
+    void navigate(unitPath(store.companySlug, unit))
   }
 
   return (

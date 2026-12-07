@@ -16,7 +16,7 @@ import { storeThemeLogoUrl } from '@utils/store-theme/store-theme'
 import { buildSignInHref } from '@shared/utils/sign-in-href/sign-in-href'
 import { ACCOUNT_SECTIONS } from '@shared/constants/account-sections'
 import { unitLocationLabel } from '@shared/utils/unit-location/unit-location'
-import { isStoreSubdomain } from '@utils/resolve-slug'
+import { unitPath } from '@utils/unit-path/unit-path'
 
 import styles from './StoreTopBar.module.css'
 
@@ -60,11 +60,7 @@ export const StoreTopBar = ({ slug, isDocked }: StoreTopBarProps) => {
   const storeUnits = store.units ?? []
 
   const goToUnit = (unit: (typeof storeUnits)[number]) => () => {
-    const query = `?unidade=${encodeURIComponent(unit.unitKey)}`
-    const target = isStoreSubdomain()
-      ? `/${query}`
-      : `/${store.companySlug}${query}`
-    void navigate(target)
+    void navigate(unitPath(store.companySlug, unit))
   }
 
   return (

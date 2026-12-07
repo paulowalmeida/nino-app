@@ -4,7 +4,6 @@ import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
 import { useOverviewFacade } from '@pages/Overview/facades/useOverviewFacade/useOverviewFacade'
 import { dateFor, greetingFor } from '@pages/Overview/utils/greeting'
-import { storeUrlFor } from '@shared/utils/store-url/store-url'
 
 import { StoreSign } from './StoreSign/StoreSign'
 
@@ -12,7 +11,9 @@ import motion from '@styles/motion.module.css'
 import styles from './OverviewHeader.module.css'
 
 export const OverviewHeader = () => {
-  const { firstName, timezone, unit, storeOpen } = useOverviewFacade()
+  const { firstName, timezone, unit, storeOpen, setupChecklist } =
+    useOverviewFacade()
+  const { storeUrl } = setupChecklist
   const { isOpen } = storeOpen
 
   const lightStrip = isOpen
@@ -42,9 +43,9 @@ export const OverviewHeader = () => {
           actions={<StoreSign />}
         />
 
-        {unit && (
+        {storeUrl && (
           <a
-            href={storeUrlFor(unit.unitSlug, window.location.hostname)}
+            href={storeUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={styles.visit}

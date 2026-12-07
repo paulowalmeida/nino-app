@@ -14,6 +14,7 @@ import type { AddressSearchResult } from '@nino/lib/types/address/address-lookup
 import { toUnitDraft } from '@pages/Units/adapters/toUnitDraft/toUnitDraft'
 import { EMPTY_UNIT_DRAFT } from '@pages/Units/constants/unit.constants'
 import { useDeliveryLocation } from '@pages/Units/hooks/useDeliveryLocation/useDeliveryLocation'
+import { UnitLinkField } from '@pages/Units/SettingsUnitDetailSection/UnitCard/UnitLinkField/UnitLinkField'
 import { UnitCardSkeleton } from '@pages/Units/skeletons/UnitCardSkeleton/UnitCardSkeleton'
 import { AddressFields } from '@shared/components/AddressFields/AddressFields'
 import { AddressSuggestionList } from '@shared/components/AddressSuggestionList/AddressSuggestionList'
@@ -32,7 +33,9 @@ type UnitCardProps = {
   /** Company's headquarters — the rank shows in the profile's header. */
   isMain: boolean
   isPromoting: boolean
+  isChangingKey: boolean
   onSetMain: () => void
+  onChangeKey: (unitKey: string) => void
   onSave: (data: UnitDraft) => void
 }
 
@@ -42,7 +45,9 @@ export const UnitCard = ({
   isSaving,
   isMain,
   isPromoting,
+  isChangingKey,
   onSetMain,
+  onChangeKey,
   onSave,
 }: UnitCardProps) => {
   const [draft, setDraft] = useState<UnitDraft>(EMPTY_UNIT_DRAFT)
@@ -234,16 +239,24 @@ export const UnitCard = ({
             helperText={
               unit?.requiresCustomName
                 ? 'Há outra unidade neste mesmo bairro. Use um nome para diferenciá-las.'
-                : 'O endereço já identifica esta unidade.'
+                : undefined
             }
           >
             <Input
-              placeholder="Matriz, Centro, Unidade 2…"
+              placeholder="Matriz, Centro, Shopping Boulevard…"
               value={draft.customName}
-              disabled={!unit?.requiresCustomName}
               onChange={(event) => change({ customName: event.target.value })}
             />
           </FormField>
+          {unit && (
+            <UnitLinkField
+              unit={unit}
+              draftName={draft.customName}
+              draftNeighborhood={draft.neighborhood}
+              isChanging={isChangingKey}
+              onChangeKey={onChangeKey}
+            />
+          )}
         </Box>
 
         <Box className={local.address}>
