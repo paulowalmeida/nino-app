@@ -6,6 +6,7 @@ import { useIsDesktop } from '@pages/Storefront/hooks/useIsDesktop/useIsDesktop'
 import { useMenuSearch } from '@pages/Storefront/hooks/useMenuSearch/useMenuSearch'
 import { useMenuSections } from '@pages/Storefront/hooks/useMenuSections/useMenuSections'
 import { useMenuItemAction } from '@pages/Storefront/hooks/useMenuItemAction/useMenuItemAction'
+import { useCanonicalUnitPath } from '@pages/Storefront/hooks/useCanonicalUnitPath/useCanonicalUnitPath'
 import { useStorefrontCart } from '@pages/Storefront/hooks/useStorefrontCart/useStorefrontCart'
 import { useStorefrontSlug } from '@pages/Storefront/hooks/useStorefrontSlug/useStorefrontSlug'
 import { useHomeInteractionStore } from '@pages/Storefront/states/storefront/storefront.state'
@@ -21,6 +22,7 @@ export const useStorefrontFacade = (requestedSlug?: string) => {
   const routeSlug = useStorefrontSlug()
   const slug = requestedSlug ?? routeSlug
   const storeQuery = useStore(slug)
+  useCanonicalUnitPath(storeQuery.store?.unitKey)
   const unitId = storeQuery.store?.id
   const menuQuery = useMenu(unitId)
   const hoursQuery = useOpeningHours(unitId)

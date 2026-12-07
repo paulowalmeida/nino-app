@@ -39,27 +39,13 @@ describe('storeUrlFor', () => {
 })
 
 describe('unitStoreUrlFor', () => {
-  it('keeps the main unit at the root of the store', () => {
+  it('puts the unit name in the path, main unit included', () => {
     // Arrange
     const { slug, publishedHostname, publishedUrl } = storeUrlMock
 
     // Act
     const url = unitStoreUrlFor(
-      { company: { slug }, unitKey: 'centro', isMain: true },
-      publishedHostname
-    )
-
-    // Assert
-    expect(url).toBe(publishedUrl)
-  })
-
-  it('puts a branch in the path', () => {
-    // Arrange
-    const { slug, publishedHostname, publishedUrl } = storeUrlMock
-
-    // Act
-    const url = unitStoreUrlFor(
-      { company: { slug }, unitKey: 'centro', isMain: false },
+      { company: { slug }, unitKey: 'centro' },
       publishedHostname
     )
 
@@ -68,6 +54,6 @@ describe('unitStoreUrlFor', () => {
   })
 
   it('has no address before the company slug loads', () => {
-    expect(unitStoreUrlFor({ isMain: true }, 'localhost')).toBeUndefined()
+    expect(unitStoreUrlFor({}, 'localhost')).toBeUndefined()
   })
 })

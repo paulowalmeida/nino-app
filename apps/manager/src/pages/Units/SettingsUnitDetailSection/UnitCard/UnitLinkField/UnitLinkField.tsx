@@ -34,7 +34,7 @@ export const UnitLinkField = ({
   const [editingKey, setEditingKey] = useState<string | null>(null)
   const companySlug = unit.company?.slug
   const isPublished = unit.status?.name === 'ACTIVE'
-  const followsName = !unit.isMain && !isPublished && companySlug
+  const followsName = !isPublished && companySlug
   const unitKey = followsName
     ? toUnitKeyPreview(draftName, companySlug, draftNeighborhood)
     : unit.unitKey
@@ -91,13 +91,11 @@ export const UnitLinkField = ({
       </Text>
       <Box direction="row" gap={2} className={styles.meta}>
         <Text size="sm" color="muted">
-          {unit.isMain
-            ? 'A matriz abre na raiz do link da loja.'
-            : isPublished
-              ? 'Link desta unidade.'
-              : 'O link acompanha o nome até a loja ser publicada.'}
+          {isPublished
+            ? 'Link desta unidade.'
+            : 'O link acompanha o nome até a loja ser publicada.'}
         </Text>
-        {isPublished && !unit.isMain && (
+        {isPublished && (
           <Button
             size="sm"
             variant="ghost"

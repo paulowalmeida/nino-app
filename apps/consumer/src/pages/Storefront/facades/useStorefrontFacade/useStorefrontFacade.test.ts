@@ -28,6 +28,7 @@ vi.mock('@pages/Storefront/hooks/useMenuSections/useMenuSections')
 vi.mock('@pages/Storefront/hooks/useMenuItemAction/useMenuItemAction')
 vi.mock('@pages/Storefront/hooks/useStorefrontCart/useStorefrontCart')
 vi.mock('@pages/Storefront/hooks/useStorefrontSlug/useStorefrontSlug')
+vi.mock('@pages/Storefront/hooks/useCanonicalUnitPath/useCanonicalUnitPath')
 vi.mock('@shared/hooks/useConsumerSession/useConsumerSession')
 vi.mock('@shared/hooks/useLogout/useLogout')
 vi.mock('@shared/hooks/useDeliveryZones/useDeliveryZones', () => ({
@@ -94,11 +95,7 @@ describe('useStorefrontFacade', () => {
     } as unknown as ReturnType<typeof useLogout>)
 
     const wrapper = ({ children }: { children: ReactNode }) =>
-      createElement(
-        MemoryRouter,
-        { initialEntries: ['/'] },
-        children
-      )
+      createElement(MemoryRouter, { initialEntries: ['/'] }, children)
     const { result } = renderHook(
       () => useStorefrontFacade(storefrontFacadeMock.slug),
       { wrapper }

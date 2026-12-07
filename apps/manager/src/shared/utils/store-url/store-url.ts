@@ -35,18 +35,12 @@ export const storeUrlFor = (
 type UnitAddress = {
   company?: { slug: string }
   unitKey?: string
-  isMain: boolean
 }
 
-// WHY: a matriz mora na raiz do domínio; as filiais, no caminho.
 export const unitStoreUrlFor = (
   unit: UnitAddress,
   hostname: string
 ): string | undefined =>
   unit.company?.slug
-    ? storeUrlFor(
-        unit.company.slug,
-        hostname,
-        unit.isMain ? undefined : unit.unitKey
-      )
+    ? storeUrlFor(unit.company.slug, hostname, unit.unitKey)
     : undefined

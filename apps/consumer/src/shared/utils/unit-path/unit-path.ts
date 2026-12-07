@@ -1,9 +1,8 @@
 import { isStoreSubdomain } from '@shared/lib/resolve-slug/resolve-slug'
 
-type UnitLink = { unitKey: string; isMain: boolean | null }
+type UnitLink = { unitKey: string }
 
 export const unitPath = (companySlug: string, unit: UnitLink): string => {
   const base = isStoreSubdomain() ? '' : `/${companySlug}`
-  if (unit.isMain) return base || '/'
   return `${base}/${encodeURIComponent(unit.unitKey)}`
 }

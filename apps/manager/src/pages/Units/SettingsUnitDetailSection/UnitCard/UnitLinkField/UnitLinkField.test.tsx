@@ -36,11 +36,11 @@ describe('UnitLinkField', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('keeps the main unit at the root', () => {
+  it('names the main unit in the link too', () => {
     renderField(unitLinkFieldMainMock)
 
     expect(
-      screen.getByText('localhost:3002/burgao-do-nino')
+      screen.getByText('localhost:3002/burgao-do-nino/centro')
     ).toBeInTheDocument()
   })
 
