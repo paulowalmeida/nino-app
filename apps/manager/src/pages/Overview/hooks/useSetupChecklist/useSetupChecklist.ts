@@ -32,18 +32,21 @@ export const useSetupChecklist = (unitId: string | null) => {
   const doneCount = steps.filter(({ isDone }) => isDone).length
   const isReady = doneCount === steps.length
   const hasPendingExtras = extras.some(({ isDone }) => !isDone)
+  const isPublished = unitDetail.data?.status?.name === 'ACTIVE'
 
   return {
     steps,
     extras: extras.filter(({ isDone }) => !isDone),
     doneCount,
     isReady,
-    isHidden: isReady && (isDismissed || !hasPendingExtras),
+    isPublished,
+    isHidden: isPublished && (isDismissed || !hasPendingExtras),
     isPending:
       menu.isPending ||
       openingHours.isPending ||
       settings.isPending ||
-      deliveryZones.isPending,
+      deliveryZones.isPending ||
+      unitDetail.isPending,
     dismiss: () => unitId && dismissUnit(unitId),
   }
 }

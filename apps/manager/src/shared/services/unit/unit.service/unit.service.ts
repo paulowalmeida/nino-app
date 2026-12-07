@@ -97,6 +97,9 @@ export const UnitService = {
   resumeStore: (unitId: string): Promise<UnitPause> =>
     api.patch<Record<string, never>, UnitPause>(`units/${unitId}/resume`, {}),
 
+  publishStore: (unitId: string): Promise<UnitDetail> =>
+    api.patch<Record<string, never>, UnitDetail>(`units/${unitId}/publish`, {}),
+
   removeUnit: (unitId: string): Promise<{ message: string }> =>
     api.remove<{ message: string }>(`units/${unitId}`),
 

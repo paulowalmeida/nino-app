@@ -29,6 +29,7 @@ export const setupChecklistMock = {
   ],
   doneCount: 1,
   isReady: false,
+  isPublished: false,
   isHidden: false,
   isPending: false,
 }

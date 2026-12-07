@@ -1,5 +1,6 @@
 import { usePause } from '@pages/Overview/hooks/usePause/usePause'
 import { usePauseActions } from '@pages/Overview/hooks/usePauseActions/usePauseActions'
+import { usePublishStore } from '@pages/Overview/hooks/usePublishStore/usePublishStore'
 import { useSetupChecklist } from '@pages/Overview/hooks/useSetupChecklist/useSetupChecklist'
 import { useStoreOpen } from '@pages/Overview/hooks/useStoreOpen/useStoreOpen'
 import { useTopConsumers } from '@pages/Overview/hooks/useTopConsumers/useTopConsumers'
@@ -27,6 +28,7 @@ export const useOverviewFacade = () => {
     pause: usePause(unitId),
     pauseActions: usePauseActions(unitId),
     setupChecklist: useSetupChecklist(unitId),
+    publishStore: usePublishStore(unitId),
     orders: useOrders(unitId),
     queueSummary: useQueueSummary(unitId),
     salesSeries: useSalesSeries(unitId, { period: 'week' }),

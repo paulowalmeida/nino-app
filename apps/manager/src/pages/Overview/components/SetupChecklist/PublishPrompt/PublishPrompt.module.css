@@ -1,0 +1,9 @@
+@reference "@nino/ds/globals.css";
+
+.publishPrompt {
+  @apply mt-4;
+}
+
+.missing {
+  @apply list-disc pl-5;
+}

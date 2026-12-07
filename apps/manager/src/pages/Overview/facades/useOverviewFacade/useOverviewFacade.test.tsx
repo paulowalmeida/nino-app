@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { usePause } from '@pages/Overview/hooks/usePause/usePause'
 import { usePauseActions } from '@pages/Overview/hooks/usePauseActions/usePauseActions'
+import { usePublishStore } from '@pages/Overview/hooks/usePublishStore/usePublishStore'
 import { useSetupChecklist } from '@pages/Overview/hooks/useSetupChecklist/useSetupChecklist'
 import { useStoreOpen } from '@pages/Overview/hooks/useStoreOpen/useStoreOpen'
 import { useTopConsumers } from '@pages/Overview/hooks/useTopConsumers/useTopConsumers'
@@ -24,6 +25,7 @@ vi.mock('@shared/hooks/order/useSalesSeries/useSalesSeries')
 vi.mock('@shared/hooks/session/useCurrentUnit/useCurrentUnit')
 vi.mock('@pages/Overview/hooks/usePause/usePause')
 vi.mock('@pages/Overview/hooks/usePauseActions/usePauseActions')
+vi.mock('@pages/Overview/hooks/usePublishStore/usePublishStore')
 vi.mock('@pages/Overview/hooks/useSetupChecklist/useSetupChecklist')
 vi.mock('@pages/Overview/hooks/useStoreOpen/useStoreOpen')
 vi.mock('@shared/states/session/session.state')
@@ -53,15 +55,17 @@ describe('useOverviewFacade', () => {
     vi.mocked(useSalesSeries).mockReturnValue({} as never)
     vi.mocked(useTopConsumers).mockReturnValue({} as never)
     vi.mocked(useSetupChecklist).mockReturnValue({} as never)
+    vi.mocked(usePublishStore).mockReturnValue(
+      {} as unknown as ReturnType<typeof usePublishStore>
+    )
 
     const { result } = renderHook(() => useOverviewFacade())
 
     expect(result.current.firstName).toBe('Ana')
     expect(result.current.unitId).toBe(useOverviewFacadeMock.unitId)
     expect(useOrders).toHaveBeenCalledWith(useOverviewFacadeMock.unitId)
-    expect(useSetupChecklist).toHaveBeenCalledWith(
-      useOverviewFacadeMock.unitId
-    )
+    expect(usePublishStore).toHaveBeenCalledWith(useOverviewFacadeMock.unitId)
+    expect(useSetupChecklist).toHaveBeenCalledWith(useOverviewFacadeMock.unitId)
     expect(useSalesSeries).toHaveBeenCalledWith(useOverviewFacadeMock.unitId, {
       period: 'week',
     })

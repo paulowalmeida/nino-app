@@ -21,6 +21,7 @@ const renderChecklist = (
 ) => {
   vi.mocked(useOverviewFacade).mockReturnValue({
     setupChecklist: { ...setupChecklistMock, dismiss, ...overrides },
+    publishStore: { publish: vi.fn(), missingSteps: [], errorMessage: null },
     unit: setupChecklistUnitMock,
   } as unknown as ReturnType<typeof useOverviewFacade>)
 
@@ -42,8 +43,20 @@ describe('SetupChecklist', () => {
     expect(screen.queryByText('Convide sua equipe')).not.toBeInTheDocument()
   })
 
-  it('hands over the store link and the optional steps once it can sell', async () => {
+  it('asks to publish once every required step is done', () => {
     renderChecklist({ isReady: true, doneCount: 2 })
+
+    expect(
+      screen.getByRole('heading', { name: 'Tudo pronto para abrir' })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Publicar loja' })
+    ).toBeInTheDocument()
+    expect(screen.queryByText('1 de 2 concluídos')).not.toBeInTheDocument()
+  })
+
+  it('hands over the store link and the optional steps once live', async () => {
+    renderChecklist({ isReady: true, isPublished: true, doneCount: 2 })
 
     expect(
       screen.getByRole('heading', { name: 'Sua loja está no ar' })
