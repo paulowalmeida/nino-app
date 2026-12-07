@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { Box } from '@nino/ds/components/Box'
 import { Icon } from '@nino/ds/components/Icon'
 import { Text } from '@nino/ds/components/Text'
@@ -11,6 +11,7 @@ import { useGuestOrders } from '@shared/hooks/useGuestOrders/useGuestOrders'
 import { useMinutesUntil } from '@hooks/useMinutesUntil/useMinutesUntil'
 import { useMyOrders } from '@shared/hooks/useMyOrders/useMyOrders'
 import { recordGuestOrderStatus } from '@utils/last-order'
+import { orderPath } from '@utils/order-path/order-path'
 import { STATUS_LABEL } from '@constants/order.constants'
 import { isTerminal } from '@utils/order-journey'
 
@@ -21,6 +22,7 @@ type ActiveOrderBannerProps = {
 }
 
 export const ActiveOrderBanner = ({ slug }: ActiveOrderBannerProps) => {
+  const { slug: routeSlug } = useParams()
   const { consumer } = useConsumerSession()
   const [lastOrder] = useGuestOrders(slug)
   const isForThisStore = lastOrder?.slug === slug
@@ -49,7 +51,7 @@ export const ActiveOrderBanner = ({ slug }: ActiveOrderBannerProps) => {
 
   return (
     <Link
-      to={`/${slug}/pedido/${orderId}${query}`}
+      to={`${orderPath(routeSlug, orderId)}${query}`}
       className={styles.activeOrderBanner}
       aria-label={`Acompanhar pedido: ${STATUS_LABEL[order.status]}`}
     >

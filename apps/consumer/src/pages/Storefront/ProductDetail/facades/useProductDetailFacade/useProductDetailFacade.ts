@@ -8,9 +8,8 @@ import { useProductChoices } from '@pages/Storefront/ProductDetail/hooks/useProd
 import { useStorefrontSlug } from '@pages/Storefront/hooks/useStorefrontSlug/useStorefrontSlug'
 
 export const useProductDetailFacade = () => {
-  const { productId } = useParams()
-  const slug = useStorefrontSlug()
-  const storeQuery = useStore(slug)
+  const { productId, slug: routeSlug } = useParams()
+  const storeQuery = useStore(useStorefrontSlug())
   const unitId = storeQuery.store?.id
   const menuProduct = useMenuProduct(unitId, productId)
   const editingLine = useEditingCartLine(productId)
@@ -18,7 +17,7 @@ export const useProductDetailFacade = () => {
   const command = useAddChosenProduct(
     menuProduct.product,
     unitId,
-    slug,
+    routeSlug,
     editingLine
   )
 
@@ -26,7 +25,7 @@ export const useProductDetailFacade = () => {
     ...menuProduct,
     ...choices,
     ...command,
-    slug,
+    slug: routeSlug,
     isStorePending: storeQuery.isPending,
   }
 }

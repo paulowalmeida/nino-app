@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useConsumerSession } from '@shared/hooks/useConsumerSession/useConsumerSession'
@@ -24,8 +24,13 @@ vi.mock('@utils/last-order', () => ({ recordGuestOrderStatus: vi.fn() }))
 
 const renderBanner = () =>
   render(
-    <MemoryRouter>
-      <ActiveOrderBanner slug={activeOrderBannerMock.slug} />
+    <MemoryRouter initialEntries={[`/${activeOrderBannerMock.slug}`]}>
+      <Routes>
+        <Route
+          path=":slug"
+          element={<ActiveOrderBanner slug={activeOrderBannerMock.slug} />}
+        />
+      </Routes>
     </MemoryRouter>
   )
 
